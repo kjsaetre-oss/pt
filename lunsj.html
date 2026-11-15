@@ -1293,7 +1293,8 @@
         btn.disabled = true;
         btn.textContent = "Legger til …";
 
-        const result = await addRecipeToDay(activeRecipe.id, dateValue, activeServings);
+        let result = await addRecipeToDay(activeRecipe.id, dateValue, activeServings);
+        for (let tlTry = 1; tlTry <= 2 && !result.ok && result.reason !== "no-member"; tlTry++) { await new Promise(r => setTimeout(r, 2000 * tlTry)); result = await addRecipeToDay(activeRecipe.id, dateValue, activeServings); }
 
         btn.disabled = false;
         btn.textContent = "Legg til denne dagen";
@@ -1309,8 +1310,9 @@
           statusEl.classList.add("warn", "show");
           statusEl.textContent = "Fant ingen kundeprofil å lagre på. Åpne denne siden fra Tro&Livsstil-appen.";
         } else {
-          statusEl.classList.add("warn", "show");
-          statusEl.textContent = "Kunne ikke lagre akkurat nå. Prøv igjen om litt.";
+          statusEl.classList.remove("warn", "show");
+          statusEl.textContent = "";
+          btn.disabled = false; btn.textContent = "Prøv igjen";
         }
       });
 

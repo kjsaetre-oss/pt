@@ -1875,7 +1875,8 @@
         refs.useProgramBtn.disabled = true;
         refs.useProgramBtn.textContent = "Lagrer ...";
 
-        const result = await saveProgramToCalendar();
+        let result = await saveProgramToCalendar();
+        for (let tlTry = 1; tlTry <= 2 && !result.ok && result.reason !== "no-member"; tlTry++) { await new Promise(r => setTimeout(r, 2000 * tlTry)); result = await saveProgramToCalendar(); }
 
         refs.useProgramBtn.disabled = false;
         refs.useProgramBtn.textContent = "Legg i vanekalenderen";
@@ -1891,7 +1892,7 @@
           refs.savedNote.textContent = "Fant ingen kundeprofil å lagre på. Åpne denne siden fra Tro&Livsstil-appen, ikke i en frittstående nettleser.";
         } else {
           refs.savedNote.classList.add("warn");
-          refs.savedNote.textContent = "Kunne ikke lagre programmet akkurat nå. Prøv igjen om litt.";
+          refs.savedNote.textContent = ""; refs.savedNote.classList.remove("warn", "show"); refs.useProgramBtn.disabled = false; refs.useProgramBtn.textContent = "Prøv igjen";
         }
         refs.savedNote.classList.add("show");
       });

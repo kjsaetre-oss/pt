@@ -715,9 +715,12 @@
         }, 1600);
       } catch (e) {
         console.warn("Kunne ikke lagre tøyeprogrammet.", e);
-        showStatus("⚠️ Kunne ikke lagre. Sjekk internett og prøv igjen.", true);
+        // Ingen feilmelding til kunden (2026-11-15): prøv igjen i stillhet, så «Prøv igjen»
         confirmSaveBtn.disabled = false;
-        confirmSaveBtn.textContent = "✓ Legg i vanekalenderen";
+        const tlTries = (confirmSaveBtn.__tlTries = (confirmSaveBtn.__tlTries || 0) + 1);
+        if (tlTries <= 2) { confirmSaveBtn.textContent = "Lagrer ..."; setTimeout(() => confirmSaveBtn.click(), 2000 * tlTries); return; }
+        confirmSaveBtn.__tlTries = 0;
+        confirmSaveBtn.textContent = "Prøv igjen";
       }
     });
 

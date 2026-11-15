@@ -2024,6 +2024,16 @@
   .dpp-inbox-done{ justify-self:start; margin-top:4px; min-height:32px; padding:0 12px; border-radius:10px; border:1px solid #262b34; background:#171b22; color:#ff4e27; font:inherit; font-weight:800; font-size:.82rem; cursor:pointer; }
   .dpp-inbox-list li.is-done{ opacity:.55; }
   .dpp-inbox-actions{ display:flex; gap:6px; flex-wrap:wrap; }
+  .dpp-inbox-replybox{ display:grid; gap:6px; margin-top:6px; }
+  .dpp-inbox-replybox textarea{ width:100%; box-sizing:border-box; min-height:44px; max-height:140px; resize:vertical; border:1.5px solid #262b34; border-radius:11px; padding:9px 11px; font:inherit; font-size:16px; line-height:1.35; }
+  .dpp-inbox-replybox .dpp-inbox-row{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .dpp-inbox-replybox .dpp-ph-send{ padding:0 16px; }
+  .dpp-inbox-list li.is-done .dpp-inbox-replybox textarea{ opacity:.5; pointer-events:none; }
+  .dpp-inbox-quick{ display:flex; gap:6px; flex-wrap:wrap; }
+  .dpp-inbox-quick button{ min-height:34px; padding:0 11px; border-radius:999px; border:1px solid #262b34; background:#171b22; color:#ff4e27; font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; }
+  .dpp-inbox-quick button:active{ transform:scale(.95); }
+  .dpp-inbox-list li.is-done .dpp-inbox-quick{ display:none; }
+  .dpp-inbox-sent{ font-size:.82rem; font-weight:800; color:#ff4e27; }
   .dpp-inbox-reply{ background:#ff6441; color:#ffffff; border-color:#ff6441; }
   .dpp-coach-news-btn{ display:block; width:calc(100% - 40px); margin:12px 20px 20px; min-height:48px; border:none; border-radius:16px; background:linear-gradient(90deg,#ff6441,#ff785a); color:#ffffff; font:inherit; font-weight:900; font-size:.98rem; cursor:pointer; }
   /* Coach-popupen i samme stil som det nye dagdesignet (forhåndsvisningen i dashbordet bruker samme mål og farger) */
@@ -24910,6 +24920,8 @@ function getExercisePR(exerciseName) {
         <button type="button" class="dpp-ph-send">Send svar</button>
       </div></li>`;
   }
+  // Hurtigsvar i meldingslista: ett trykk sender svaret (2026-11-15)
+  const INBOX_QUICK_REPLIES = ["👍", "❤️", "💪 Bra jobba!", "Takk! 🙏", "Det fikser jeg 👍", "Vi tar det på neste økt"];
   function showCoachInbox(force) {
     if (!coachLink.is_coach || !dppIsCurrent()) return;
     if (document.getElementById("dppCoachInbox") || document.getElementById("dppCoachNews")) return;
@@ -24928,7 +24940,7 @@ function getExercisePR(exerciseName) {
       <div class="dpp-coach-news-card" role="dialog" aria-modal="true" aria-label="Meldinger fra kunder">
         <div class="dpp-coach-news-top">
           <div class="dpp-coach-news-hello">${list.length ? "📥 " : ""}${list.length ? (fresh ? `${fresh} ${fresh === 1 ? "ny melding" : "nye meldinger"}` : `${list.length} ${list.length === 1 ? "melding venter" : "meldinger venter"}`) : ""}${list.length && photos.length ? " · " : ""}${photos.length ? `📷 ${photos.length} ${photos.length === 1 ? "matbilde" : "matbilder"}` : ""}</div>
-          <div class="dpp-coach-news-sub">${photos.length ? "Svar på matbildene rett her – kunden ser svaret ved måltidet." : "De ligger i kalenderen din til du huker dem av."}</div>
+          <div class="dpp-coach-news-sub">${photos.length && list.length ? "Svar rett her – kunden får svaret i appen." : photos.length ? "Svar på matbildene rett her – kunden ser svaret ved måltidet." : "Skriv svaret rett under meldingen og trykk Send."}</div>
         </div>
         ${photos.length ? `<ul class="dpp-coach-news-list dpp-inbox-list dpp-ph-list">${photos.map(coachPhotoCardHtml).join("")}</ul>` : ""}
         <ul class="dpp-coach-news-list dpp-inbox-list">${list.map(t => `
@@ -24938,10 +24950,10 @@ function getExercisePR(exerciseName) {
               <strong>${escapeExHtml(t.title)}</strong>${t.seenAt ? "" : ' <span class="dpp-inbox-new">Ny</span>'}
               <small>${escapeExHtml(fmt(t.startDate))}</small>
               <span class="dpp-inbox-text">${escapeExHtml(String(t.note || "").length > 400 ? String(t.note).slice(0, 400) + "…" : String(t.note || ""))}</span>
-              <span class="dpp-inbox-actions">${t.fromMemberId ? '<button type="button" class="dpp-inbox-done dpp-inbox-reply">↩️ Svar</button>' : ""}<button type="button" class="dpp-inbox-done dpp-inbox-ok">✓ Ferdig</button></span>
+              ${t.fromMemberId ? `<span class="dpp-inbox-replybox"><span class="dpp-inbox-quick">${INBOX_QUICK_REPLIES.map(q => `<button type="button" data-quick="${escapeExHtml(q)}">${escapeExHtml(q)}</button>`).join("")}</span><textarea rows="1" maxlength="400" placeholder="Svar til ${escapeExHtml(String(t.fromName || "kunden").split(" ")[0])} …" aria-label="Svar"></textarea><span class="dpp-inbox-row"><button type="button" class="dpp-ph-send dpp-inbox-send">Send</button><button type="button" class="dpp-inbox-done dpp-inbox-ok">✓ Ferdig uten svar</button></span></span>` : '<span class="dpp-inbox-actions"><button type="button" class="dpp-inbox-done dpp-inbox-ok">✓ Ferdig</button></span>'}
             </span>
           </li>`).join("")}</ul>
-        <button type="button" class="dpp-coach-news-btn">${list.length ? "Ok – jeg tar det i kalenderen" : "Lukk"}</button>
+        <button type="button" class="dpp-coach-news-btn">Lukk</button>
       </div>`;
     if (!list.length) { const ul = wrap.querySelector(".dpp-inbox-list:not(.dpp-ph-list)"); if (ul) ul.remove(); }
     const doneIds = new Set();
@@ -24982,11 +24994,30 @@ function getExercisePR(exerciseName) {
         renderCoachLine();
       });
     });
-    wrap.querySelectorAll(".dpp-inbox-reply").forEach(btn => btn.addEventListener("click", () => {
-      const id = btn.closest("li").dataset.id;
-      close();
-      setTimeout(() => openCoachReply(id), 260);
+    const repliedIds = new Set();
+    wrap.querySelectorAll(".dpp-inbox-replybox textarea").forEach(ta => ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(140, ta.scrollHeight + 2) + "px"; }));
+    const replyFromList = async (li, txt, btn) => {
+      const task = list.find(t => t.id === li.dataset.id);
+      if (!task || !txt || li.classList.contains("is-done") || li.dataset.sending) return;
+      li.dataset.sending = "1";
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = "Sender …";
+      const ok = await sendCoachReply(task, txt);
+      delete li.dataset.sending;
+      if (!ok) { btn.disabled = false; btn.textContent = label === "Send" ? "Prøv igjen" : label; return; }
+      repliedIds.add(task.id);
+      li.classList.add("is-done");
+      const okBtn = li.querySelector(".dpp-inbox-ok"); if (okBtn) okBtn.remove();
+      const sendBtn = li.querySelector(".dpp-inbox-send");
+      if (sendBtn) sendBtn.replaceWith(Object.assign(document.createElement("span"), { className: "dpp-inbox-sent", textContent: "✓ Svar sendt: " + (txt.length > 40 ? txt.slice(0, 40) + "…" : txt) }));
+      renderCoachLine();
+    };
+    wrap.querySelectorAll(".dpp-inbox-send").forEach(btn => btn.addEventListener("click", () => {
+      const li = btn.closest("li"), ta = li.querySelector("textarea");
+      if (!ta.value.trim()) { ta.focus(); return; }
+      replyFromList(li, ta.value.trim(), btn);
     }));
+    wrap.querySelectorAll("[data-quick]").forEach(btn => btn.addEventListener("click", () => replyFromList(btn.closest("li"), btn.dataset.quick, btn)));
     wrap.querySelectorAll(".dpp-inbox-ok").forEach(btn => btn.addEventListener("click", () => {
       const li = btn.closest("li");
       doneIds.add(li.dataset.id);
@@ -24999,7 +25030,7 @@ function getExercisePR(exerciseName) {
       const today = toDateValue(new Date());
       markCoachPhotosSeen(photos.map(p => p.id));
       renderCoachLine();
-      const ids = list.filter(t => !t.seenAt || doneIds.has(t.id)).map(t => t.id);
+      const ids = list.filter(t => !repliedIds.has(t.id) && (!t.seenAt || doneIds.has(t.id))).map(t => t.id);
       if (ids.length) markInboxTasks(ids, t => {
         if (!t.seenAt) t.seenAt = now;
         if (doneIds.has(t.id)) t.doneDates = [today];
@@ -25151,8 +25182,8 @@ function getExercisePR(exerciseName) {
         if (error) throw error;
       } catch (e) {
         console.warn("Kunne ikke lagre innsjekken:", e);
-        status.textContent = "Fikk ikke lagret – sjekk nettet og prøv igjen.";
-        sendBtn.disabled = false; sendBtn.textContent = "Send innsjekken";
+        status.textContent = "";
+        sendBtn.disabled = false; sendBtn.textContent = "Prøv igjen";
         return;
       }
       data.weeklyCheckins = (data.weeklyCheckins || []).filter(c => c.id !== item.id).concat(item);
