@@ -2144,7 +2144,7 @@
     if (wrap) return;
     wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
     wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
-      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>PT · svarer så snart han kan</small></span></div>' +
+      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>' + ((window.TL_STANDALONE || {}).brand === 'figgjo' ? 'Trener' : 'PT') + ' · svarer så snart han kan</small></span></div>' +
       '<div class="ptc-list" aria-live="polite"></div>' +
       '<div class="ptc-bar"><textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv en melding …" aria-label="Melding"></textarea>' +
       '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>';

@@ -24832,6 +24832,22 @@ function getExercisePR(exerciseName) {
         }
       });
       if (error) { console.warn("Kunne ikke sende svaret:", error); return false; }
+      // Kampnotat eller mål fra en bordtennisspiller: svaret legges også rett under notatet/målet hos spilleren (2026-11-15)
+      try {
+        const pre = "inbox-message-" + task.fromMemberId + "-";
+        const ref = String(task.id || "").startsWith(pre) ? String(task.id).slice(pre.length) : "";
+        if (/^(kamp|mal)-/.test(ref)) {
+          const field = ref.startsWith("kamp-") ? "playerMatchNotes" : "playerGoals";
+          const { data: prow } = await client.rpc("tl_plan_get", { p_member_id: task.fromMemberId });
+          let pst = prow && prow.state_json; if (typeof pst === "string") pst = JSON.parse(pst);
+          const it = ((pst && pst[field]) || []).find(x => x && x.id === ref);
+          if (it) {
+            const thumb = text.trim() === "👍";
+            await client.rpc("upsert_movement_plan_list_item", { p_member_id: task.fromMemberId, p_member_name: "", p_field: field,
+              p_item: thumb ? { ...it, coachReaction: "👍", coachReactionAt: now } : { ...it, coachComment: text.slice(0, 200), coachCommentAt: now } });
+          }
+        }
+      } catch (e) { console.warn("Kunne ikke legge svaret under notatet:", e); }
       // Historikk i dashbordet (popup-logg.sql) – feiler stille uten SQL-en.
       client.rpc("tl_log_coach_reply", { p_member_id: task.fromMemberId, p_content: { text, intro: quoted ? "Svar på: «" + quoted.slice(0, 90) + "»" : "", coachUpdatedAt: now, reply: true } }).then(() => {}, () => {});
     } catch (e) {
@@ -25678,7 +25694,7 @@ function getExercisePR(exerciseName) {
     if (wrap) return;
     wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
     wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
-      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>PT · svarer så snart han kan</small></span></div>' +
+      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>' + ((window.TL_STANDALONE || {}).brand === 'figgjo' ? 'Trener' : 'PT') + ' · svarer så snart han kan</small></span></div>' +
       '<div class="ptc-list" aria-live="polite"></div>' +
       '<div class="ptc-bar"><textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv en melding …" aria-label="Melding"></textarea>' +
       '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>';
