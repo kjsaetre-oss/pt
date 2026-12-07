@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Helse – PT Kjetil</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -126,6 +127,12 @@
   .ptc-send:disabled { opacity: .35; } .ptc-send:not(:disabled):active { transform: scale(.92); }
   .ptc-send svg { width: 19px; height: 19px; fill: currentColor; margin-left: 2px; }
 
+  .ptc-push { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; background: #171b22; border-bottom: 1px solid #262b34; font: 500 13.5px/1.35 Inter, -apple-system, sans-serif; color: #f2f4f7; }
+  .ptc-push[hidden] { display: none; }
+  .ptc-push .ptc-push-t { flex: 1; }
+  .ptc-push button { border: 0; border-radius: 16px; padding: 7px 13px; font: 700 13px Inter, -apple-system, sans-serif; background: #ff6340; color: #ffffff; flex: none; }
+  .ptc-push button.ptc-push-x { background: transparent; color: #98a1ad; padding: 4px 6px; font-size: 18px; line-height: 1; }
+
 </style>
 </head>
 <body class="tl-standalone tl-brand-pt">
@@ -144,6 +151,10 @@
 
 <div class="th2-wrap">
   <div class="th2-app">
+    <header class="th2-top" aria-label="Tro &amp; Livsstil – Min helse">
+      <span class="th2-top-brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 3.5v17M6 9h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></i>Tro &amp; Livsstil</span>
+      <b class="th2-top-title">Min helse</b>
+    </header>
     <section class="th2-hero">
       <div class="th2-hero-glow th2-hero-glow-1"></div>
       <div class="th2-hero-glow th2-hero-glow-2"></div>
@@ -159,7 +170,7 @@
       <div class="th2-weekdays" id="th2Weekdays"></div>
       <div class="th2-ring" id="th2Ring"></div>
       <div class="th2-circles" id="th2Circles"></div>
-      <button type="button" class="th2-checkin-btn" id="th2CheckinBtn">☀️ Morgensjekk – registrer alt på én gang</button>
+      <button type="button" class="th2-checkin-btn" id="th2CheckinBtn"><svg class="th2-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Morgensjekk – registrer alt på én gang</button>
       <div class="th2-hero-bottom-fade"></div>
     </section>
 
@@ -762,11 +773,11 @@
 
     /* ══════════════════════════════════════════════════════════════════
        MØRKT PREMIUM-TEMA (alternativ B, valgt 2026-10-02): dyp lilla
-       (#0e1116 / #171b22 / #1f242d) med gull (#ff6b4a), som logofargene.
+       (#f4f3ee / #fffefa / #eef3ee) med gull (#2f6046), som logofargene.
        Ligger sist og med høyere spesifisitet, så det overstyrer de lyse og
        fargede blokkene over uten at de må slettes.
        ══════════════════════════════════════════════════════════════════ */
-    .th2-wrap.th2-wrap{ --gold:#ff6b4a; --ink:#0e1116; --panel:#171b22; --panel-2:#1f242d; --edge:#262b34; --lilac:#98a1ad; --pale:#f2f4f7;
+    .th2-wrap.th2-wrap{ --gold:#2f6046; --ink:#f4f3ee; --panel:#fffefa; --panel-2:#eef3ee; --edge:#e1e8e1; --lilac:#6f7b73; --pale:#18241e;
       background:var(--ink) !important; color:var(--pale) !important; min-height:100vh; padding-bottom:48px !important; }
     .th2-wrap .th2-app .th2-hero{ background:var(--panel) !important; border:1px solid var(--edge) !important; box-shadow:none !important; color:var(--pale) !important; }
     .th2-wrap .th2-hero::before,.th2-wrap .th2-hero-glow,.th2-wrap .th2-hero-bottom-fade{ display:none !important; }
@@ -777,34 +788,34 @@
     .th2-wrap .th2-week-label{ color:var(--gold) !important; text-transform:uppercase; }
     .th2-wrap .th2-weekdays .th2-day{ background:var(--panel-2) !important; border:1px solid transparent !important; color:var(--lilac) !important; box-shadow:none !important; }
     .th2-wrap .th2-weekdays .th2-day .th2-day-num{ color:var(--pale) !important; background:transparent !important; box-shadow:none !important; }
-    .th2-wrap .th2-weekdays .th2-day.today{ border-color:rgba(255,107,74,.45) !important; }
-    .th2-wrap .th2-weekdays .th2-day.active{ background:var(--gold) !important; color:#4a3818 !important; }
-    .th2-wrap .th2-weekdays .th2-day.active .th2-day-num{ color:#2a1d10 !important; }
+    .th2-wrap .th2-weekdays .th2-day.today{ border-color:rgba(47,96,70,.45) !important; }
+    .th2-wrap .th2-weekdays .th2-day.active{ background:var(--gold) !important; color:#ffffff !important; }
+    .th2-wrap .th2-weekdays .th2-day.active .th2-day-num{ color:#ffffff !important; }
     .th2-wrap .th2-day-logged{ background:var(--gold) !important; }
 
     /* Siden i movement.os har hvit bakgrunn under blokken – gjør hele siden
        lilla når «Min helse» ligger på den (gjelder bare sider med .th2-wrap). */
-    html:has(.th2-wrap), body:has(.th2-wrap){ background:#0e1116 !important; }
+    html:has(.th2-wrap), body:has(.th2-wrap){ background:#f4f3ee !important; }
     .th2-ring{ position:relative; z-index:2; display:flex; justify-content:center; margin:4px 0 18px; }
     .th2-ring-box{ position:relative; width:190px; height:190px; }
     .th2-ring-box svg{ width:100%; height:100%; transform:rotate(-90deg); }
-    .th2-ring-track{ fill:none; stroke:#1f242d; stroke-width:14; }
-    .th2-ring-fill{ fill:none; stroke:#ff6b4a; stroke-width:14; stroke-linecap:round; transition:stroke-dashoffset .5s ease; }
+    .th2-ring-track{ fill:none; stroke:#e6ede6; stroke-width:14; }
+    .th2-ring-fill{ fill:none; stroke:#2f6046; stroke-width:14; stroke-linecap:round; transition:stroke-dashoffset .5s ease; }
     .th2-ring-in{ position:absolute; inset:18px; display:grid; place-content:center; text-align:center; gap:2px; }
-    .th2-ring-in small{ font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#98a1ad; }
-    .th2-ring-in div{ font-size:2.6rem; font-weight:900; line-height:1.05; color:#f2f4f7; letter-spacing:-.03em; }
-    .th2-ring-in div span{ font-size:.95rem; font-weight:700; color:#98a1ad; margin-left:3px; letter-spacing:0; }
-    .th2-ring-in em{ font-style:normal; font-size:12px; font-weight:700; color:#ff6b4a; line-height:1.3; }
+    .th2-ring-in small{ font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#6f7b73; }
+    .th2-ring-in div{ font-size:2.6rem; font-weight:900; line-height:1.05; color:#18241e; letter-spacing:-.03em; }
+    .th2-ring-in div span{ font-size:.95rem; font-weight:700; color:#6f7b73; margin-left:3px; letter-spacing:0; }
+    .th2-ring-in em{ font-style:normal; font-size:12px; font-weight:700; color:#2f6046; line-height:1.3; }
 
     .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-top,
-    .th2-wrap .th2-app .th2-circles .th2-circle .th2-add-metric-top{ background:transparent !important; border:2px solid #2f3540 !important; box-shadow:none !important; backdrop-filter:none !important; transform:none; }
+    .th2-wrap .th2-app .th2-circles .th2-circle .th2-add-metric-top{ background:transparent !important; border:2px solid #c9dccf !important; box-shadow:none !important; backdrop-filter:none !important; transform:none; }
     .th2-wrap .th2-app .th2-circles .th2-circle .th2-circle-top::after{ display:none; }
     .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-number{ color:var(--pale) !important; }
     .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-icon{ font-size:12px; opacity:.75; }
-    .th2-wrap .th2-app .th2-circles .th2-circle.active[data-metric] .th2-circle-top{ border-color:var(--gold) !important; background:rgba(255,107,74,.08) !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.active[data-metric] .th2-circle-top{ border-color:var(--gold) !important; background:rgba(47,96,70,.08) !important; }
     .th2-wrap .th2-app .th2-circles .th2-circle.active[data-metric] .th2-circle-number{ color:var(--gold) !important; }
     .th2-wrap .th2-app .th2-circles .th2-circle.empty[data-metric] .th2-circle-top{ border-style:dashed !important; }
-    .th2-wrap .th2-app .th2-circles .th2-circle .th2-add-metric-top{ border-style:dashed !important; border-color:rgba(255,107,74,.5) !important; color:var(--gold) !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle .th2-add-metric-top{ border-style:dashed !important; border-color:rgba(47,96,70,.5) !important; color:var(--gold) !important; }
     .th2-wrap .th2-circle-label{ color:var(--lilac) !important; }
     .th2-wrap .th2-circle.active .th2-circle-label{ color:var(--gold) !important; }
 
@@ -814,82 +825,156 @@
     .th2-wrap .th2-helper,.th2-wrap .th2-empty,.th2-wrap .th2-subtle-note{ color:var(--lilac) !important; }
 
     .th2-wrap .th2-app .th2-dynamic[data-metric]{ background:var(--panel-2) !important; border:1px solid var(--edge) !important; box-shadow:none !important; backdrop-filter:none !important; }
-    .th2-wrap .th2-dynamic label{ color:#98a1ad !important; }
+    .th2-wrap .th2-dynamic label{ color:#6f7b73 !important; }
     .th2-wrap .th2-app .th2-goal-display{ background:var(--panel-2) !important; border:1px solid var(--edge) !important; box-shadow:none !important; }
-    .th2-wrap .th2-goal-icon{ background:#1f242d !important; box-shadow:none !important; }
-    .th2-wrap .th2-goal-display-label{ color:#98a1ad !important; }
+    .th2-wrap .th2-goal-icon{ background:#e6ede6 !important; box-shadow:none !important; }
+    .th2-wrap .th2-goal-display-label{ color:#6f7b73 !important; }
     .th2-wrap .th2-goal-display-value{ color:var(--pale) !important; }
     .th2-wrap .th2-goal-distance{ color:var(--gold) !important; }
-    .th2-wrap .th2-goal-progress{ background:#1f242d !important; border-color:transparent !important; }
+    .th2-wrap .th2-goal-progress{ background:#e6ede6 !important; border-color:transparent !important; }
     .th2-wrap .th2-goal-progress-fill{ background:var(--gold) !important; }
 
-    .th2-wrap .th2-app .th2-inline-save input,.th2-wrap .th2-app .th2-goal-input,.th2-wrap .th2-app .th2-pain-note{ background:#1f242d !important; border:1px solid #2f3540 !important; color:var(--pale) !important; box-shadow:none !important; }
-    .th2-wrap .th2-app .th2-inline-save input::placeholder,.th2-wrap .th2-app .th2-goal-input::placeholder,.th2-wrap .th2-app .th2-pain-note::placeholder{ color:#7e6a99 !important; }
-    .th2-wrap .th2-inline-btn{ background:var(--gold) !important; color:#2a1d10 !important; box-shadow:none !important; }
-    .th2-wrap .th2-app .th2-goal-btn{ background:transparent !important; border:1px solid rgba(255,107,74,.45) !important; color:var(--gold) !important; box-shadow:none !important; }
-    .th2-wrap .th2-app .th2-score-btn{ background:#1f242d !important; border:1px solid #2f3540 !important; color:#c9cfd8 !important; box-shadow:none !important; }
-    .th2-wrap .th2-app .th2-score-btn.active{ background:var(--gold) !important; border-color:var(--gold) !important; color:#2a1d10 !important; }
-    .th2-wrap .th2-slider{ background:#1f242d !important; }
+    .th2-wrap .th2-app .th2-inline-save input,.th2-wrap .th2-app .th2-goal-input,.th2-wrap .th2-app .th2-pain-note{ background:#e6ede6 !important; border:1px solid #c9dccf !important; color:var(--pale) !important; box-shadow:none !important; }
+    .th2-wrap .th2-app .th2-inline-save input::placeholder,.th2-wrap .th2-app .th2-goal-input::placeholder,.th2-wrap .th2-app .th2-pain-note::placeholder{ color:#9aa69e !important; }
+    .th2-wrap .th2-inline-btn{ background:var(--gold) !important; color:#ffffff !important; box-shadow:none !important; }
+    .th2-wrap .th2-app .th2-goal-btn{ background:transparent !important; border:1px solid rgba(47,96,70,.45) !important; color:var(--gold) !important; box-shadow:none !important; }
+    .th2-wrap .th2-app .th2-score-btn{ background:#e6ede6 !important; border:1px solid #c9dccf !important; color:#3f4d45 !important; box-shadow:none !important; }
+    .th2-wrap .th2-app .th2-score-btn.active{ background:var(--gold) !important; border-color:var(--gold) !important; color:#ffffff !important; }
+    .th2-wrap .th2-slider{ background:#e6ede6 !important; }
     .th2-wrap .th2-slider::-webkit-slider-thumb{ background:var(--gold) !important; border-color:var(--ink) !important; box-shadow:none !important; }
     .th2-wrap .th2-slider::-moz-range-thumb{ background:var(--gold) !important; border-color:var(--ink) !important; box-shadow:none !important; }
     .th2-wrap .th2-slider-value{ color:var(--gold) !important; }
     .th2-wrap .th2-slider-labels{ color:var(--lilac) !important; }
-    .th2-wrap .th2-app .th2-pain-popup-btn,.th2-wrap .th2-app .th2-yesterday-btn{ background:transparent !important; border:1px dashed #2f3540 !important; color:#c9cfd8 !important; }
+    .th2-wrap .th2-app .th2-pain-popup-btn,.th2-wrap .th2-app .th2-yesterday-btn{ background:transparent !important; border:1px dashed #c9dccf !important; color:#3f4d45 !important; }
     .th2-wrap .th2-yesterday-btn strong{ color:var(--gold) !important; }
 
-    .th2-wrap .th2-insight-good{ background:rgba(122,184,154,.12) !important; color:#9fd4b8 !important; border-color:rgba(122,184,154,.3) !important; }
-    .th2-wrap .th2-insight-warn{ background:rgba(232,196,114,.10) !important; color:#ff8d73 !important; border-color:rgba(232,196,114,.3) !important; }
-    .th2-wrap .th2-insight-best{ background:rgba(255,107,74,.16) !important; color:var(--gold) !important; border-color:rgba(255,107,74,.4) !important; }
+    .th2-wrap .th2-insight-good{ background:rgba(122,184,154,.12) !important; color:#2f7a54 !important; border-color:rgba(122,184,154,.3) !important; }
+    .th2-wrap .th2-insight-warn{ background:rgba(232,196,114,.10) !important; color:#8a6800 !important; border-color:rgba(232,196,114,.3) !important; }
+    .th2-wrap .th2-insight-best{ background:rgba(47,96,70,.16) !important; color:var(--gold) !important; border-color:rgba(47,96,70,.4) !important; }
     .th2-wrap .th2-app .th2-ref-box{ background:var(--panel-2) !important; border-color:var(--edge) !important; }
-    .th2-wrap .th2-ref-title,.th2-wrap .th2-ref-label{ color:#98a1ad !important; }
+    .th2-wrap .th2-ref-title,.th2-wrap .th2-ref-label{ color:#6f7b73 !important; }
 
     .th2-wrap .th2-app .th2-chart-wrap{ background:var(--panel-2) !important; border-color:var(--edge) !important; box-shadow:none !important; backdrop-filter:none !important; }
     .th2-wrap .th2-chart-wrap::before{ display:none; }
     .th2-wrap .th2-app .th2-history-item,.th2-wrap .th2-app .th2-history-item[data-metric]{ background:var(--panel-2) !important; border:1px solid var(--edge) !important; box-shadow:none !important; backdrop-filter:none !important; }
     .th2-wrap .th2-app .th2-history-item .th2-history-date{ color:var(--pale) !important; }
     .th2-wrap .th2-app .th2-history-item .th2-history-main{ color:var(--gold) !important; }
-    .th2-wrap .th2-app .th2-history-item .th2-history-chip{ background:#1f242d !important; border-color:#2f3540 !important; color:#c9cfd8 !important; }
+    .th2-wrap .th2-app .th2-history-item .th2-history-chip{ background:#e6ede6 !important; border-color:#c9dccf !important; color:#3f4d45 !important; }
 
-    .th2-wrap .th2-saved{ background:rgba(255,107,74,.14) !important; border-color:rgba(255,107,74,.4) !important; color:var(--gold) !important; }
-    .th2-wrap .th2-saved.error{ background:rgba(217,128,128,.14) !important; border-color:rgba(217,128,128,.4) !important; color:#f0b4b4 !important; }
-    .th2-wrap .th2-saved.info{ background:rgba(156,139,179,.14) !important; border-color:rgba(156,139,179,.4) !important; color:#c9cfd8 !important; }
-    .th2-wrap .th2-warning{ background:rgba(232,196,114,.10) !important; border-color:rgba(232,196,114,.35) !important; color:#ff8d73 !important; }
+    .th2-wrap .th2-saved{ background:rgba(47,96,70,.14) !important; border-color:rgba(47,96,70,.4) !important; color:var(--gold) !important; }
+    .th2-wrap .th2-saved.error{ background:rgba(217,128,128,.14) !important; border-color:rgba(217,128,128,.4) !important; color:#9a3333 !important; }
+    .th2-wrap .th2-saved.info{ background:rgba(156,139,179,.14) !important; border-color:rgba(156,139,179,.4) !important; color:#3f4d45 !important; }
+    .th2-wrap .th2-warning{ background:rgba(232,196,114,.10) !important; border-color:rgba(232,196,114,.35) !important; color:#8a6800 !important; }
 
     .th2-wrap .th2-modal-card{ background:var(--panel) !important; border-color:var(--edge) !important; }
     .th2-wrap .th2-modal-head h3{ color:var(--pale) !important; }
-    .th2-wrap .th2-modal-close{ background:#1f242d !important; border-color:#2f3540 !important; color:var(--pale) !important; }
-    .th2-wrap .th2-app ~ .th2-modal .th2-pick,.th2-wrap .th2-modal .th2-pick{ background:#1f242d !important; border-color:#2f3540 !important; color:#c9cfd8 !important; box-shadow:none !important; }
-    .th2-wrap .th2-modal .th2-pick.active{ background:rgba(255,107,74,.14) !important; border-color:var(--gold) !important; color:var(--gold) !important; }
-    .th2-wrap .th2-modal .th2-pain-option{ background:#1f242d !important; border-color:#2f3540 !important; color:#c9cfd8 !important; }
-    .th2-wrap .th2-modal .th2-pain-option.active{ background:rgba(255,107,74,.14) !important; border-color:var(--gold) !important; color:var(--gold) !important; }
-    .th2-wrap .th2-modal .th2-btn{ background:transparent; border:1px solid #2f3540; color:#c9cfd8; border-radius:14px; padding:0 16px; font-weight:800; }
-    .th2-wrap .th2-ref-status.optimal{ background:rgba(122,184,154,.14); color:#9fd4b8; border-color:rgba(122,184,154,.35); }
-    .th2-wrap .th2-ref-status.warning{ background:rgba(232,196,114,.12); color:#ff8d73; border-color:rgba(232,196,114,.35); }
-    .th2-wrap .th2-ref-status.danger{ background:rgba(217,128,128,.14); color:#f0b4b4; border-color:rgba(217,128,128,.35); }
-    .th2-wrap .th2-ref-status.info{ background:rgba(136,180,214,.14); color:#b5d4ee; border-color:rgba(136,180,214,.35); }
+    .th2-wrap .th2-modal-close{ background:#e6ede6 !important; border-color:#c9dccf !important; color:var(--pale) !important; }
+    .th2-wrap .th2-app ~ .th2-modal .th2-pick,.th2-wrap .th2-modal .th2-pick{ background:#e6ede6 !important; border-color:#c9dccf !important; color:#3f4d45 !important; box-shadow:none !important; }
+    .th2-wrap .th2-modal .th2-pick.active{ background:rgba(47,96,70,.14) !important; border-color:var(--gold) !important; color:var(--gold) !important; }
+    .th2-wrap .th2-modal .th2-pain-option{ background:#e6ede6 !important; border-color:#c9dccf !important; color:#3f4d45 !important; }
+    .th2-wrap .th2-modal .th2-pain-option.active{ background:rgba(47,96,70,.14) !important; border-color:var(--gold) !important; color:var(--gold) !important; }
+    .th2-wrap .th2-modal .th2-btn{ background:transparent; border:1px solid #c9dccf; color:#3f4d45; border-radius:14px; padding:0 16px; font-weight:800; }
+    .th2-wrap .th2-ref-status.optimal{ background:rgba(122,184,154,.14); color:#2f7a54; border-color:rgba(122,184,154,.35); }
+    .th2-wrap .th2-ref-status.warning{ background:rgba(232,196,114,.12); color:#8a6800; border-color:rgba(232,196,114,.35); }
+    .th2-wrap .th2-ref-status.danger{ background:rgba(217,128,128,.14); color:#9a3333; border-color:rgba(217,128,128,.35); }
+    .th2-wrap .th2-ref-status.info{ background:rgba(136,180,214,.14); color:#2c5282; border-color:rgba(136,180,214,.35); }
     .th2-wrap .th2-metric-picker{ display:grid; gap:14px; }
-    .th2-pick-head{ font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#ff6b4a; margin-bottom:8px; }
+    .th2-pick-head{ font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#2f6046; margin-bottom:8px; }
     .th2-pick-row{ display:flex; flex-wrap:wrap; gap:8px; }
     .th2-wrap .th2-modal-card{ max-height:82vh; overflow:auto; margin-top:7vh; }
-    .th2-wrap .th2-circle.stale .th2-circle-top::before{ content:""; position:absolute; top:5px; right:9px; width:9px; height:9px; border-radius:50%; background:#ff6b4a; box-shadow:0 0 0 2px #171b22; z-index:2; }
-    .th2-stale-note{ margin:0 0 6px; font-size:13px; font-weight:700; color:#ff6b4a; }
-    .th2-checkin-btn{ position:relative; z-index:2; display:block; width:100%; margin:16px 0 0; min-height:46px; border-radius:16px; border:1px solid rgba(255,107,74,.45); background:rgba(255,107,74,.08); color:#ff6b4a; font:inherit; font-weight:800; font-size:14px; cursor:pointer; }
+    .th2-wrap .th2-circle.stale .th2-circle-top::before{ content:""; position:absolute; top:5px; right:9px; width:9px; height:9px; border-radius:50%; background:#2f6046; box-shadow:0 0 0 2px #fffefa; z-index:2; }
+    .th2-stale-note{ margin:0 0 6px; font-size:13px; font-weight:700; color:#2f6046; }
+    .th2-checkin-btn{ position:relative; z-index:2; display:block; width:100%; margin:16px 0 0; min-height:46px; border-radius:16px; border:1px solid rgba(47,96,70,.45); background:rgba(47,96,70,.08); color:#2f6046; font:inherit; font-weight:800; font-size:14px; cursor:pointer; }
     .th2-wrap .th2-inline-btn-text{ white-space:nowrap; }
     .th2-checkin-list{ display:grid; gap:8px; margin-bottom:6px; }
-    .th2-checkin-row{ display:grid; grid-template-columns:1fr 110px; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; background:#1f242d; border:1px solid #262b34; }
-    .th2-checkin-row span{ font-size:14px; font-weight:800; color:#f2f4f7; }
-    .th2-checkin-row small{ font-weight:600; color:#98a1ad; }
-    .th2-checkin-row input{ width:100%; min-height:42px; border-radius:12px; border:1px solid #2f3540; background:#1f242d; color:#f2f4f7; font:inherit; font-size:16px; font-weight:700; padding:0 10px; text-align:right; }
-    .th2-checkin-row input::placeholder{ color:#7e6a99; }
+    .th2-checkin-row{ display:grid; grid-template-columns:1fr 110px; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; background:#eef3ee; border:1px solid #e1e8e1; }
+    .th2-checkin-row span{ font-size:14px; font-weight:800; color:#18241e; }
+    .th2-checkin-row small{ font-weight:600; color:#6f7b73; }
+    .th2-checkin-row input{ width:100%; min-height:42px; border-radius:12px; border:1px solid #c9dccf; background:#e6ede6; color:#18241e; font:inherit; font-size:16px; font-weight:700; padding:0 10px; text-align:right; }
+    .th2-checkin-row input::placeholder{ color:#9aa69e; }
     .th2-period{ display:flex; gap:6px; margin:0 0 10px; }
-    .th2-period button{ flex:1; min-height:34px; border-radius:12px; border:1px solid #2f3540; background:transparent; color:#c9cfd8; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
-    .th2-period button.active{ background:#ff6b4a; border-color:#ff6b4a; color:#2a1d10; }
-    .th2-how{ margin:2px 0 4px; border-radius:14px; background:rgba(255,107,74,.07); border:1px solid rgba(255,107,74,.22); padding:0 12px; }
-    .th2-how summary{ cursor:pointer; list-style:none; padding:10px 0; font-size:13px; font-weight:800; color:#ff6b4a; }
+    .th2-period button{ flex:1; min-height:34px; border-radius:12px; border:1px solid #c9dccf; background:transparent; color:#3f4d45; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .th2-period button.active{ background:#2f6046; border-color:#2f6046; color:#ffffff; }
+    .th2-how{ margin:2px 0 4px; border-radius:14px; background:rgba(47,96,70,.07); border:1px solid rgba(47,96,70,.22); padding:0 12px; }
+    .th2-how summary{ cursor:pointer; list-style:none; padding:10px 0; font-size:13px; font-weight:800; color:#2f6046; }
     .th2-how summary::-webkit-details-marker{ display:none; }
-    .th2-how p{ margin:0 0 10px; font-size:13px; line-height:1.55; color:#e6dcf2; }
-    .th2-how p.th2-how-tips{ color:#98a1ad; font-size:12px; }
+    .th2-how p{ margin:0 0 10px; font-size:13px; line-height:1.55; color:#3f4d45; }
+    .th2-how p.th2-how-tips{ color:#6f7b73; font-size:12px; }
     @media (max-width:560px){ .th2-ring-box{ width:170px; height:170px; } .th2-ring-in div{ font-size:2.2rem; } }
+  
+    /* ══ LYS SKOGGRØNN (alternativ A, valgt 2026-11-20) ══
+       Samme oppsett som før, men lyst og grønt som resten av appen.
+       Fargene over er byttet fra lilla/gull til grønt. Disse reglene finjusterer. */
+    .th2-wrap.th2-wrap{ background:#f4f3ee !important; color:#18241e !important; }
+    .th2-wrap .th2-app .th2-hero{ background:#fffefa !important; border-color:#e6ebe4 !important; box-shadow:0 1px 2px rgba(24,36,30,.05), 0 18px 36px -26px rgba(24,36,30,.35) !important; }
+    .th2-wrap .th2-app .th2-card{ background:#fffefa !important; border-color:#e6ebe4 !important; }
+    .th2-wrap .th2-weekdays .th2-day{ background:#f1f4ef !important; color:#6f7b73 !important; }
+    .th2-wrap .th2-weekdays .th2-day .th2-day-num{ color:#18241e !important; }
+    .th2-wrap .th2-weekdays .th2-day.active{ background:#2f6046 !important; color:#cfe5d6 !important; box-shadow:0 10px 20px -10px rgba(47,96,70,.7) !important; }
+    .th2-wrap .th2-weekdays .th2-day.active .th2-day-num{ color:#fff !important; }
+    .th2-wrap .th2-weekdays .th2-day.active .th2-day-logged{ background:#fff !important; }
+    .th2-wrap .th2-week-nav{ background:#f1f4ef !important; }
+    /* Målingene kunden har valgt: hvite, tydelige sirkler – også før noe er registrert */
+    .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-top{ background:#ffffff !important; border:2px solid #d5e2d8 !important; box-shadow:0 1px 2px rgba(24,36,30,.06) !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-icon{ opacity:1 !important; font-size:14px; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.active[data-metric] .th2-circle-top{ border-color:#2f6046 !important; background:#eef5ef !important; box-shadow:0 0 0 3px rgba(47,96,70,.12) !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.active[data-metric] .th2-circle-number{ color:#2f6046 !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.empty[data-metric] .th2-circle-top{ border-style:solid !important; border-color:#c9dccf !important; background:#ffffff !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.empty[data-metric] .th2-circle-number{ opacity:1 !important; color:#3f7a5a !important; font-size:20px; font-weight:700; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.empty .th2-circle-label{ color:#3f4d45 !important; }
+    .th2-wrap .th2-circle-label{ color:#3f4d45 !important; font-weight:700; }
+    .th2-wrap .th2-circle.active .th2-circle-label{ color:#2f6046 !important; }
+    .th2-wrap .th2-app .th2-circles .th2-circle .th2-add-metric-top{ background:transparent !important; border:2px dashed #b9cfc0 !important; color:#2f6046 !important; }
+    .th2-wrap .th2-circle.stale .th2-circle-top::before{ background:#e2bd72 !important; box-shadow:0 0 0 2px #fffefa !important; }
+    .th2-ring-track{ stroke:#e2eae3 !important; }
+    .th2-ring-in div{ color:#18241e !important; }
+    /* Morgensjekk som tydelig grønn knapp */
+    .th2-wrap .th2-checkin-btn{ background:#2f6046 !important; border-color:#2f6046 !important; color:#fff !important; box-shadow:0 12px 24px -14px rgba(47,96,70,.8); }
+    .th2-wrap .th2-inline-btn, .th2-wrap .th2-app .th2-score-btn.active, .th2-period button.active{ color:#fff !important; }
+    .th2-wrap .th2-app .th2-inline-save input, .th2-wrap .th2-app .th2-goal-input, .th2-wrap .th2-app .th2-pain-note{ background:#ffffff !important; border-color:#d5e2d8 !important; }
+    .th2-wrap .th2-modal-backdrop{ background:rgba(16,30,22,.4); }
+    .th2-checkin-row input{ background:#ffffff !important; }
+  
+    /* ══ FINPUSS (2026-11-20): topp med bilde, ikoner, rolig uke, tydelig historikk ══ */
+    .th2-wrap .th2-top{ position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; gap:4px; min-height:176px; padding:22px 22px; border-radius:26px 26px 0 0; color:#fff;
+      background:linear-gradient(180deg, rgba(12,28,20,.10) 0%, rgba(12,28,20,.78) 100%), url("https://images.unsplash.com/photo-1758438919146-f3f59a6d2544?w=900&q=70&fm=jpg&fit=crop") center 35%/cover, #24503a; }
+    .th2-wrap .th2-top-brand{ display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+    .th2-wrap .th2-top-brand i{ width:22px; height:22px; border-radius:7px; background:#111; color:#fff; display:grid; place-items:center; font-style:normal; font-size:12px; letter-spacing:0; }
+    .th2-wrap .th2-top-title{ font-size:32px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+    .th2-wrap .th2-app .th2-hero{ border-top-left-radius:0 !important; border-top-right-radius:0 !important; border-top:none !important; padding-top:16px !important; }
+    .th2-wrap .th2-hero-top{ padding-top:0 !important; margin-bottom:12px !important; justify-content:center !important; }
+    .th2-wrap .th2-week-label{ min-width:150px !important; }
+    .th2-wrap .th2-day-sub{ display:none !important; }
+    .th2-wrap .th2-weekdays .th2-day{ min-height:56px !important; justify-content:center; }
+    .th2-wrap .th2-app .th2-circles .th2-circle .th2-circle-icon{ display:grid; place-items:center; }
+    .th2-wrap .th2-ico{ width:20px; height:20px; fill:none; stroke:#2f6046; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .th2-wrap .th2-circle.empty .th2-ico{ stroke:#6f7b73; }
+    .th2-wrap .th2-app .th2-circles .th2-circle[data-metric] .th2-circle-number{ font-size:12.5px !important; font-weight:800; letter-spacing:-.01em; }
+    .th2-ring-box.no-goal .th2-ring-fill{ stroke:#cfe1d4 !important; }
+    .th2-wrap .th2-top{ margin-bottom:-8px; }
+    /* Toppen går helt opp og ut i kantene (som Hjem); det hvite kortet ligger litt oppå bildet. */
+    .th2-wrap.th2-wrap{ padding-top:0 !important; border-radius:0 !important; }
+    .th2-wrap .th2-top{ margin:0 -12px -26px !important; border-radius:0 !important; padding-bottom:44px !important; min-height:200px !important; }
+    .th2-wrap .th2-app .th2-hero{ position:relative; z-index:3; border-top-left-radius:26px !important; border-top-right-radius:26px !important; }
+    @media (max-width:560px){
+      .th2-wrap .th2-top{ margin:0 -8px -24px !important; min-height:184px !important; padding-bottom:40px !important; }
+      .th2-wrap .th2-app .th2-hero{ border-top-left-radius:22px !important; border-top-right-radius:22px !important; }
+    }
+    .th2-wrap .th2-checkin-btn{ display:flex !important; align-items:center; justify-content:center; gap:9px; }
+    .th2-sun{ width:19px; height:19px; fill:none; stroke:#e2bd72; stroke-width:2; stroke-linecap:round; flex:none; }
+    .th2-checkin-row > span{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    .th2-checkin-ico{ width:30px; height:30px; border-radius:10px; background:#ffffff; border:1px solid #d5e2d8; display:grid; place-items:center; flex:none; font-size:14px; }
+    .th2-checkin-ico .th2-ico{ width:17px; height:17px; }
+    .th2-wrap .th2-app .th2-circles .th2-circle.empty[data-metric] .th2-circle-number{ font-size:19px !important; font-weight:700; color:#3f7a5a !important; }
+    .th2-wrap .th2-app .th2-history-item .th2-history-chip{ background:#ffffff !important; border:1px solid #d5e2d8 !important; color:#2f6046 !important; backdrop-filter:none !important; filter:none !important; opacity:1 !important; }
+    .th2-wrap .th2-app .th2-history-item .th2-chip-delete{ background:#f6e8e8 !important; color:#9a3333 !important; }
+    .th2-wrap .th2-modal-actions{ align-items:center; }
+    .th2-wrap .th2-modal-actions .th2-inline-btn-text{ width:auto !important; min-width:128px !important; height:48px !important; padding:0 22px !important; }
+    .th2-wrap .th2-modal .th2-btn{ min-height:48px; }
+    @media (max-width:560px){
+      .th2-wrap .th2-top{ min-height:156px; padding:18px 18px; border-radius:22px 22px 0 0; }
+      .th2-wrap .th2-top-title{ font-size:29px; }
+    }
   </style>
 
   <script data-tl-widget="min-helse-1to1">
@@ -1003,7 +1088,26 @@
       function formatDate(dateStr){ const d = parseIso(dateStr); return d.toLocaleDateString("no-NO",{day:"2-digit",month:"2-digit",year:"numeric"}); }
       function latestMetricValue(metric){ const arr = sortedEntries().filter(e => e[metric] != null); if(!arr.length) return null; return arr[arr.length - 1][metric]; }
       function selectedDayMetricValue(metric){ const row = entries.find(e => e.date === selectedDate); return row ? row[metric] : null; }
-      function circleMetricValueText(metric){ const todayValue = selectedDayMetricValue(metric); const fallbackValue = latestMetricValue(metric); const value = todayValue != null ? todayValue : fallbackValue; if(value == null) return "–"; const shortUnit = metrics[metric].shortUnit ?? metrics[metric].unit ?? ""; if(shortUnit){ return `${String(value).replace(".", ",")} ${shortUnit}`; } return String(value).replace(".", ","); }
+      // Linjeikoner for målingene øverst (samme strektykkelse og farge). Mangler en måling
+      // eget ikon, brukes emojien fra metrics.
+      const TH2_ICONS = {
+        weight:'<path d="M5 20h14l-1.6-10.5A2 2 0 0 0 15.4 8H8.6a2 2 0 0 0-2 1.5z"/><circle cx="12" cy="5" r="2"/><path d="M12 11.5v3"/>',
+        waist:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/>',
+        hrv:'<path d="M3 12h4l2-5 3 10 2-6 2 3h5"/>',
+        restingpulse:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+        energy:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+        pain:'<circle cx="12" cy="12" r="8.5"/><path d="M9 15c1.6-1.4 4.4-1.4 6 0M9 9.5h.01M15 9.5h.01"/>',
+        sleep:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+        water:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/>',
+        steps:'<path d="M8 3c2 0 3 2.5 3 5.5S10 14 8 14s-3-2.5-3-5.5S6 3 8 3zM16 9c2 0 3 2.5 3 5.5S18 20 16 20s-3-2.5-3-5.5S14 9 16 9z"/>',
+        mood:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1.9 2 5.1 2 7 0M9 9.5h.01M15 9.5h.01"/>',
+        recovery:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+        stress:'<path d="M12 4a6 6 0 0 0-6 6c0 2.2 1.2 3.4 2 4.5V18h8v-3.5c.8-1.1 2-2.3 2-4.5a6 6 0 0 0-6-6zM10 21h4"/>'
+      };
+      function circleIcon(key){ const d = TH2_ICONS[key]; return d ? `<svg class="th2-ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>` : metrics[key].icon; }
+      // Enhet som vises i sirklene når målingen selv ikke har kort enhet.
+      const TH2_CIRCLE_UNIT = { hrv:"ms" };
+      function circleMetricValueText(metric){ const todayValue = selectedDayMetricValue(metric); const fallbackValue = latestMetricValue(metric); const value = todayValue != null ? todayValue : fallbackValue; if(value == null) return "–"; const shortUnit = metrics[metric].shortUnit || TH2_CIRCLE_UNIT[metric] || ""; if(shortUnit){ return `${String(value).replace(".", ",")}${shortUnit.startsWith("/") ? "" : " "}${shortUnit}`; } return String(value).replace(".", ","); }
       function selectedDayPainAreas(){ const row = entries.find(e => e.date === selectedDate); return row && Array.isArray(row.painAreas) ? row.painAreas : []; }
       function selectedDayPainNote(){ const row = entries.find(e => e.date === selectedDate); return row && row.painNote ? row.painNote : ""; }
       function currentGoal(metric){ return goals[metric] ?? ""; }
@@ -1104,16 +1208,44 @@
       // brukes den gamle direkte måten – så siden aldri slutter å virke.
       const MEMBER_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       function rpcMemberId(){ const id = String(memberIdentity?.movement_customer_id || "").trim(); return MEMBER_ID_RE.test(id) ? id : ""; }
+      // Lagringslogg (lagringslogg.sql): når skyen ikke tar imot, skrives årsaken i stillhet
+      // til tl_sync_log, så coachen ser den i dashbordet. Kunden ser aldri noe.
+      let lastSyncError = "";
+      async function reportSyncIssue(action, error){
+        try{
+          const rawId = String(window.MVT_memberData?.id || memberIdentity?.movement_customer_id || "").trim();
+          const throttleKey = "th2_synclog_" + action;
+          const last = Number(localStorage.getItem(throttleKey) || 0);
+          if(Date.now() - last < 30 * 60 * 1000) return;
+          localStorage.setItem(throttleKey, String(Date.now()));
+          const sb = await waitForSupabaseClient(4000);
+          if(!sb) return;
+          await sb.rpc("tl_sync_log_add", {
+            p_member_id: rawId,
+            p_page: "min-helse",
+            p_action: action,
+            p_error: String(error || "").slice(0, 500),
+            p_details: {
+              idOk: MEMBER_ID_RE.test(rawId),
+              harMvt: !!window.MVT_memberData,
+              mvtIdType: typeof window.MVT_memberData?.id,
+              harNokkel: !!memberIdentity?.customer_key,
+              ventende: pendingList().length,
+              nett: navigator.onLine !== false
+            }
+          });
+        }catch(e){ /* loggen er bare en hjelp – aldri stopp siden */ }
+      }
       async function healthRpc(name, args){
         const mid = rpcMemberId();
-        if(!mid) return { ok:false };
+        if(!mid){ lastSyncError = "Ugyldig eller manglende kunde-ID: «" + String(window.MVT_memberData?.id ?? "") + "»"; return { ok:false }; }
         try{
           const sb = await waitForSupabaseClient();
           if(!sb) return { ok:false };
           const { data, error } = await sb.rpc(name, { p_member_id: mid, ...args });
-          if(error){ console.warn(`${name} feilet – bruker gammel måte:`, error.message || error); return { ok:false }; }
+          if(error){ console.warn(`${name} feilet – bruker gammel måte:`, error.message || error); lastSyncError = name + ": " + (error.message || String(error)); return { ok:false }; }
           return { ok:true, data };
-        }catch(e){ console.warn(`${name} feilet – bruker gammel måte:`, e); return { ok:false }; }
+        }catch(e){ console.warn(`${name} feilet – bruker gammel måte:`, e); lastSyncError = name + ": " + (e?.message || String(e)); return { ok:false }; }
       }
       function syncLocalCache(){ deriveComputed(); save(STORAGE_KEY, entries); save(GOALS_KEY, goals); save(VISIBLE_KEY, visibleMetrics); save(ACTIVE_KEY, activeMetric); save(SELECTED_DATE_KEY, selectedDate); save(WEEK_KEY, iso(weekAnchor)); }
       function metricUsageCount(metric){ return entries.reduce((sum, entry) => sum + (entry[metric] != null ? 1 : 0), 0); }
@@ -1164,8 +1296,30 @@
         return null;
       }
 
+      // Laster et eksternt bibliotek én gang, med tidsgrense, så siden aldri henger.
+      // Trengs fordi movement.os fjerner <script src> øverst på siden: åpnes Min helse
+      // direkte (ikke via Hjem/vanekalenderen), fantes ikke Supabase-biblioteket, og
+      // siden falt tilbake på direkte tabell-lesing som databasen sperrer
+      // («permission denied») – med «Fant ingen helsedata» som resultat.
+      const th2ScriptLoads = {};
+      function loadScriptOnce(src, attr){
+        if(th2ScriptLoads[src]) return th2ScriptLoads[src];
+        th2ScriptLoads[src] = new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error("Tidsavbrudd: " + src)), 8000);
+          const done = (fn) => (...a) => { clearTimeout(timer); fn(...a); };
+          const s = document.createElement("script");
+          s.src = src; s.async = true; s.setAttribute(attr, "1");
+          s.onload = done(resolve);
+          s.onerror = done(() => reject(new Error("Kunne ikke laste " + src)));
+          document.head.appendChild(s);
+        }).catch(err => { delete th2ScriptLoads[src]; throw err; });
+        return th2ScriptLoads[src];
+      }
       async function waitForSupabaseClient(timeoutMs = 6000){
         const started = Date.now();
+        if(!window.tlxSupabaseClient && !(window.supabase && window.supabase.createClient)){
+          try{ await loadScriptOnce("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "data-tl-helse-supabase"); }catch(e){ /* faller tilbake under */ }
+        }
         let client = getSupabaseClient();
         while(!client && (Date.now() - started) < timeoutMs){
           await new Promise(resolve => setTimeout(resolve, 200));
@@ -1366,7 +1520,7 @@
         const names = ["man","tir","ons","tor","fre","lør","søn"];
         const start = startOfWeek(weekAnchor);
         const todayIso = iso(new Date());
-        ids.weekLabel.textContent = `Uke ${weekNumber(start)}`;
+        ids.weekLabel.textContent = `Uke ${weekNumber(start)} · ${start.toLocaleDateString("nb-NO", { month: "long" })}`;
         ids.weekdays.innerHTML = names.map((name, i) => {
           const d = addDays(start, i);
           const dIso = iso(d);
@@ -1393,7 +1547,7 @@
           const isEmpty = !hasValue;
           const valueText = isEmpty ? "+" : circleMetricValueText(key);
           const stale = staleDays(key);
-          return `<button class="th2-circle ${activeMetric === key ? "active" : ""} ${isEmpty ? "empty" : ""} ${stale ? "stale" : ""}" data-metric="${key}" type="button" ${stale ? `title="Sist målt for ${stale} dager siden"` : ""}><div class="th2-circle-top"><div class="th2-circle-icon">${metrics[key].icon}</div><div class="th2-circle-number">${valueText}</div></div><div class="th2-circle-label">${metrics[key].label}</div></button>`;
+          return `<button class="th2-circle ${activeMetric === key ? "active" : ""} ${isEmpty ? "empty" : ""} ${stale ? "stale" : ""}" data-metric="${key}" type="button" ${stale ? `title="Sist målt for ${stale} dager siden"` : ""}><div class="th2-circle-top"><div class="th2-circle-icon">${circleIcon(key)}</div><div class="th2-circle-number">${valueText}</div></div><div class="th2-circle-label">${metrics[key].label}</div></button>`;
         }).join("");
         const addTileHtml = `<button class="th2-circle" type="button" id="th2AddMetricBtn"><div class="th2-circle-top th2-add-metric-top">+</div><div class="th2-circle-label">Legg til</div></button>`;
         box.innerHTML = metricsHtml + addTileHtml;
@@ -1737,7 +1891,7 @@
           const v = row && row[k] != null ? row[k] : "";
           const step = m.type === "slider" ? m.step : (m.step || (isScore ? 1 : 0.1));
           const ph = isScore ? "1–10" : (m.type === "slider" ? "7.5" : (m.placeholder || ""));
-          return `<label class="th2-checkin-row"><span>${m.icon} ${m.label}${m.unit && !isScore ? ` <small>${m.unit}</small>` : ""}</span><input type="number" inputmode="decimal" data-key="${k}" step="${step}" ${isScore ? 'min="1" max="10"' : ""} placeholder="${ph}" value="${v}"></label>`;
+          return `<label class="th2-checkin-row"><span><span class="th2-checkin-ico">${circleIcon(k)}</span>${m.label}${m.unit && !isScore ? ` <small>${m.unit}</small>` : ""}</span><input type="number" inputmode="decimal" data-key="${k}" step="${step}" ${isScore ? 'min="1" max="10"' : ""} placeholder="${ph}" value="${v}"></label>`;
         }).join("");
         ids.checkinModal.classList.add("show");
         ids.checkinModal.setAttribute("aria-hidden","false");
@@ -1772,7 +1926,7 @@
         const value = selectedDayMetricValue(activeMetric) ?? latestMetricValue(activeMetric);
         const goal = metric.allowGoal ? (goals[activeMetric] ?? "") : "";
         const hasGoal = goal !== "" && parseNum(goal) != null;
-        const progress = hasGoal ? goalProgress(activeMetric, goal) : 0;
+        const progress = hasGoal ? goalProgress(activeMetric, goal) : (value == null ? 0 : 100);
         const C = 2 * Math.PI * 80;
         const unit = metric.shortUnit ?? metric.unit ?? "";
         const valueText = value == null ? "–" : String(value).replace(".", ",");
@@ -1780,11 +1934,18 @@
           : hasGoal ? goalDistanceText(activeMetric, goal)
           : metric.refs ? ((metric.refs.find(z => value <= z.max) || metric.refs[metric.refs.length - 1]).label)
           : metric.allowGoal ? "Sett et mål nedenfor" : (unit ? unit : "");
-        box.innerHTML = `<div class="th2-ring-box"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="80" class="th2-ring-track"/><circle cx="95" cy="95" r="80" class="th2-ring-fill" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - progress / 100)).toFixed(1)}"/></svg><div class="th2-ring-in"><small>${metric.label}</small><div>${valueText}${value != null && unit && unit.length <= 3 ? `<span>${unit}</span>` : ""}</div><em>${sub}</em></div></div>`;
+        box.innerHTML = `<div class="th2-ring-box${hasGoal ? "" : " no-goal"}"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="80" class="th2-ring-track"/><circle cx="95" cy="95" r="80" class="th2-ring-fill" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - progress / 100)).toFixed(1)}"/></svg><div class="th2-ring-in"><small>${metric.label}</small><div>${valueText}${value != null && unit && unit.length <= 3 ? `<span>${unit}</span>` : ""}</div><em>${sub}</em></div></div>`;
       }
       function renderChart(){
         if(chart) chart.destroy();
+        chart = null;
         renderPeriodButtons();
+        // movement.os fjerner <script src> øverst på siden. Mangler grafbiblioteket,
+        // lastes det her, og grafen tegnes når det er klart (kaster aldri feil).
+        if(typeof window.Chart === "undefined"){
+          loadScriptOnce("https://cdn.jsdelivr.net/npm/chart.js", "data-tl-helse-chartjs").then(() => { if(typeof window.Chart !== "undefined") renderChart(); }).catch(() => {});
+          return;
+        }
         const fromIso = chartDays ? iso(addDays(new Date(), -chartDays)) : "";
         const arr = sortedEntries().filter(e => e[activeMetric] != null && (!fromIso || e.date >= fromIso));
         const labels = arr.map(e => shortDate(e.date));
@@ -1794,15 +1955,15 @@
             type:"line",
             data:{ labels:[""], datasets:[{ label: metrics[activeMetric].label, data:[null], borderColor:colors[activeMetric], backgroundColor:colors[activeMetric] }] },
             options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ enabled:false } }, scales:{ x:{ display:false }, y:{ display:false } } },
-            plugins:[{ id:"emptyState", afterDraw(chartInstance){ const { ctx, chartArea } = chartInstance; if(!chartArea) return; ctx.save(); ctx.fillStyle = "#c9cfd8"; ctx.font = "700 14px Inter, Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Ingen data ennå", (chartArea.left + chartArea.right) / 2, chartArea.top + 60); ctx.font = "12px Inter, Arial, sans-serif"; ctx.fillStyle = "#98a1ad"; ctx.fillText("Legg inn første verdi for å se utvikling", (chartArea.left + chartArea.right) / 2, chartArea.top + 84); ctx.restore(); } }]
+            plugins:[{ id:"emptyState", afterDraw(chartInstance){ const { ctx, chartArea } = chartInstance; if(!chartArea) return; ctx.save(); ctx.fillStyle = "#6f7b73"; ctx.font = "700 14px Inter, Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText("Ingen data ennå", (chartArea.left + chartArea.right) / 2, chartArea.top + 60); ctx.font = "12px Inter, Arial, sans-serif"; ctx.fillStyle = "#98a1ad"; ctx.fillText("Legg inn første verdi for å se utvikling", (chartArea.left + chartArea.right) / 2, chartArea.top + 84); ctx.restore(); } }]
           });
           return;
         }
         const canvas = document.getElementById("th2Chart");
         const ctx = canvas.getContext("2d");
         const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height || 220);
-        gradient.addColorStop(0, "rgba(255,107,74,.32)");
-        gradient.addColorStop(1, "rgba(255,107,74,0)");
+        gradient.addColorStop(0, "rgba(47,96,70,.22)");
+        gradient.addColorStop(1, "rgba(47,96,70,0)");
         const unitLabel = metrics[activeMetric].unit || metrics[activeMetric].shortUnit || "";
         chart = new Chart(canvas, {
           type:"line",
@@ -1816,13 +1977,13 @@
               borderWidth:3,
               pointRadius:4,
               pointHoverRadius:5,
-              pointBackgroundColor:"#0e1116",
+              pointBackgroundColor:"#ffffff",
               pointBorderWidth:2,
-              pointBorderColor:"#ff6b4a",
-              borderColor:"#ff6b4a",
+              pointBorderColor:"#2f6046",
+              borderColor:"#2f6046",
               backgroundColor:gradient
             }].concat(goalVal != null ? [{
-              label:"Mål", data: arr.map(() => goalVal), borderColor:"rgba(255,107,74,.55)", borderDash:[6,6],
+              label:"Mål", data: arr.map(() => goalVal), borderColor:"rgba(47,96,70,.45)", borderDash:[6,6],
               borderWidth:2, pointRadius:0, pointHoverRadius:0, fill:false, tension:0
             }] : [])
           },
@@ -1834,7 +1995,7 @@
               legend:{
                 labels:{
                   filter: item => item.datasetIndex === 0,
-                  color:"#c9cfd8",
+                  color:"#3f4d45",
                   font:{ family:"Inter", weight:"700" },
                   generateLabels(chartInstance){
                     const original = Chart.defaults.plugins.legend.labels.generateLabels(chartInstance);
@@ -1846,7 +2007,7 @@
                 }
               },
               tooltip:{
-                backgroundColor:"rgba(29,19,37,.92)",
+                backgroundColor:"rgba(20,41,31,.94)",
                 titleColor:"#fff8f0",
                 bodyColor:"#fff8f0",
                 padding:12,
@@ -1863,18 +2024,18 @@
             },
             scales:{
               x:{
-                ticks:{ color:"#98a1ad", font:{ family:"Inter", weight:"700" } },
-                grid:{ color:"rgba(255,107,74,.08)", drawBorder:false }
+                ticks:{ color:"#6f7b73", font:{ family:"Inter", weight:"700" } },
+                grid:{ color:"rgba(24,36,30,.07)", drawBorder:false }
               },
               y:{
                 ticks:{
-                  color:"#98a1ad",
+                  color:"#6f7b73",
                   font:{ family:"Inter" },
                   callback(value){
                     return unitLabel && String(value).length < 6 ? `${value}` : value;
                   }
                 },
-                grid:{ color:"rgba(255,107,74,.08)", drawBorder:false }
+                grid:{ color:"rgba(24,36,30,.07)", drawBorder:false }
               }
             }
           }
@@ -1936,16 +2097,21 @@
       }
       window.addEventListener("online", () => flushPending());
       document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") flushPending(); });
+      // Målingen settes i køen FØR den sendes, og tas ut først når skyen har bekreftet den.
+      // (Før ble den merket etterpå: lukket kunden appen mens sendingen pågikk, ble målingen
+      // aldri merket, og neste åpning overskrev den med skyens eldre data – den forsvant. 2026-11-16)
       async function persistSettingsRemote(opts){
+        markPending("__settings");
         let ok = false;
         try{ ok = await persistSettingsRemoteRaw(opts); }catch(e){ ok = false; }
-        if(ok) clearPending("__settings"); else markPending("__settings");
+        if(ok) clearPending("__settings");
         return ok;
       }
       async function persistEntryRemoteByDate(date, opts){
+        markPending(date);
         let ok = false;
         try{ ok = await persistEntryRemoteByDateRaw(date, opts); }catch(e){ ok = false; }
-        if(ok) clearPending(date); else markPending(date);
+        if(ok) clearPending(date);
         return ok;
       }
 
@@ -1977,14 +2143,14 @@
           return true;
         } catch(error){
           console.error("Feil ved lagring av settings:", error);
-          
+          reportSyncIssue("lagre-innstillinger", (lastSyncError ? lastSyncError + " | " : "") + "direkte: " + (error?.message || String(error)));
           return false;
         }
       }
 
       async function persistEntryRemoteByDateRaw(date, { quiet = false } = {}){
         const supabase = await waitForSupabaseClient();
-        if(!memberIdentity?.hasStrongId || !memberIdentity?.customer_key) return false;
+        if(!memberIdentity?.hasStrongId || !memberIdentity?.customer_key){ reportSyncIssue("mangler-kunde", "Fant ikke kunden (MVT_memberData: " + (window.MVT_memberData ? "finnes, id «" + String(window.MVT_memberData.id ?? "") + "»" : "mangler") + ")"); return false; }
         const row = entries.find(e => e.date === date);
         if(!row || !hasAnyMetricValue(row)){
           if((await healthRpc("tl_health_delete_entry", { p_entry_date: date })).ok) return true;
@@ -2025,7 +2191,7 @@
           return true;
         } catch(error){
           console.error("Feil ved lagring av rad:", error);
-          
+          reportSyncIssue("lagre-maling", (lastSyncError ? lastSyncError + " | " : "") + "direkte: " + (error?.message || String(error)));
           return false;
         }
       }
@@ -2279,12 +2445,21 @@
     return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
   }
   function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
-  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); }
+  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); appBadge(0); }
   function checkUnread() {
     var seen = get(K_SEEN, 0), n = server.filter(function (x) { return !x.me && new Date(x.at).getTime() > seen; }).length;
     var dot = btn.querySelector(".dot"); if (dot) dot.textContent = n > 9 ? "9+" : String(n || "");
     btn.classList.toggle("unread", n > 0 && !wrap);
     if (n > 0) btn.setAttribute("aria-label", "Chat – " + n + " nytt svar fra Kjetil"); else btn.setAttribute("aria-label", "Skriv til Kjetil");
+    appBadge(wrap ? 0 : n);
+  }
+  // Tallet på app-ikonet (hjemskjermen) følger prikken i menyen – sw.js teller opp når et varsel kommer
+  function appBadge(n) {
+    try {
+      if (n > 0) { if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {}); }
+      else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+      if (window.caches) caches.open("tl-badge").then(function (c) { return c.put("antall", new Response(String(n || 0))); }).catch(function () {});
+    } catch (e) {}
   }
   function load() {
     return rpc("tl_chat_list", { p_member_id: ID }).then(function (r) {
@@ -2354,10 +2529,11 @@
     wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
     wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
       '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>' + ((window.TL_STANDALONE || {}).brand === 'figgjo' ? 'Trener' : 'PT') + ' · svarer så snart han kan</small></span></div>' +
-      '<div class="ptc-list" aria-live="polite"></div>' +
+      '<div class="ptc-push" hidden></div><div class="ptc-list" aria-live="polite"></div>' +
       '<div class="ptc-bar"><textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv en melding …" aria-label="Melding"></textarea>' +
       '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>';
     document.body.appendChild(wrap);
+    try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}   // pt_push.py: «Slå på varsler»
     list = wrap.querySelector(".ptc-list");
     var input = wrap.querySelector(".ptc-in"), send = wrap.querySelector(".ptc-send");
     var grow = function () { input.style.height = "auto"; input.style.height = Math.min(128, input.scrollHeight + 2) + "px"; send.disabled = !input.value.trim(); };
@@ -2380,6 +2556,7 @@
   }
   function close(fromPop) {
     if (!wrap) return; var w = wrap; wrap = null; list = null; clearInterval(poll);
+    try { window.dispatchEvent(new CustomEvent("ptc-close")); } catch (e) {}
     if (window.visualViewport) { visualViewport.removeEventListener("resize", fit); visualViewport.removeEventListener("scroll", fit); }
     document.documentElement.style.overflow = "";
     w.classList.remove("show"); setTimeout(function () { w.remove(); }, 300);
@@ -2388,9 +2565,97 @@
   window.addEventListener("popstate", function () { if (wrap) close(true); });
   btn.addEventListener("click", function (e) { e.preventDefault(); open(); });
   window.ptOpenChat = open;
+  window.ptChatReload = load;
   load(); flush();
+  // Trykk på varselet fra Kjetil åpner appen med ?chat=1
+  if (/[?&]chat=1/.test(location.search)) {
+    try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])chat=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    setTimeout(open, 300);
+  }
   setInterval(function () { if (!document.hidden && !wrap) load(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !wrap) load(); });
+})();
+</script><script>
+(function () {
+  var m = window.MVT_memberData;
+  if (!m || !m.id) return;
+  var URL = "https://cpqbdorxilssxylkqdkt.supabase.co", KEY = "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", VAPID = "BBXVFYKvVn0ZauX3HNKA2WeMj-CA-sbecW5EPKAiO_uKHvmBQ398otku1EgeJ6sClczRm1SQJdOgyrAVkBp5eoA", APP = "pt", ID = m.id;
+  var K_HIDE = "tl_push_hide:" + ID, K_SYNC = "tl_push_sync:" + ID;
+  var nav = navigator, ua = nav.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  var standalone = nav.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var can = window.isSecureContext && "serviceWorker" in nav && "PushManager" in window && "Notification" in window;
+  function log(e) { try { console.warn("Varsel:", e); } catch (x) {} }
+  function rpc(name, body) {
+    return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r; });
+  }
+  function key(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a;
+  }
+  function reg() { return nav.serviceWorker.register("sw.js").then(function () { return nav.serviceWorker.ready; }); }
+  function openUrl() { return location.origin + location.pathname + (window.TL_PT_HASH || location.hash || ""); }
+  function save(sub) {
+    var j = sub.toJSON();
+    return rpc("tl_push_subscribe", { p_member_id: ID, p_sub: { endpoint: j.endpoint, keys: j.keys }, p_app: APP, p_open_url: openUrl() })
+      .then(function () { try { localStorage.setItem(K_SYNC, String(Date.now())); } catch (e) {} });
+  }
+  function subscribe(r) {
+    return r.pushManager.getSubscription().then(function (s) {
+      return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(VAPID) });
+    }).then(save);
+  }
+  function hidden() { try { return Date.now() - Number(localStorage.getItem(K_HIDE) || 0) < 30 * 864e5; } catch (e) { return false; } }
+  // Hva linja i chatten skal si (null = ingenting)
+  function state() {
+    if (can && Notification.permission === "default") return "ask";
+    if (!can && ios && !standalone) return "home";
+    return null;
+  }
+  var bar = null;
+  function paint() {
+    if (!bar) return;
+    var s = hidden() ? null : state();
+    if (s === "ask") bar.innerHTML = '<span class="ptc-push-t">🔔 Få varsel når Kjetil skriver</span><button type="button" class="ptc-push-on">Slå på</button><button type="button" class="ptc-push-x" aria-label="Ikke nå">✕</button>';
+    else if (s === "home") bar.innerHTML = '<span class="ptc-push-t">🔔 Vil du få varsel når Kjetil skriver? Legg appen på hjemskjermen (Del → «Legg til på Hjem-skjerm») og åpne den derfra.</span><button type="button" class="ptc-push-x" aria-label="Lukk">✕</button>';
+    else if (s === "ok") bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+    bar.hidden = !s;
+  }
+  function turnOn() {
+    var p;
+    try { p = Notification.requestPermission(); } catch (e) { p = null; }
+    Promise.resolve(p).then(function (res) {
+      if (res !== "granted") { paint(); return; }
+      bar.innerHTML = '<span class="ptc-push-t">🔔 Slår på …</span>';
+      return reg().then(subscribe).then(function () {
+        bar.hidden = false; bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+        setTimeout(function () { if (bar) bar.hidden = true; }, 4000);
+      });
+    }).catch(function (e) { log(e); if (bar) bar.hidden = true; });
+  }
+  window.addEventListener("ptc-open", function (e) {
+    bar = e.detail && e.detail.querySelector(".ptc-push");
+    if (!bar) return;
+    paint();
+    bar.addEventListener("click", function (ev) {
+      if (ev.target.closest(".ptc-push-on")) turnOn();
+      else if (ev.target.closest(".ptc-push-x")) { try { localStorage.setItem(K_HIDE, String(Date.now())); } catch (x) {} bar.hidden = true; }
+    });
+  });
+  window.addEventListener("ptc-close", function () { bar = null; });
+  if (!can) return;
+  // Beskjed fra sw.js: ny melding (oppdater prikken i menyen) eller trykk på varselet (åpne Chat)
+  nav.serviceWorker.addEventListener("message", function (e) {
+    var t = e.data && e.data.type;
+    if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
+    if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat();
+  });
+  // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
+  if (Notification.permission === "granted") {
+    var last = 0; try { last = Number(localStorage.getItem(K_SYNC) || 0); } catch (e) {}
+    if (Date.now() - last > 864e5) reg().then(subscribe).catch(log);
+  }
 })();
 </script>
 </body>

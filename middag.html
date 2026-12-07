@@ -78,6 +78,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Middag – PT Kjetil</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -192,6 +193,12 @@
   .ptc-send { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #ff6340; color: #ffffff; display: grid; place-items: center; flex: none; padding: 0; transition: opacity .15s, transform .15s; }
   .ptc-send:disabled { opacity: .35; } .ptc-send:not(:disabled):active { transform: scale(.92); }
   .ptc-send svg { width: 19px; height: 19px; fill: currentColor; margin-left: 2px; }
+
+  .ptc-push { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; background: #171b22; border-bottom: 1px solid #262b34; font: 500 13.5px/1.35 Inter, -apple-system, sans-serif; color: #f2f4f7; }
+  .ptc-push[hidden] { display: none; }
+  .ptc-push .ptc-push-t { flex: 1; }
+  .ptc-push button { border: 0; border-radius: 16px; padding: 7px 13px; font: 700 13px Inter, -apple-system, sans-serif; background: #ff6340; color: #ffffff; flex: none; }
+  .ptc-push button.ptc-push-x { background: transparent; color: #98a1ad; padding: 4px 6px; font-size: 18px; line-height: 1; }
 
 </style>
   <meta charset="UTF-8" />
@@ -4557,12 +4564,21 @@
     return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
   }
   function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
-  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); }
+  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); appBadge(0); }
   function checkUnread() {
     var seen = get(K_SEEN, 0), n = server.filter(function (x) { return !x.me && new Date(x.at).getTime() > seen; }).length;
     var dot = btn.querySelector(".dot"); if (dot) dot.textContent = n > 9 ? "9+" : String(n || "");
     btn.classList.toggle("unread", n > 0 && !wrap);
     if (n > 0) btn.setAttribute("aria-label", "Chat – " + n + " nytt svar fra Kjetil"); else btn.setAttribute("aria-label", "Skriv til Kjetil");
+    appBadge(wrap ? 0 : n);
+  }
+  // Tallet på app-ikonet (hjemskjermen) følger prikken i menyen – sw.js teller opp når et varsel kommer
+  function appBadge(n) {
+    try {
+      if (n > 0) { if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {}); }
+      else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+      if (window.caches) caches.open("tl-badge").then(function (c) { return c.put("antall", new Response(String(n || 0))); }).catch(function () {});
+    } catch (e) {}
   }
   function load() {
     return rpc("tl_chat_list", { p_member_id: ID }).then(function (r) {
@@ -4632,10 +4648,11 @@
     wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
     wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
       '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>' + ((window.TL_STANDALONE || {}).brand === 'figgjo' ? 'Trener' : 'PT') + ' · svarer så snart han kan</small></span></div>' +
-      '<div class="ptc-list" aria-live="polite"></div>' +
+      '<div class="ptc-push" hidden></div><div class="ptc-list" aria-live="polite"></div>' +
       '<div class="ptc-bar"><textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv en melding …" aria-label="Melding"></textarea>' +
       '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>';
     document.body.appendChild(wrap);
+    try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}   // pt_push.py: «Slå på varsler»
     list = wrap.querySelector(".ptc-list");
     var input = wrap.querySelector(".ptc-in"), send = wrap.querySelector(".ptc-send");
     var grow = function () { input.style.height = "auto"; input.style.height = Math.min(128, input.scrollHeight + 2) + "px"; send.disabled = !input.value.trim(); };
@@ -4658,6 +4675,7 @@
   }
   function close(fromPop) {
     if (!wrap) return; var w = wrap; wrap = null; list = null; clearInterval(poll);
+    try { window.dispatchEvent(new CustomEvent("ptc-close")); } catch (e) {}
     if (window.visualViewport) { visualViewport.removeEventListener("resize", fit); visualViewport.removeEventListener("scroll", fit); }
     document.documentElement.style.overflow = "";
     w.classList.remove("show"); setTimeout(function () { w.remove(); }, 300);
@@ -4666,9 +4684,97 @@
   window.addEventListener("popstate", function () { if (wrap) close(true); });
   btn.addEventListener("click", function (e) { e.preventDefault(); open(); });
   window.ptOpenChat = open;
+  window.ptChatReload = load;
   load(); flush();
+  // Trykk på varselet fra Kjetil åpner appen med ?chat=1
+  if (/[?&]chat=1/.test(location.search)) {
+    try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])chat=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    setTimeout(open, 300);
+  }
   setInterval(function () { if (!document.hidden && !wrap) load(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !wrap) load(); });
+})();
+</script><script>
+(function () {
+  var m = window.MVT_memberData;
+  if (!m || !m.id) return;
+  var URL = "https://cpqbdorxilssxylkqdkt.supabase.co", KEY = "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", VAPID = "BBXVFYKvVn0ZauX3HNKA2WeMj-CA-sbecW5EPKAiO_uKHvmBQ398otku1EgeJ6sClczRm1SQJdOgyrAVkBp5eoA", APP = "pt", ID = m.id;
+  var K_HIDE = "tl_push_hide:" + ID, K_SYNC = "tl_push_sync:" + ID;
+  var nav = navigator, ua = nav.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  var standalone = nav.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var can = window.isSecureContext && "serviceWorker" in nav && "PushManager" in window && "Notification" in window;
+  function log(e) { try { console.warn("Varsel:", e); } catch (x) {} }
+  function rpc(name, body) {
+    return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r; });
+  }
+  function key(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a;
+  }
+  function reg() { return nav.serviceWorker.register("sw.js").then(function () { return nav.serviceWorker.ready; }); }
+  function openUrl() { return location.origin + location.pathname + (window.TL_PT_HASH || location.hash || ""); }
+  function save(sub) {
+    var j = sub.toJSON();
+    return rpc("tl_push_subscribe", { p_member_id: ID, p_sub: { endpoint: j.endpoint, keys: j.keys }, p_app: APP, p_open_url: openUrl() })
+      .then(function () { try { localStorage.setItem(K_SYNC, String(Date.now())); } catch (e) {} });
+  }
+  function subscribe(r) {
+    return r.pushManager.getSubscription().then(function (s) {
+      return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(VAPID) });
+    }).then(save);
+  }
+  function hidden() { try { return Date.now() - Number(localStorage.getItem(K_HIDE) || 0) < 30 * 864e5; } catch (e) { return false; } }
+  // Hva linja i chatten skal si (null = ingenting)
+  function state() {
+    if (can && Notification.permission === "default") return "ask";
+    if (!can && ios && !standalone) return "home";
+    return null;
+  }
+  var bar = null;
+  function paint() {
+    if (!bar) return;
+    var s = hidden() ? null : state();
+    if (s === "ask") bar.innerHTML = '<span class="ptc-push-t">🔔 Få varsel når Kjetil skriver</span><button type="button" class="ptc-push-on">Slå på</button><button type="button" class="ptc-push-x" aria-label="Ikke nå">✕</button>';
+    else if (s === "home") bar.innerHTML = '<span class="ptc-push-t">🔔 Vil du få varsel når Kjetil skriver? Legg appen på hjemskjermen (Del → «Legg til på Hjem-skjerm») og åpne den derfra.</span><button type="button" class="ptc-push-x" aria-label="Lukk">✕</button>';
+    else if (s === "ok") bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+    bar.hidden = !s;
+  }
+  function turnOn() {
+    var p;
+    try { p = Notification.requestPermission(); } catch (e) { p = null; }
+    Promise.resolve(p).then(function (res) {
+      if (res !== "granted") { paint(); return; }
+      bar.innerHTML = '<span class="ptc-push-t">🔔 Slår på …</span>';
+      return reg().then(subscribe).then(function () {
+        bar.hidden = false; bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+        setTimeout(function () { if (bar) bar.hidden = true; }, 4000);
+      });
+    }).catch(function (e) { log(e); if (bar) bar.hidden = true; });
+  }
+  window.addEventListener("ptc-open", function (e) {
+    bar = e.detail && e.detail.querySelector(".ptc-push");
+    if (!bar) return;
+    paint();
+    bar.addEventListener("click", function (ev) {
+      if (ev.target.closest(".ptc-push-on")) turnOn();
+      else if (ev.target.closest(".ptc-push-x")) { try { localStorage.setItem(K_HIDE, String(Date.now())); } catch (x) {} bar.hidden = true; }
+    });
+  });
+  window.addEventListener("ptc-close", function () { bar = null; });
+  if (!can) return;
+  // Beskjed fra sw.js: ny melding (oppdater prikken i menyen) eller trykk på varselet (åpne Chat)
+  nav.serviceWorker.addEventListener("message", function (e) {
+    var t = e.data && e.data.type;
+    if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
+    if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat();
+  });
+  // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
+  if (Notification.permission === "granted") {
+    var last = 0; try { last = Number(localStorage.getItem(K_SYNC) || 0); } catch (e) {}
+    if (Date.now() - last > 864e5) reg().then(subscribe).catch(log);
+  }
 })();
 </script>
 </body>
