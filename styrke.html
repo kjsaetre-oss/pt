@@ -134,6 +134,69 @@
   .ptc-send:disabled { opacity: .35; } .ptc-send:not(:disabled):active { transform: scale(.92); }
   .ptc-send svg { width: 19px; height: 19px; fill: currentColor; margin-left: 2px; }
 
+  /* ---------- T&L-chat (som movement-chatten) ---------- */
+  .ptc { background: #171b22; color: #f2f4f7; font-family: Inter, -apple-system, system-ui, sans-serif; }
+  .ptc-head { gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) 14px 12px 10px; background: rgba(23,27,34,.94); border-bottom: 1px solid #262b34;
+    backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); }
+  .ptc-back { width: 40px; height: 40px; color: #f2f4f7; font-size: 0; padding: 0; border-radius: 50%; }
+  .ptc-back::before { content: ""; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>') center/contain no-repeat;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>') center/contain no-repeat; }
+  .ptc-av { width: 46px; height: 46px; }
+  .ptc-av::after { width: 11px; height: 11px; background: #1f242d; }
+  .ptc-who { flex: 1; min-width: 0; }
+  .ptc-who b { font: 700 18px/1.2 Inter, -apple-system, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptc-who small { color: #98a1ad; font-size: 12.5px; }
+  .ptc-ic { width: 40px; height: 40px; border: 0; background: transparent; color: #f2f4f7; border-radius: 50%; display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
+  .ptc-ic svg { width: 24px; height: 24px; fill: currentColor; }
+  .ptc-ic:active { background: #0e1116; }
+  .ptc-list { padding: 16px 14px 10px; gap: 3px; background: #171b22; }
+  .ptc-day { font: 600 12px Inter, sans-serif; color: #98a1ad; margin: 16px 0 10px; }
+  .ptc-name { font: 600 13.5px/1.2 Inter, sans-serif; color: #ff6340; margin: 12px 0 5px 52px; }
+  .ptc-row { gap: 10px; }
+  .ptc-row .ptc-mini { width: 40px; height: 40px; }
+  .ptc-b { max-width: 78%; padding: 11px 16px; border-radius: 22px; font-size: 17px; line-height: 1.4; background: #0e1116; color: #f2f4f7; }
+  .ptc-row.me .ptc-b { background: #ff6340; color: #ffffff; }
+  .ptc-row:not(.me):not(.first) .ptc-b { border-top-left-radius: 8px; } .ptc-row:not(.me):not(.last) .ptc-b { border-bottom-left-radius: 8px; }
+  .ptc-row.me:not(.first) .ptc-b { border-top-right-radius: 8px; } .ptc-row.me:not(.last) .ptc-b { border-bottom-right-radius: 8px; }
+  .ptc-row.last { margin-bottom: 8px; }
+  .ptc-st { color: #98a1ad; font-size: 11.5px; }
+  .ptc-bar { gap: 0; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: #171b22; border-top: 0; }
+  .ptc-pill { flex: 1; display: flex; align-items: flex-end; gap: 4px; border: 1px solid #262b34; border-radius: 28px; background: #171b22; padding: 5px 6px 5px 18px;
+    box-shadow: 0 6px 20px -10px rgba(0,0,0,.35); }
+  .ptc-in { box-sizing: border-box; height: 44px; border: 0; background: transparent; padding: 10px 0; min-height: 44px; font-size: 17px; border-radius: 0; color: #f2f4f7; }
+  .ptc-in::placeholder { color: #a39fa9; }
+  .ptc-send { width: 44px; height: 44px; background: transparent; color: #ff6340; }
+  .ptc-send svg { width: 26px; height: 26px; }
+  .ptc-send:disabled { opacity: .3; }
+  .ptc-push { margin: 0; border-bottom: 1px solid #262b34; }
+  .ptc-push button:not(.ptc-push-x) { background: #ff6340; }
+  .ptc-menu { position: absolute; right: 12px; top: calc(env(safe-area-inset-top) + 62px); z-index: 3; background: #171b22; border-radius: 16px; box-shadow: 0 14px 40px -12px rgba(0,0,0,.35); padding: 6px; min-width: 210px; }
+  .ptc-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 12px 14px; border-radius: 10px; font: 600 15px Inter, sans-serif; color: #f2f4f7; cursor: pointer; }
+  .ptc-menu button:active { background: #0e1116; }
+  /* Bilde og talemelding (chat-bilde-tale.sql) – knappene vises først når databasen er klar */
+  .ptc-pic, .ptc-mic { display: none !important; width: 40px; height: 44px; color: #98a1ad; }
+  .ptc.media .ptc-pic { display: grid !important; } .ptc.media .ptc-pill:not(.has) .ptc-mic { display: grid !important; }
+  .ptc.media .ptc-pill:not(.has) .ptc-send { display: none; }
+  .ptc.media .ptc-pill { padding-left: 4px; }
+  .ptc-pic svg, .ptc-mic svg { width: 24px; height: 24px; }
+  .ptc-pill[hidden] { display: none; }
+  .ptc-rec { flex: 1; display: flex; align-items: center; gap: 10px; border: 1px solid #262b34; border-radius: 28px; background: #171b22; padding: 5px 6px; min-height: 56px; box-sizing: border-box; }
+  .ptc-rec[hidden] { display: none; }
+  .ptc-rec-dot { width: 11px; height: 11px; border-radius: 50%; background: #ff7152; animation: ptcRec 1.2s ease-in-out infinite; flex: none; }
+  @keyframes ptcRec { 50% { opacity: .25; } }
+  .ptc-rec-t { font: 700 16px Inter, sans-serif; color: #f2f4f7; font-variant-numeric: tabular-nums; }
+  .ptc-rec-h { flex: 1; color: #98a1ad; font-size: 14px; }
+  .ptc-rec .ptc-send { background: #ff6340; color: #ffffff; border-radius: 50%; }
+  .ptc-rec .ptc-send svg { width: 20px; height: 20px; }
+  .ptc-b:has(.ptc-img) { padding: 3px; background: transparent !important; }
+  .ptc-img { display: block; max-width: 230px; max-height: 300px; width: auto; border-radius: 18px; cursor: zoom-in; }
+  .ptc-ph { display: inline-block; opacity: .75; }
+  .ptc-aud { display: block; width: 240px; max-width: 100%; height: 40px; }
+  .ptc-light { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: 20px; }
+  .ptc-light img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .tlm-media { display: block; margin: 6px 0; } .tlm-media img { max-width: 220px; max-height: 260px; border-radius: 12px; display: block; } .tlm-media audio { width: 240px; max-width: 100%; }
+
   .ptc-push { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; background: #171b22; border-bottom: 1px solid #262b34; font: 500 13.5px/1.35 Inter, -apple-system, sans-serif; color: #f2f4f7; }
   .ptc-push[hidden] { display: none; }
   .ptc-push .ptc-push-t { flex: 1; }
@@ -1537,9 +1600,111 @@
       .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, status: r.status, data: j }; }); });
   }
   var server = get(K_CACHE, []), hasThread = true, wrap = null, list = null, poll = null;
+  var PM = {}, MEDIA = {}, REC = null, K_MEDIA = "tl_chat_media_ok";
+  function tlMediaHtml(k, d) {
+    d = String(d || "").replace(/["<>\s]/g, "");
+    return k === "image" ? '<img class="ptc-img" src="' + d + '" alt="Bilde">' : '<audio class="ptc-aud" controls preload="metadata" src="' + d + '"></audio>';
+  }
+  function tlMsg(x) {
+    var t = String(x.text || ""), mm = t.match(/\s*\[m:([0-9a-f-]{36})\]/);
+    if (x.media && x.media.data) return tlMediaHtml(x.media.kind, x.media.data);
+    if (!mm) return esc(t);
+    var id = mm[1], c = MEDIA[id];
+    return '<span class="ptc-media" data-mid="' + id + '">' + (c ? tlMediaHtml(c.kind, c.data) : '<span class="ptc-ph">' + esc(t.replace(mm[0], "")) + '</span>') + '</span>';
+  }
+  function tlLoadMedia() {
+    if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll(".ptc-media[data-mid]"), function (el) {
+      var id = el.getAttribute("data-mid");
+      if (MEDIA[id] || el.getAttribute("data-l")) return;
+      el.setAttribute("data-l", "1");
+      rpc("tl_chat_media_get", { p_member_id: ID, p_id: id }).then(function (r) {
+        if (!r.ok || !r.data || !r.data.data) return;
+        MEDIA[id] = r.data;
+        if (!list) return;
+        var e2 = list.querySelector('.ptc-media[data-mid="' + id + '"]'); if (!e2) return;
+        var near = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
+        e2.innerHTML = tlMediaHtml(r.data.kind, r.data.data);
+        var im = e2.querySelector("img");
+        if (near) { list.scrollTop = list.scrollHeight; if (im) im.onload = function () { if (list) list.scrollTop = list.scrollHeight; }; }
+      }).catch(function () {});
+    });
+  }
+  function tlAdd(text, media) {
+    var cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    PM[cid] = media;
+    var pend = get(K_PEND, []); pend.push({ cid: cid, text: text, at: new Date().toISOString(), mk: media.kind }); put(K_PEND, pend);
+    if (list) list.dataset.first = ""; render(); flush();
+  }
+  function tlShrink(f, cb) {
+    var U = window.URL || window.webkitURL, src = U.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var tries = [[1440, .82], [1200, .75], [1000, .7], [800, .65]], out = "";
+      for (var i = 0; i < tries.length; i++) {
+        var s = Math.min(1, tries[i][0] / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", tries[i][1]); if (out.length < 650000) break;
+      }
+      U.revokeObjectURL(src); cb(out.length < 690000 ? out : "");
+    };
+    img.onerror = function () { U.revokeObjectURL(src); cb(""); };
+    img.src = src;
+  }
+  function tlFmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function tlRecShow(on) { if (!wrap) return; wrap.querySelector(".ptc-pill").hidden = !!on; wrap.querySelector(".ptc-rec").hidden = !on; }
+  function tlRecStart() {
+    if (REC || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+    REC = { starting: true };
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (!REC || !REC.starting || !wrap) { stream.getTracks().forEach(function (t) { t.stop(); }); REC = null; return; }
+      var type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/aac"].filter(function (t) { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } })[0];
+      var mr; try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) { mr = new MediaRecorder(stream); }
+      var chunks = [], r = { mr: mr, stream: stream, t0: Date.now(), cancel: false };
+      REC = r;
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(r.iv); if (REC === r) REC = null; tlRecShow(false);
+        if (r.cancel || !chunks.length) return;
+        var secs = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
+        var mime = String(mr.mimeType || type || chunks[0].type || "audio/mp4").split(";")[0];
+        var fr = new FileReader();
+        fr.onload = function () { var d = String(fr.result || "").replace(/^data:[^,]*;base64,/, "data:" + mime + ";base64,"); if (d.length < 2900000) tlAdd("🎤 Talemelding " + tlFmt(secs), { kind: "audio", data: d, seconds: secs }); };
+        fr.readAsDataURL(new Blob(chunks, { type: mime }));
+      };
+      mr.start(1000); tlRecShow(true);
+      var tEl = wrap.querySelector(".ptc-rec-t"); tEl.textContent = "0:00";
+      r.iv = setInterval(function () { var s = Math.round((Date.now() - r.t0) / 1000); tEl.textContent = tlFmt(s); if (s >= 180) tlRecStop(false); }, 500);
+    }).catch(function () { REC = null; tlRecShow(false); });
+  }
+  function tlRecStop(cancel) {
+    var r = REC; if (!r) return;
+    if (r.starting) { REC = null; return; }
+    r.cancel = !!cancel; try { if (r.mr.state !== "inactive") r.mr.stop(); } catch (e) {}
+  }
+  function tlMediaSetup() {
+    if (!wrap) return;
+    if (get(K_MEDIA, false)) wrap.classList.add("media");
+    rpc("tl_chat_media_ok", { p_member_id: ID }).then(function (r) {
+      var ok = r.ok && r.data === true; put(K_MEDIA, ok);
+      if (wrap) wrap.classList.toggle("media", ok);
+    }).catch(function () {});
+    var file = wrap.querySelector(".ptc-file");
+    wrap.querySelector(".ptc-pic").addEventListener("click", function () { file.value = ""; file.click(); });
+    file.addEventListener("change", function () { var f = file.files && file.files[0]; if (f) tlShrink(f, function (d) { if (d) tlAdd("📷 Bilde", { kind: "image", data: d }); }); });
+    wrap.querySelector(".ptc-mic").addEventListener("click", tlRecStart);
+    wrap.querySelector(".ptc-rec-x").addEventListener("click", function () { tlRecStop(true); });
+    wrap.querySelector(".ptc-rec-send").addEventListener("click", function () { tlRecStop(false); });
+    list.addEventListener("click", function (e) {
+      var im = e.target.closest && e.target.closest(".ptc-img"); if (!im) return;
+      var lb = document.createElement("div"); lb.className = "ptc-light"; lb.innerHTML = '<img alt="Bilde">'; lb.firstChild.src = im.src;
+      lb.addEventListener("click", function () { lb.remove(); }); document.body.appendChild(lb);
+    });
+  }
+
   function all() {
     var mine = hasThread ? [] : get(K_LOCAL, []);
-    var pend = get(K_PEND, []).map(function (p) { return { id: p.cid, me: true, text: p.text, at: p.at, pending: true }; });
+    var pend = get(K_PEND, []).map(function (p) { return { id: p.cid, me: true, text: p.text, at: p.at, pending: true, media: PM[p.cid] || (p.mid && MEDIA[p.mid]) || null }; });
     return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
   }
   function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
@@ -1599,13 +1764,15 @@
       if (newDay) { h += '<div class="ptc-day">' + dayLabel(d) + " " + hm(d) + "</div>"; prevDay = day; }
       var gap = function (a, b) { return !a || !b || a.me !== b.me || new Date(b.at) - new Date(a.at) > 10 * 60 * 1000 || new Date(a.at).toDateString() !== new Date(b.at).toDateString(); };
       var isFirst = newDay || gap(prev, x), isLast = gap(x, next);
+      if (isFirst && !x.me) h += '<div class="ptc-name">Kjetil Sætre</div>';
       h += '<div class="ptc-row' + (x.me ? " me" : "") + (isFirst ? " first" : "") + (isLast ? " last" : "") + (x.pending ? " pending" : "") + '">' +
-        (x.me ? "" : '<span class="ptc-mini" style="background-image:url(' + PHOTO + ')"></span>') + '<div class="ptc-b">' + esc(x.text) + "</div></div>";
+        (x.me ? "" : '<span class="ptc-mini" style="background-image:url(' + PHOTO + ')"></span>') + '<div class="ptc-b">' + tlMsg(x) + "</div></div>";
     });
     var last = msgs[msgs.length - 1];
     if (last.me) h += '<div class="ptc-st">' + (last.pending ? "Sender …" : "Sendt " + hm(new Date(last.at))) + "</div>";
+    if (list._h === h) return; list._h = h;
     var atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
-    list.innerHTML = h;
+    list.innerHTML = h; setTimeout(tlLoadMedia, 0);
     if (atBottom || list.dataset.first !== "1") { list.scrollTop = list.scrollHeight; list.dataset.first = "1"; }
   }
   var sending = false;
@@ -1619,11 +1786,22 @@
       if (!hasThread) { var loc = get(K_LOCAL, []); loc.push({ id: p.cid, me: true, text: p.text, at: p.at }); put(K_LOCAL, loc.slice(-200)); render(); flush(); }
       else load().then(flush);
     };
-    rpc("tl_chat_send", { p_member_id: ID, p_member_name: m.name || "", p_text: p.text, p_client_id: p.cid }).then(function (r) {
+    if (p.mk && !p.mid && !PM[p.cid]) { sending = false; put(K_PEND, get(K_PEND, []).filter(function (x) { return x.cid !== p.cid; })); render(); flush(); return; }
+    (p.mk && !p.mid ? rpc("tl_chat_media_save", { p_member_id: ID, p_kind: PM[p.cid].kind, p_data: PM[p.cid].data, p_seconds: PM[p.cid].seconds || 0 }).then(function (r0) {
+      if (r0.status === 400) throw "drop";
+      if (!r0.ok || !r0.data || !r0.data.id) throw "retry";
+      p.mid = r0.data.id; MEDIA[p.mid] = PM[p.cid]; delete PM[p.cid];
+      put(K_PEND, get(K_PEND, []).map(function (x) { if (x.cid === p.cid) x.mid = p.mid; return x; }));
+    }) : Promise.resolve()).then(function () {
+      return rpc("tl_chat_send", { p_member_id: ID, p_member_name: m.name || "", p_text: p.mid ? p.text + " [m:" + p.mid + "]" : p.text, p_client_id: p.cid });
+    }).then(function (r) {
       if (r.status !== 404) return done(r.ok);
       hasThread = false;   // pt-chat.sql er ikke kjørt ennå – send rett til vanekalenderen
       return rpc("send_to_coach", { p_member_id: ID, p_member_name: m.name || "", p_kind: "message", p_title: "", p_text: p.text, p_ref: "chat-" + p.cid }).then(function (r2) { done(r2.ok); });
-    }).catch(function () { done(false); });
+    }).catch(function (e) {
+      if (e === "drop") { sending = false; delete PM[p.cid]; put(K_PEND, get(K_PEND, []).filter(function (x) { return x.cid !== p.cid; })); render(); flush(); return; }
+      done(false);
+    });
   }
   function fit() {
     if (!wrap) return; var vv = window.visualViewport;
@@ -1634,15 +1812,21 @@
     if (wrap) return;
     wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
     wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
-      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>' + ((window.TL_STANDALONE || {}).brand === 'figgjo' ? 'Trener' : 'PT') + ' · svarer så snart han kan</small></span></div>' +
+      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>PT</small></span>' +
+      '<button type="button" class="ptc-ic ptc-bell" aria-label="Varsler"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></button><button type="button" class="ptc-ic ptc-dots" aria-label="Mer"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button></div>' +
       '<div class="ptc-push" hidden></div><div class="ptc-list" aria-live="polite"></div>' +
-      '<div class="ptc-bar"><textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv en melding …" aria-label="Melding"></textarea>' +
-      '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>';
+      '<div class="ptc-bar"><div class="ptc-pill"><button type="button" class="ptc-ic ptc-pic" aria-label="Send bilde"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11z\"/></svg></button><input type="file" accept="image/*" class="ptc-file" hidden>' +
+      '<textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv noe …" aria-label="Melding"></textarea>' +
+      '<button type="button" class="ptc-ic ptc-mic" aria-label="Talemelding"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z\"/></svg></button>' +
+      '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>' +
+      '<div class="ptc-rec" hidden><button type="button" class="ptc-ic ptc-rec-x" aria-label="Avbryt"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z\"/></svg></button><span class="ptc-rec-dot"></span><span class="ptc-rec-t">0:00</span><span class="ptc-rec-h">Tar opp …</span>' +
+      '<button type="button" class="ptc-send ptc-rec-send" aria-label="Send talemelding"><svg viewBox=\"0 0 24 24\"><path d=\"M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z\"/></svg></button></div></div>';
     document.body.appendChild(wrap);
     try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}   // pt_push.py: «Slå på varsler»
     list = wrap.querySelector(".ptc-list");
+    tlMediaSetup();
     var input = wrap.querySelector(".ptc-in"), send = wrap.querySelector(".ptc-send");
-    var grow = function () { input.style.height = "auto"; input.style.height = Math.min(128, input.scrollHeight + 2) + "px"; send.disabled = !input.value.trim(); };
+    var grow = function () { input.style.height = "auto"; input.style.height = Math.min(128, input.scrollHeight + 2) + "px"; send.disabled = !input.value.trim(); input.parentNode.classList.toggle("has", !!input.value.trim()); };
     input.addEventListener("input", grow);
     var go = function () {
       var t = input.value.trim(); if (!t) return;
@@ -1652,6 +1836,19 @@
     send.addEventListener("click", go);
     input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !("ontouchstart" in window)) { e.preventDefault(); go(); } });
     wrap.querySelector(".ptc-back").addEventListener("click", close);
+    wrap.querySelector(".ptc-bell").addEventListener("click", function () {
+      try { Object.keys(localStorage).forEach(function (k) { if (/push.*(hide|skjul)|hide.*push/i.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}
+      var b = wrap.querySelector(".ptc-push"); if (b && b.hidden) { b.hidden = false; b.innerHTML = '<span class="ptc-push-t">🔔 Varsler slås på i appen på hjemskjermen. Legg appen dit via Del → «Legg til på Hjem-skjerm».</span><button type="button" class="ptc-push-x" aria-label="Lukk">✕</button>'; }
+    });
+    wrap.querySelector(".ptc-dots").addEventListener("click", function (ev) {
+      ev.stopPropagation(); var old = wrap.querySelector(".ptc-menu"); if (old) { old.remove(); return; }
+      var mn = document.createElement("div"); mn.className = "ptc-menu";
+      mn.innerHTML = '<button type="button" data-a="top">Til første melding</button><button type="button" data-a="close">Lukk chatten</button>';
+      wrap.appendChild(mn);
+      mn.addEventListener("click", function (e2) { var a = e2.target.closest("[data-a]"); if (!a) return; mn.remove(); if (a.dataset.a === "top") list.scrollTop = 0; else close(); });
+    });
+    wrap.addEventListener("click", function (e3) { var mn = wrap.querySelector(".ptc-menu"); if (mn && !e3.target.closest(".ptc-menu")) mn.remove(); });
     document.documentElement.style.overflow = "hidden";
     if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
     render(); markSeen();
@@ -1661,7 +1858,7 @@
     try { history.pushState({ ptChat: 1 }, ""); } catch (e) {}
   }
   function close(fromPop) {
-    if (!wrap) return; var w = wrap; wrap = null; list = null; clearInterval(poll);
+    if (!wrap) return; tlRecStop(true); var w = wrap; wrap = null; list = null; clearInterval(poll);
     try { window.dispatchEvent(new CustomEvent("ptc-close")); } catch (e) {}
     if (window.visualViewport) { visualViewport.removeEventListener("resize", fit); visualViewport.removeEventListener("scroll", fit); }
     document.documentElement.style.overflow = "";
