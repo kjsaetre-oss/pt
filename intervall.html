@@ -98,6 +98,12 @@
   .pt-nav a#ptChat { position: relative; }
   .pt-nav a#ptChat .dot { position: absolute; top: -1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ff7152; color: #ffffff; font: 800 11px/18px Inter, -apple-system, sans-serif; text-align: center; border: 2px solid #262b34; display: none; }
   .pt-nav a#ptChat.unread .dot { display: block; }
+  /* Ulest melding: selve chat-boblen får farge, fylles og rister litt innimellom (2026-12-07) */
+  .pt-nav a#ptChat.unread { color: #ff6340 !important; }
+  .pt-nav a#ptChat.unread .ic { background: #3a211f !important; animation: ptcRing 3s ease-in-out infinite; }
+  .pt-nav a#ptChat.unread svg path { fill: currentColor; fill-opacity: .22; stroke-width: 2.3; }
+  @keyframes ptcRing { 0%, 64%, 100% { transform: none; } 70% { transform: rotate(-13deg) scale(1.12); } 76% { transform: rotate(11deg) scale(1.12); } 82% { transform: rotate(-7deg) scale(1.06); } 88% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .pt-nav a#ptChat.unread .ic { animation: none; } }
   .ptc { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 99995; display: flex; flex-direction: column; background: #0e1116; font-family: Inter, -apple-system, sans-serif; color: #f2f4f7;
     transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.9,.3,1); }
   .ptc.show { transform: none; }
@@ -1046,11 +1052,19 @@
     return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
   }
   function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
-  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); appBadge(0); }
+  // Bytter ordet under chat-boblen (siste tekstnode i knappen) – tom tekst gir det opprinnelige ordet tilbake
+  function navLabel(t) {
+    var node = null; for (var i = btn.childNodes.length - 1; i >= 0; i--) { var c = btn.childNodes[i]; if (c.nodeType === 3 && c.nodeValue.trim()) { node = c; break; } }
+    if (!node) return;
+    if (!btn.dataset.ptcLabel) btn.dataset.ptcLabel = node.nodeValue;
+    node.nodeValue = t || btn.dataset.ptcLabel;
+  }
+  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); navLabel(""); appBadge(0); }
   function checkUnread() {
     var seen = get(K_SEEN, 0), n = server.filter(function (x) { return !x.me && new Date(x.at).getTime() > seen; }).length;
     var dot = btn.querySelector(".dot"); if (dot) dot.textContent = n > 9 ? "9+" : String(n || "");
     btn.classList.toggle("unread", n > 0 && !wrap);
+    navLabel(n > 0 && !wrap ? (n > 1 ? n + " nye" : "Ny melding") : "");
     if (n > 0) btn.setAttribute("aria-label", "Chat – " + n + " nytt svar fra Kjetil"); else btn.setAttribute("aria-label", "Skriv til Kjetil");
     appBadge(wrap ? 0 : n);
   }
