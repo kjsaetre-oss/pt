@@ -10455,7 +10455,7 @@ var DPP_IMG = [
       data.forEach(p => { mealPhotos[mealPhotoKey(String(p.date).slice(0, 10), p.meal_key)] = p; });
       const after = JSON.stringify(Object.keys(mealPhotos).filter(inRange).sort().map(k => [k, mealPhotos[k].updated_at, mealPhotos[k].coach_reaction, mealPhotos[k].coach_comment]));
       saveMealPhotoCache();
-      if (before !== after) renderList();
+      if (before !== after) { renderList(); try { renderCoachLine(); } catch (e) {} }
     } catch (e) { mealPhotoRange = ""; }
   }
   function vkpRoot() {
@@ -10635,7 +10635,27 @@ var DPP_IMG = [
       showProgressToast(wants ? "🍽️ Måltidet er lagt inn og sendt til " + coach : "🍽️ Måltidet er lagt inn");
     });
   }
+  // Svar fra coachen på matbilder kunden ikke har sett ennå (huskes per kunde i nettleseren), 2026-12-09
+  function photoReplySeenKey() { const m = getMovementMember(); return m.id ? "tl_photo_reply_seen_v1:" + m.id : ""; }
+  function photoReplyStamp(p) { return String(p.coach_updated_at || p.updated_at || ""); }
+  function unseenPhotoReplies() {
+    const key = photoReplySeenKey(); if (!key) return [];
+    let seen = null; try { seen = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+    const cut = Date.now() - 7 * 864e5;
+    const all = Object.values(mealPhotos || {}).filter(p => p && p.id && (p.coach_reaction || p.coach_comment) && Date.parse(photoReplyStamp(p)) > cut);
+    if (!seen) {   // første gang: bare svar fra de siste to døgnene
+      seen = {}; all.forEach(p => { if (Date.parse(photoReplyStamp(p)) < Date.now() - 2 * 864e5) seen[p.id] = photoReplyStamp(p); });
+      try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+    }
+    return all.filter(p => seen[p.id] !== photoReplyStamp(p)).sort((a, b) => photoReplyStamp(b).localeCompare(photoReplyStamp(a)));
+  }
+  function markPhotoReplySeen(p) {
+    const key = photoReplySeenKey(); if (!key || !p || !p.id || !(p.coach_reaction || p.coach_comment)) return;
+    try { const seen = JSON.parse(localStorage.getItem(key) || "{}") || {}; seen[p.id] = photoReplyStamp(p); localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+    if (typeof renderCoachLine === "function") renderCoachLine();
+  }
   async function openMealPhotoView(item, kind, dv, p) {
+    markPhotoReplySeen(p);
     const coach = coachFirstName();
     const reaction = p.coach_reaction ? (MEAL_REACTIONS[p.coach_reaction] || "") : "";
     const el = vkpShow(`<h3>Bilde av ${escapeHtmlText(vkpMealLabel(kind))}en</h3>
@@ -27492,6 +27512,25 @@ function getExercisePR(exerciseName) {
       t.textContent = "Skriv til " + coachFirstName();
       b.appendChild(t);
       b.addEventListener("click", openWriteToCoach);
+      el.appendChild(b);
+      el.hidden = false;
+    } else if (!coachLink.is_coach && unseenPhotoReplies().length) {
+      // «Kjetil har svart på matbildet ditt» (2026-12-09): kunder i movement fikk ikke vite om svaret
+      const list = unseenPhotoReplies();
+      const p = list[0];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dpp-coach-line-btn has-news vk-reply-line";
+      b.appendChild(createCoachAvatar());
+      const t = document.createElement("span");
+      t.textContent = coachFirstName() + (list.length > 1 ? " har svart på " + list.length + " matbilder" : " har svart på matbildet ditt");
+      b.appendChild(t);
+      b.addEventListener("click", () => {
+        const d = parseDateValue(String(p.date).slice(0, 10));
+        if (d) { viewedDate = d; renderWeekLabel(); renderWeekBar(); renderList(); renderHabitStats(); }
+        const kind = p.meal_kind || "middag";
+        openMealPhotoView({ id: p.meal_key, recipeTitle: (VK_MEAL[kind] || VK_MEAL.middag).label }, kind, String(p.date).slice(0, 10), p);
+      });
       el.appendChild(b);
       el.hidden = false;
     } else if (!coachLink.is_coach && coachMessagesArchive().length && false) {
