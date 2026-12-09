@@ -161,6 +161,10 @@
   .pt-hero h1 { margin: 0; font: 800 26px/1.1 "Outfit", -apple-system, sans-serif; } .pt-hero p { margin: 4px 0 0; font-size: 13px; color: #98a1ad; }
   /* Fokus og mål (samme kode som bordtennis, lilla farger) */
 
+  /* Svar fra Kjetil på matbilder: tydeligere (2026-12-09) */
+  .vk-photo-reply { gap: 9px !important; align-items: center !important; margin-top: 8px !important; padding: 9px 12px !important; border-radius: 14px !important; background: rgba(0,0,0,.045) !important; color: inherit !important; font-size: 13.5px !important; box-shadow: inset 3px 0 0 currentColor; }
+  .vkp-reply { border-radius: 16px !important; box-shadow: inset 3px 0 0 currentColor; }
+
   /* ---------- Chat (som Messenger) ---------- */
   .pt-nav a#ptChat { position: relative; }
   .pt-nav a#ptChat .dot { position: absolute; top: -1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ff7152; color: #ffffff; font: 800 11px/18px Inter, -apple-system, sans-serif; text-align: center; border: 2px solid #262b34; display: none; }
@@ -200,6 +204,10 @@
   .ptc-send:disabled { opacity: .35; } .ptc-send:not(:disabled):active { transform: scale(.92); }
   .ptc-send svg { width: 19px; height: 19px; fill: currentColor; margin-left: 2px; }
 
+  /* «Du skrev» over svaret fra Kjetil (2026-12-09) – samme i T&L-appen, PT-appen og BT-coach */
+  .ptc-q { display: block; margin: 0 0 8px; padding: 7px 10px 8px 11px; border-radius: 12px; background: rgba(0,0,0,.055); box-shadow: inset 3px 0 0 rgba(0,0,0,.22); font-size: .88em; line-height: 1.35; white-space: normal; opacity: 1; }
+  .ptc-q b { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 2px; }
+  .ptc-row.me .ptc-q { background: rgba(255,255,255,.16); box-shadow: inset 3px 0 0 rgba(0,0,0,.55); }
   /* ---------- T&L-chat (som movement-chatten) ---------- */
   .ptc { background: #171b22; color: #f2f4f7; font-family: Inter, -apple-system, system-ui, sans-serif; }
   .ptc-head { gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) 14px 12px 10px; background: rgba(23,27,34,.94); border-bottom: 1px solid #262b34;
@@ -1515,7 +1523,10 @@
   function tlMsg(x) {
     var t = String(x.text || ""), mm = t.match(/\s*\[m:([0-9a-f-]{36})\]/);
     if (x.media && x.media.data) return tlMediaHtml(x.media.kind, x.media.data);
-    if (!mm) return esc(t);
+    if (!mm) {   // «Svar på: «…»» øverst (tl-chat-svar-pa.sql) vises som et lite sitat
+      var q = t.match(/^Svar på: «([\s\S]*?)»\n/);
+      return q ? '<span class="ptc-q"><b>Du skrev</b>' + esc(q[1]) + '</span>' + esc(t.slice(q[0].length)) : esc(t);
+    }
     var id = mm[1], c = MEDIA[id];
     return '<span class="ptc-media" data-mid="' + id + '">' + (c ? tlMediaHtml(c.kind, c.data) : '<span class="ptc-ph">' + esc(t.replace(mm[0], "")) + '</span>') + '</span>';
   }
@@ -1844,6 +1855,15 @@
       });
     }).catch(function (e) { log(e); if (bar) bar.hidden = true; });
   }
+  // Slå på varsler fra en egen knapp (coachen i T&L-appen, 2026-12-08). Gir true når det er på.
+  window.tlPushEnable = function () {
+    if (!can) return Promise.resolve(false);
+    var p; try { p = Notification.requestPermission(); } catch (e) { p = null; }
+    return Promise.resolve(p).then(function (res) {
+      if (res !== "granted") return false;
+      return reg().then(subscribe).then(function () { return true; });
+    }).catch(function (e) { log(e); return false; });
+  };
   window.addEventListener("ptc-open", function (e) {
     bar = e.detail && e.detail.querySelector(".ptc-push");
     if (!bar) return;
@@ -1859,7 +1879,7 @@
   nav.serviceWorker.addEventListener("message", function (e) {
     var t = e.data && e.data.type;
     if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
-    if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat();
+    if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat(e.data.url || "");
   });
   // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
   if (Notification.permission === "granted") {

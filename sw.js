@@ -29,7 +29,7 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || "./?chat=1";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
-    for (const c of cs) { if ("focus" in c) { c.postMessage({ type: "tl-open-chat" }); return c.focus(); } }
+    for (const c of cs) { if ("focus" in c) { c.postMessage({ type: "tl-open-chat", url }); return c.focus(); } }
     return self.clients.openWindow(url);
   }));
 });
