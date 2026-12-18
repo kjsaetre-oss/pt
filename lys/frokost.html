@@ -75,9 +75,18 @@
     var base = lys ? p.replace(/lys\/[^\/]*$/, "") : p.replace(/[^\/]*$/, "");
     return base + (lys ? "" : "lys/") + f + location.search + location.hash;
   }
+  // Valget legges også i Cache Storage, så sw.js kan sende rett til riktig utgave ved oppstart (2026-12-18)
+  function husk(s) { try { return window.caches ? caches.open("pt-stil").then(function (c) { return c.put("/pt-stil", new Response(s)); }).catch(function () {}) : Promise.resolve(); } catch (e) { return Promise.resolve(); } }
   var v = null; try { v = localStorage.getItem("ptStil"); } catch (e) {}
+  husk(v || (lys ? "lys" : "mork"));
   if (v && v !== (lys ? "lys" : "mork")) { location.replace(other()); return; }
-  window.ptByttStil = function () { try { localStorage.setItem("ptStil", lys ? "mork" : "lys"); } catch (e) {} document.body.classList.add("pt-leaving"); setTimeout(function () { location.href = other(); }, 120); };
+  window.ptByttStil = function () {
+    var ny = lys ? "mork" : "lys";
+    try { localStorage.setItem("ptStil", ny); } catch (e) {}
+    document.body.classList.add("pt-leaving");
+    var gaa = function () { location.href = other(); }, t = setTimeout(gaa, 600);
+    husk(ny).then(function () { clearTimeout(t); setTimeout(gaa, 120); });
+  };
 })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
