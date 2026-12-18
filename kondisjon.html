@@ -218,7 +218,7 @@
 
 </style>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   
   <style>
     :root{
@@ -236,8 +236,8 @@
       --tbsa-warn-bg:rgba(255,125,96,.10);
       --tbsa-warn-line:rgba(255,125,96,.28);
       --tbsa-warn-text:#ff5833;
-      --tbsa-ok-bg:rgba(255,90,54,.12);
-      --tbsa-ok-line:rgba(255,90,54,.32);
+      --tbsa-ok-bg:rgba(255,120,90,.12);
+      --tbsa-ok-line:rgba(255,120,90,.32);
       --tbsa-ok-text:#ff4015;
     }
     *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -393,12 +393,30 @@
     .tbp-ex-type.easy{ background:var(--tbsa-ok-bg); color:var(--tbsa-ok-text); }
     .tbp-saved-note{
       border-radius:16px; padding:12px 13px; margin-top:4px;
-      background:rgba(255,90,54,.10); border:1px solid rgba(255,90,54,.3);
+      background:rgba(255,120,90,.10); border:1px solid rgba(255,120,90,.3);
       color:#ff4015; font-size:.84rem; font-weight:700; line-height:1.5; display:none;
     }
     .tbp-saved-note.show{ display:block; }
     .tbp-saved-note.warn{ background:var(--tbsa-warn-bg); border-color:var(--tbsa-warn-line); color:var(--tbsa-warn-text); }
   </style>
+<!-- tl-zoom-av: ingen zoom i appen (2026-12-16) -->
+<style id="tl-zoom-av">
+*{touch-action:manipulation}
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
+</style>
+<script>
+(function(){if(window.__tlZoomAv)return;window.__tlZoomAv=1;
+var V="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+try{var ms=document.querySelectorAll('meta[name="viewport"]');
+if(!ms.length){var m=document.createElement("meta");m.name="viewport";(document.head||document.documentElement).appendChild(m);ms=[m];}
+for(var i=0;i<ms.length;i++){var c=ms[i].getAttribute("content")||"";ms[i].setAttribute("content",V+(/viewport-fit=cover/.test(c)?", viewport-fit=cover":""));}}catch(e){}
+function no(e){if(e.cancelable)e.preventDefault();}
+document.addEventListener("gesturestart",no,{passive:false});
+document.addEventListener("gesturechange",no,{passive:false});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)no(e);},{passive:false});
+})();
+</script>
+<style>.rmod-section-title{color:#ff8d73 !important}.rmod-rating-star:not(.filled){color:rgba(242,244,247,.3) !important}</style>
 </head>
 <body class="tl-standalone tl-brand-pt">
 <header class="pt-head"><a class="pt-back" data-nav href="trening.html" aria-label="Tilbake">‹</a><span><b>Et sterkt hjerte</b><small>PT Kjetil</small></span></header>
