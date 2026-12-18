@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<script>(function () {
+  var lys = true;
+  function other() {
+    var p = location.pathname, f = p.split("/").pop() || "index.html";
+    var base = lys ? p.replace(/lys\/[^\/]*$/, "") : p.replace(/[^\/]*$/, "");
+    return base + (lys ? "" : "lys/") + f + location.search + location.hash;
+  }
+  var v = null; try { v = localStorage.getItem("ptStil"); } catch (e) {}
+  if (v && v !== (lys ? "lys" : "mork")) { location.replace(other()); return; }
+  window.ptByttStil = function () { try { localStorage.setItem("ptStil", lys ? "mork" : "lys"); } catch (e) {} document.body.classList.add("pt-leaving"); setTimeout(function () { location.href = other(); }, 120); };
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f2f5f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PT Kjetil">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Vitamin B12 – PT Kjetil</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+// Personlig lenke: app.metabolsktesting.no/#<kunde-ID>/<Fornavn>. Koden står etter # og sendes aldri til nettstedet.
+(function () {
+  var ok = function (v) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || "")); };
+  var raw = String(location.hash || "").replace(/^#\/?/, "").trim(), parts = raw.split("/"), id = parts[0], hashName = "";
+  try { hashName = decodeURIComponent(parts[1] || "").trim().slice(0, 40); } catch (e) {}
+  try {
+    if (ok(id)) { localStorage.setItem("tl_pt_member", id); if (hashName) localStorage.setItem("tl_pt_name:" + id, hashName); }
+    else id = localStorage.getItem("tl_pt_member") || "";
+  } catch (e) {}
+  window.TL_STANDALONE = { brand: "pt" };
+  if (ok(id) && !(window.MVT_memberData && window.MVT_memberData.id)) {
+    var name = ""; try { name = localStorage.getItem("tl_pt_name:" + id) || ""; } catch (e) {}
+    window.MVT_memberData = { id: id, name: name || hashName };
+  }
+  window.TL_TP_OK = ok(id) || !!(window.MVT_memberData && window.MVT_memberData.id);
+  window.TL_PT_HASH = ok(id) ? "#" + id + (hashName ? "/" + encodeURIComponent(hashName) : "") : "";
+})();
+</script><style>
+  html, body { margin: 0; background: #f2f5f9; }
+  body.tl-standalone { padding: 0 0 calc(76px + env(safe-area-inset-bottom)) !important; -webkit-text-size-adjust: 100%; }
+  .pt-head { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    background: rgba(242,245,249,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #dee4ec; color: #161e2e; font-family: Inter, -apple-system, sans-serif; }
+  .pt-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(140deg, #ff8266, #ff6b4a); color: #ffffff; display: grid; place-items: center; font: 800 13px "Outfit", sans-serif; flex: none; }
+  .pt-head b { font: 800 17px "Outfit", -apple-system, sans-serif; display: block; line-height: 1.1; } .pt-head small { display: block; font-size: 10.5px; color: #647082; }
+  .pt-refresh { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #dee4ec; background: #ffffff; color: #ff6b4a; font: 700 18px/1 -apple-system, sans-serif; display: grid; place-items: center; padding: 0; }
+  .tl-brand-pt .dpp-coach-news { font-family: Inter, -apple-system, sans-serif; }   /* popupene legges rett i body, utenfor kalenderens skrift */
+  .pt-refresh.spin { animation: ptSpin .8s linear infinite; } @keyframes ptSpin { to { transform: rotate(360deg); } }
+  .pt-av { width: 38px; height: 38px; border-radius: 50%; background: #f2f5f9 url("bilder/kjetil-lindefjell-saetre.jpg") center/cover; border: 2px solid #ff6b4a; flex: none; }
+  .tl-brand-pt .lock-btn { display: none !important; }   /* redigeringslås for coachen i Verd å vite-artikler */
+  /* Myke overganger mellom sidene */
+  /* Bare opasitet (ikke transform), og ingen «fill» etterpå – ellers låses fullskjermvinduer (øktmodus, oppskrifter) inne i innholdet */
+  @keyframes ptIn { from { opacity: 0; } to { opacity: 1; } }
+  body.tl-brand-pt > *:not(.pt-head):not(.pt-nav):not(script):not(style) { animation: ptIn .28s ease; }
+  body.pt-leaving > *:not(.pt-head):not(.pt-nav) { opacity: 0; transition: opacity .14s ease; }
+  /* Vanekalenderen i PT-lilla (grønt valgt dag og +-knapp → lilla) */
+  .tl-brand-pt .dpp-weekday-btn.active { background: linear-gradient(160deg, #ff8266, #ff6b4a) !important; box-shadow: 0 8px 18px -8px rgba(111,53,181,.7) !important; }
+  .tl-brand-pt .dpp-quick-add { background: radial-gradient(120% 90% at 30% 15%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%), linear-gradient(160deg, #ff8266, #ff5934) !important;
+    box-shadow: 0 0 0 1px rgba(111,53,181,.2), 0 8px 18px -8px rgba(111,53,181,.75) !important; }
+  .tl-brand-pt .dpp-quick-add-label { color: #ff5934 !important; }
+  .tl-brand-pt .dpp-quick-chip.on, .tl-brand-pt .dpp-portion.on, .tl-brand-pt .dpp-weekday.on { background: #ff6b4a !important; border-color: #ff6b4a !important; }
+  /* Hilsen øverst på Hjem */
+  .pt-hello { margin: 12px 16px 2px; font-family: Inter, -apple-system, sans-serif; color: #161e2e; }
+  .pt-hello b { display: block; font: 800 23px/1.15 "Outfit", -apple-system, sans-serif; }
+  .pt-hello span { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  /* Bildekort øverst på Hjem (2026-11-14) */
+  .pt-home-hero { position: relative; margin: 12px 14px 6px; min-height: 168px; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 16px 18px; background: #2b2235 center 30%/cover no-repeat; box-shadow: 0 16px 34px -20px rgba(0,0,0,.7); }
+  .pt-home-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,10,20,.05) 0%, rgba(14,10,20,.35) 45%, rgba(14,10,20,.88) 100%); }
+  .pt-home-hero > * { position: relative; }
+  .pt-home-hero .pt-hello { margin: 0; color: #ffffff; }
+  .pt-home-hero .pt-hello b { font-size: 26px; color: #ffffff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+  .pt-home-hero small { display: block; margin-top: 4px; font: 600 13px Inter, -apple-system, sans-serif; color: rgba(255,255,255,.82); }
+  .pt-home-hero .pt-kick { position: absolute; top: 14px; left: 18px; font: 800 10.5px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85);
+    background: rgba(0,0,0,.28); padding: 5px 9px; border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .pt-hello em { font-style: normal; font: 700 12px Inter, sans-serif; color: #ff5934; background: #ffede9; border-radius: 999px; padding: 4px 10px; }
+  .pt-back { width: 32px; height: 32px; border-radius: 10px; background: #ffffff; border: 1px solid #dee4ec; color: #ff6b4a; display: grid; place-items: center; font: 800 22px/1 -apple-system, sans-serif; text-decoration: none; flex: none; }
+  /* Startsider for Trening, Mat og Helse */
+  .pt-hub { padding: 14px 14px 24px; display: grid; gap: 12px; font-family: Inter, -apple-system, sans-serif; color: #161e2e; max-width: 560px; margin: 0 auto; }
+  .pt-hub h1 { margin: 2px 2px 0; font: 800 28px/1.1 "Outfit", -apple-system, sans-serif; } .pt-hub > p { margin: -6px 2px 2px; color: #647082; font-size: 13.5px; line-height: 1.45; }
+  .pt-card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; padding: 16px; border-radius: 22px; color: #ffffff; text-decoration: none; overflow: hidden;
+    background: #2b2235 center/cover no-repeat; box-shadow: 0 14px 30px -18px rgba(43,34,53,.6); }
+  .pt-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,32,.05) 0%, rgba(20,12,32,.45) 45%, rgba(20,12,32,.88) 100%); }
+  .pt-card > * { position: relative; } .pt-card small { font: 800 10.5px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+  .pt-card b { font: 800 21px/1.15 "Outfit", -apple-system, sans-serif; margin-top: 2px; } .pt-card span { font-size: 13px; opacity: .88; margin-top: 3px; line-height: 1.4; }
+  .pt-card.big { min-height: 190px; } .pt-card .go { position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 18px; }
+  .pt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pt-row .pt-card { min-height: 140px; } .pt-row .pt-card b { font-size: 17px; }
+  .pt-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: rgba(255,255,255,.97);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid #dee4ec; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px -16px rgba(43,34,53,.35); }
+  .pt-nav a { display: grid; justify-items: center; gap: 3px; padding: 3px 2px; font: 700 10.5px Inter, -apple-system, sans-serif; color: #647082; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pt-nav a .ic { width: 46px; height: 28px; border-radius: 999px; display: grid; place-items: center; transition: background .25s, color .25s; }
+  .pt-nav a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pt-nav a.on { color: #ff6b4a; } .pt-nav a.on .ic { background: #ffede9; } .pt-nav a.on svg { stroke-width: 2.2; }
+  .pt-nav a:active .ic { transform: scale(.94); }
+  .pt-nolink { display: none; max-width: 420px; margin: 60px auto; padding: 0 24px; text-align: center; font: 16px/1.5 -apple-system, sans-serif; color: #161e2e; }
+  body.tp-missing .pt-nolink { display: block; } body.tp-missing .tp-app, body.tp-missing .pt-nav { display: none; }
+  .pt-hero { margin: 12px 14px 0; border-radius: 22px; background: #ffffff; border: 1px solid #dee4ec; padding: 14px 16px; font-family: Inter, -apple-system, sans-serif; color: #161e2e; }
+  .pt-hero h1 { margin: 0; font: 800 26px/1.1 "Outfit", -apple-system, sans-serif; } .pt-hero p { margin: 4px 0 0; font-size: 13px; color: #647082; }
+  /* Fokus og mål (samme kode som bordtennis, lilla farger) */
+
+  /* Svar fra Kjetil på matbilder: tydeligere (2026-12-09) */
+  .vk-photo-reply { gap: 9px !important; align-items: center !important; margin-top: 8px !important; padding: 9px 12px !important; border-radius: 14px !important; background: rgba(0,0,0,.045) !important; color: inherit !important; font-size: 13.5px !important; box-shadow: inset 3px 0 0 currentColor; }
+  .vkp-reply { border-radius: 16px !important; box-shadow: inset 3px 0 0 currentColor; }
+
+  /* ---------- Chat (som Messenger) ---------- */
+  .pt-nav a#ptChat { position: relative; }
+  .pt-nav a#ptChat .dot { position: absolute; top: -1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ff8266; color: #ffffff; font: 800 11px/18px Inter, -apple-system, sans-serif; text-align: center; border: 2px solid #dee4ec; display: none; }
+  .pt-nav a#ptChat.unread .dot { display: block; }
+  /* Ulest melding: selve chat-boblen får farge, fylles og rister litt innimellom (2026-12-07) */
+  .pt-nav a#ptChat.unread { color: #ff6b4a !important; }
+  .pt-nav a#ptChat.unread .ic { background: #ffede9 !important; animation: ptcRing 3s ease-in-out infinite; }
+  .pt-nav a#ptChat.unread svg path { fill: currentColor; fill-opacity: .22; stroke-width: 2.3; }
+  @keyframes ptcRing { 0%, 64%, 100% { transform: none; } 70% { transform: rotate(-13deg) scale(1.12); } 76% { transform: rotate(11deg) scale(1.12); } 82% { transform: rotate(-7deg) scale(1.06); } 88% { transform: rotate(3deg); } }
+  @media (prefers-reduced-motion: reduce) { .pt-nav a#ptChat.unread .ic { animation: none; } }
+  .ptc { position: fixed; left: 0; right: 0; top: 0; height: 100%; z-index: 99995; display: flex; flex-direction: column; background: #f2f5f9; font-family: Inter, -apple-system, sans-serif; color: #161e2e;
+    transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.9,.3,1); }
+  .ptc.show { transform: none; }
+  .ptc-head { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 8px) 12px 9px; background: #ffffff; border-bottom: 1px solid #dee4ec; flex: none; }
+  .ptc-back { width: 36px; height: 36px; border: 0; background: transparent; color: #ff6b4a; font: 400 34px/1 -apple-system, sans-serif; display: grid; place-items: center; padding: 0 0 4px; flex: none; }
+  .ptc-av { width: 38px; height: 38px; border-radius: 50%; background: #f2f5f9 center/cover; flex: none; position: relative; }
+  .ptc-av::after { content: ""; position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: #e8edf3; border: 2px solid #dee4ec; }
+  .ptc-who b { display: block; font: 700 16px/1.15 Inter, -apple-system, sans-serif; } .ptc-who small { display: block; font-size: 12px; color: #647082; margin-top: 1px; }
+  .ptc-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 2px; overscroll-behavior: contain; }
+  .ptc-empty { margin: auto; text-align: center; max-width: 270px; color: #647082; font-size: 14px; line-height: 1.45; display: grid; justify-items: center; gap: 8px; }
+  .ptc-empty .ptc-av { width: 96px; height: 96px; } .ptc-empty .ptc-av::after { display: none; } .ptc-empty b { color: #161e2e; font-size: 17px; }
+  .ptc-day { align-self: center; margin: 12px 0 8px; font: 600 11.5px Inter, sans-serif; color: #647082; }
+  .ptc-row { display: flex; align-items: flex-end; gap: 7px; max-width: 100%; }
+  .ptc-row.me { justify-content: flex-end; }
+  .ptc-row .ptc-mini { width: 28px; height: 28px; border-radius: 50%; background: #f2f5f9 center/cover; flex: none; visibility: hidden; }
+  .ptc-row.last .ptc-mini { visibility: visible; }
+  .ptc-b { max-width: 76%; padding: 8px 13px; border-radius: 19px; font-size: 15.5px; line-height: 1.38; white-space: pre-wrap; overflow-wrap: anywhere; background: #e8edf3; color: #161e2e; }
+  .ptc-row.me .ptc-b { background: #ff6b4a; color: #ffffff; }
+  .ptc-row:not(.me):not(.first) .ptc-b { border-top-left-radius: 6px; } .ptc-row:not(.me):not(.last) .ptc-b { border-bottom-left-radius: 6px; }
+  .ptc-row.me:not(.first) .ptc-b { border-top-right-radius: 6px; } .ptc-row.me:not(.last) .ptc-b { border-bottom-right-radius: 6px; }
+  .ptc-row.last { margin-bottom: 6px; }
+  .ptc-row.pending .ptc-b { opacity: .55; }
+  .ptc-st { align-self: flex-end; font-size: 11px; color: #647082; margin: -2px 4px 6px; }
+  .ptc-bar { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #ffffff; border-top: 1px solid #dee4ec; }
+  .ptc-in { flex: 1; min-height: 40px; max-height: 128px; resize: none; border: 1px solid #dee4ec; border-radius: 20px; background: #f2f5f9; color: #161e2e; padding: 9px 15px; font: 16px/1.35 Inter, -apple-system, sans-serif; outline: none; }
+  .ptc-send { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #ff6b4a; color: #ffffff; display: grid; place-items: center; flex: none; padding: 0; transition: opacity .15s, transform .15s; }
+  .ptc-send:disabled { opacity: .35; } .ptc-send:not(:disabled):active { transform: scale(.92); }
+  .ptc-send svg { width: 19px; height: 19px; fill: currentColor; margin-left: 2px; }
+
+  .ptc-thx { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 10px 40px; }
+  .ptc-thx button { border: 1px solid rgba(0,0,0,.1); background: #ffffff; border-radius: 999px; padding: 6px 12px; font: 600 13.5px Inter, -apple-system, sans-serif; color: inherit; cursor: pointer; }
+  .ptc-thx button:first-child { padding: 6px 14px; }
+  .ptc-thx button:active { transform: scale(.94); }
+  .ptc-thx-done { font-size: 12px; opacity: .6; }
+  /* «Du skrev» over svaret fra Kjetil (2026-12-09) – samme i T&L-appen, PT-appen og BT-coach */
+  .ptc-q { display: block; margin: 0 0 8px; padding: 7px 10px 8px 11px; border-radius: 12px; background: rgba(0,0,0,.055); box-shadow: inset 3px 0 0 rgba(0,0,0,.22); font-size: .88em; line-height: 1.35; white-space: normal; opacity: 1; }
+  .ptc-q b { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 2px; }
+  .ptc-row.me .ptc-q { background: rgba(255,255,255,.16); box-shadow: inset 3px 0 0 rgba(255,255,255,.55); }
+  /* ---------- T&L-chat (som movement-chatten) ---------- */
+  .ptc { background: #ffffff; color: #161e2e; font-family: Inter, -apple-system, system-ui, sans-serif; }
+  .ptc-head { gap: 12px; padding: calc(env(safe-area-inset-top) + 10px) 14px 12px 10px; background: rgba(255,255,255,.94); border-bottom: 1px solid #dee4ec;
+    backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); }
+  .ptc-back { width: 40px; height: 40px; color: #161e2e; font-size: 0; padding: 0; border-radius: 50%; }
+  .ptc-back::before { content: ""; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>') center/contain no-repeat;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>') center/contain no-repeat; }
+  .ptc-av { width: 46px; height: 46px; }
+  .ptc-av::after { width: 11px; height: 11px; background: #e8edf3; }
+  .ptc-who { flex: 1; min-width: 0; }
+  .ptc-who b { font: 700 18px/1.2 Inter, -apple-system, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ptc-who small { color: #647082; font-size: 12.5px; }
+  .ptc-ic { width: 40px; height: 40px; border: 0; background: transparent; color: #161e2e; border-radius: 50%; display: grid; place-items: center; flex: none; padding: 0; cursor: pointer; }
+  .ptc-ic svg { width: 24px; height: 24px; fill: currentColor; }
+  .ptc-ic:active { background: #f2f5f9; }
+  .ptc-list { padding: 16px 14px 10px; gap: 3px; background: #ffffff; }
+  .ptc-day { font: 600 12px Inter, sans-serif; color: #647082; margin: 16px 0 10px; }
+  .ptc-name { font: 600 13.5px/1.2 Inter, sans-serif; color: #ff6b4a; margin: 12px 0 5px 52px; }
+  .ptc-row { gap: 10px; }
+  .ptc-row .ptc-mini { width: 40px; height: 40px; }
+  .ptc-b { max-width: 78%; padding: 11px 16px; border-radius: 22px; font-size: 17px; line-height: 1.4; background: #f2f5f9; color: #161e2e; }
+  .ptc-row.me .ptc-b { background: #ff6b4a; color: #ffffff; }
+  .ptc-row:not(.me):not(.first) .ptc-b { border-top-left-radius: 8px; } .ptc-row:not(.me):not(.last) .ptc-b { border-bottom-left-radius: 8px; }
+  .ptc-row.me:not(.first) .ptc-b { border-top-right-radius: 8px; } .ptc-row.me:not(.last) .ptc-b { border-bottom-right-radius: 8px; }
+  .ptc-row.last { margin-bottom: 8px; }
+  .ptc-st { color: #647082; font-size: 11.5px; }
+  .ptc-bar { gap: 0; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: #ffffff; border-top: 0; }
+  .ptc-pill { flex: 1; display: flex; align-items: flex-end; gap: 4px; border: 1px solid #dee4ec; border-radius: 28px; background: #ffffff; padding: 5px 6px 5px 18px;
+    box-shadow: 0 6px 20px -10px rgba(29,26,34,.35); }
+  .ptc-in { box-sizing: border-box; height: 44px; border: 0; background: transparent; padding: 10px 0; min-height: 44px; font-size: 17px; border-radius: 0; color: #161e2e; }
+  .ptc-in::placeholder { color: #a39fa9; }
+  .ptc-send { width: 44px; height: 44px; background: transparent; color: #ff6b4a; }
+  .ptc-send svg { width: 26px; height: 26px; }
+  .ptc-send:disabled { opacity: .3; }
+  .ptc-push { margin: 0; border-bottom: 1px solid #dee4ec; }
+  .ptc-push button:not(.ptc-push-x) { background: #ff6b4a; }
+  .ptc-menu { position: absolute; right: 12px; top: calc(env(safe-area-inset-top) + 62px); z-index: 3; background: #ffffff; border-radius: 16px; box-shadow: 0 14px 40px -12px rgba(0,0,0,.35); padding: 6px; min-width: 210px; }
+  .ptc-menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 12px 14px; border-radius: 10px; font: 600 15px Inter, sans-serif; color: #161e2e; cursor: pointer; }
+  .ptc-menu button:active { background: #f2f5f9; }
+  /* Bilde og talemelding (chat-bilde-tale.sql) – knappene vises først når databasen er klar */
+  .ptc-pic, .ptc-mic { display: none !important; width: 40px; height: 44px; color: #647082; }
+  .ptc.media .ptc-pic { display: grid !important; } .ptc.media .ptc-pill:not(.has) .ptc-mic { display: grid !important; }
+  .ptc.media .ptc-pill:not(.has) .ptc-send { display: none; }
+  .ptc.media .ptc-pill { padding-left: 4px; }
+  .ptc-pic svg, .ptc-mic svg { width: 24px; height: 24px; }
+  .ptc-pill[hidden] { display: none; }
+  .ptc-rec { flex: 1; display: flex; align-items: center; gap: 10px; border: 1px solid #dee4ec; border-radius: 28px; background: #ffffff; padding: 5px 6px; min-height: 56px; box-sizing: border-box; }
+  .ptc-rec[hidden] { display: none; }
+  .ptc-rec-dot { width: 11px; height: 11px; border-radius: 50%; background: #ff8266; animation: ptcRec 1.2s ease-in-out infinite; flex: none; }
+  @keyframes ptcRec { 50% { opacity: .25; } }
+  .ptc-rec-t { font: 700 16px Inter, sans-serif; color: #161e2e; font-variant-numeric: tabular-nums; }
+  .ptc-rec-h { flex: 1; color: #647082; font-size: 14px; }
+  .ptc-rec .ptc-send { background: #ff6b4a; color: #ffffff; border-radius: 50%; }
+  .ptc-rec .ptc-send svg { width: 20px; height: 20px; }
+  .ptc-b:has(.ptc-img) { padding: 3px; background: transparent !important; }
+  .ptc-img { display: block; max-width: 230px; max-height: 300px; width: auto; border-radius: 18px; cursor: zoom-in; }
+  .ptc-ph { display: inline-block; opacity: .75; }
+  .ptc-aud { display: block; width: 240px; max-width: 100%; height: 40px; }
+  .ptc-light { position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,.92); display: grid; place-items: center; padding: 20px; }
+  .ptc-light img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .tlm-media { display: block; margin: 6px 0; } .tlm-media img { max-width: 220px; max-height: 260px; border-radius: 12px; display: block; } .tlm-media audio { width: 240px; max-width: 100%; }
+
+  .ptc-push { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; background: #ffffff; border-bottom: 1px solid #dee4ec; font: 500 13.5px/1.35 Inter, -apple-system, sans-serif; color: #161e2e; }
+  .ptc-push[hidden] { display: none; }
+  .ptc-push .ptc-push-t { flex: 1; }
+  .ptc-push button { border: 0; border-radius: 16px; padding: 7px 13px; font: 700 13px Inter, -apple-system, sans-serif; background: #ff6b4a; color: #ffffff; flex: none; }
+  .ptc-push button.ptc-push-x { background: transparent; color: #647082; padding: 4px 6px; font-size: 18px; line-height: 1; }
+
+</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  
+  <style id="articleCoreStyles">
+    :root{
+      --bg:#f2f5f9;
+      --bg2:#ffffff;
+      --bg3:#f2f5f9;
+      --text:#161e2e;
+      --muted:#647082;
+      --shadow-xs:0 6px 14px rgba(35,53,66,.05);
+      --shadow-sm:0 12px 28px rgba(35,53,66,.07);
+      --shadow-md:0 22px 48px rgba(35,53,66,.10);
+      --shadow-lg:0 30px 80px rgba(35,53,66,.13);
+      --hero-a:#f2f5f9;
+      --hero-b:#f2f5f9;
+      --hero-c:#ffede9;
+      --accent:#ff8266;
+      --card-radius:24px;
+      --hero-radius:28px;
+      --editor-width:390px;
+      --feature-image-width:100%;
+      --feature-image-height:420px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:Inter, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(242,245,249,.95) 0%, rgba(242,245,249,0) 28%),
+        radial-gradient(circle at 100% 8%, rgba(255,237,233,.90) 0%, rgba(255,237,233,0) 24%),
+        radial-gradient(circle at 50% 100%, rgba(242,245,249,.55) 0%, rgba(242,245,249,0) 30%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 55%, var(--bg3));
+      min-height:100vh;
+    }
+
+    .article{
+      width:100%;
+      max-width:980px;
+      margin:0 auto;
+      padding:14px 12px 90px;
+    }
+
+    .shell{
+      position:relative;
+      overflow:hidden;
+      padding:12px;
+      border-radius:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,.52), rgba(255,255,255,.35));
+      border:1px solid rgba(222,228,236,.82);
+      backdrop-filter:blur(14px);
+      box-shadow:0 18px 52px rgba(40,57,71,.08);
+      isolation:isolate;
+    }
+    .shell::before{
+      content:"";
+      position:absolute;
+      top:-86px;
+      right:-84px;
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(242,245,249,.98), rgba(242,245,249,0));
+      pointer-events:none;
+      z-index:0;
+    }
+    .shell::after{
+      content:"";
+      position:absolute;
+      bottom:-104px;
+      left:-92px;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,237,233,.94), rgba(255,237,233,0));
+      pointer-events:none;
+      z-index:0;
+    }
+    .shell > *{ position:relative; z-index:1; }
+
+    .hero,.summary-box,.quote-strip,.visual-box,.section,.wide-box,.closing,.accordion,.image-feature,.custom-boxes{
+      border-radius:var(--card-radius);
+      position:relative;
+    }
+
+    .hero{
+      padding:22px;
+      border-radius:var(--hero-radius);
+      background:linear-gradient(135deg, var(--hero-a), var(--hero-b) 52%, var(--hero-c));
+      border:1px solid rgba(222,228,236,.92);
+      box-shadow:var(--shadow-lg);
+      margin-bottom:12px;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      right:-28px;
+      bottom:-28px;
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.82), rgba(255,255,255,0));
+      pointer-events:none;
+    }
+    .updated{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      margin-bottom:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(222,228,236,.94);
+      color:#647082;
+      font-size:12.5px;
+      font-weight:800;
+      letter-spacing:.2px;
+      box-shadow:var(--shadow-xs);
+    }
+    .updated-dot{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#ff8266;
+      box-shadow:0 0 0 4px rgba(148,182,160,.14);
+    }
+    .title-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:clamp(30px, 5vw, 50px);
+      line-height:1.01;
+      letter-spacing:-1.12px;
+    }
+    .lock-btn{
+      width:40px;
+      height:40px;
+      flex:0 0 40px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,#263a48,#1f303d);
+      color:#ffffff;
+      display:grid;
+      place-items:center;
+      font-size:16px;
+      box-shadow:0 12px 26px rgba(24,38,51,.18);
+      cursor:pointer;
+      margin-top:2px;
+    }
+    .hero p{
+      margin:0;
+      max-width:66ch;
+      font-size:15.9px;
+      line-height:1.75;
+      color:#647082;
+    }
+    .hero-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:14px;
+    }
+    .hero-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      border:1px solid rgba(222,228,236,.9);
+      color:#647082;
+      font-size:12.4px;
+      font-weight:800;
+      box-shadow:var(--shadow-xs);
+    }
+    .hero-pill i{
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#ff8266;
+      display:block;
+      box-shadow:0 0 0 4px rgba(148,182,160,.14);
+    }
+
+    .image-feature{
+      display:none;
+      padding:14px;
+      background:linear-gradient(135deg,#ffffff,#ffffff);
+      border:1px solid #dee4ec;
+      box-shadow:var(--shadow-sm);
+      margin-bottom:12px;
+    }
+    .image-feature.show{ display:block; }
+    .image-feature img{
+      width:var(--feature-image-width);
+      max-width:100%;
+      height:var(--feature-image-height);
+      display:block;
+      margin:0 auto;
+      border-radius:20px;
+      object-fit:cover;
+      box-shadow:var(--shadow-sm);
+    }
+    .image-caption{
+      margin-top:10px;
+      font-size:13.4px;
+      color:#647082;
+      line-height:1.55;
+      text-align:center;
+    }
+
+    .summary-box{
+      padding:16px;
+      background:linear-gradient(135deg,#ffffff,#ffffff);
+      border:1px solid rgba(222,228,236,.94);
+      box-shadow:var(--shadow-sm);
+      margin-bottom:12px;
+    }
+    .summary-box h2,.section h2,.wide-box h2,.closing h2,.accordion-title,.custom-boxes h2{ margin:0 0 8px; font-size:21px; letter-spacing:-.35px; }
+    .summary-grid,.grid-2,.garmin-grid,.practice-grid,.signal-grid,.custom-grid{ display:grid; gap:10px; }
+    .summary-grid{ grid-template-columns:repeat(3,1fr); }
+    .grid-2,.signal-grid,.custom-grid{ grid-template-columns:1fr 1fr; }
+    .garmin-grid,.practice-grid{ grid-template-columns:repeat(3,1fr); }
+    .summary-item,.mini-card,.practice-item,.signal-card,.custom-card{
+      padding:13px;
+      border-radius:18px;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(222,228,236,.94);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+      position:relative;
+      min-height:100%;
+    }
+    .summary-item small,.custom-type-label{
+      display:block;
+      margin:0 0 4px;
+      font-size:11.5px;
+      font-weight:900;
+      letter-spacing:.7px;
+      text-transform:uppercase;
+      color:#647082;
+    }
+    .summary-item strong,.mini-card h3,.practice-item h3,.signal-card h3,.custom-card-title{
+      display:block;
+      margin:0 0 6px;
+      font-size:15px;
+      line-height:1.25;
+      color:#161e2e;
+      font-weight:800;
+    }
+    .summary-item span,.mini-card p,.practice-item p,.signal-card ul,.custom-card-text{
+      display:block;
+      font-size:13.4px;
+      line-height:1.58;
+      color:#647082;
+    }
+
+    .quote-strip{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:16px 17px;
+      background:linear-gradient(135deg,#ffede9,#ffffff);
+      border:1px solid #e6c6c4;
+      box-shadow:var(--shadow-sm);
+      margin-bottom:12px;
+    }
+    .quote-mark{
+      width:40px;
+      height:40px;
+      flex:0 0 40px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:rgba(255,255,255,.74);
+      border:1px solid rgba(222,228,236,.92);
+      color:#647082;
+      font-size:22px;
+      font-weight:900;
+    }
+    .quote-strip p{ margin:0; font-size:15px; line-height:1.68; color:#647082; }
+
+    .visual-box{
+      padding:18px;
+      background:linear-gradient(135deg,#ffede9,#ffffff);
+      border:1px solid rgba(222,228,236,.92);
+      box-shadow:var(--shadow-md);
+      margin-bottom:12px;
+      overflow:hidden;
+    }
+    .visual-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .visual-head h2{ margin:0 0 6px; font-size:23px; letter-spacing:-.45px; }
+    .visual-head p{ margin:0; font-size:14.8px; line-height:1.66; color:#647082; max-width:66ch; }
+    .visual-badge{
+      flex:0 0 auto;
+      padding:9px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(222,228,236,.94);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.55px;
+      text-transform:uppercase;
+      color:#647082;
+      box-shadow:var(--shadow-xs);
+    }
+    .visual-grid{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:12px;
+      align-items:stretch;
+    }
+    .wave-panel{
+      padding:15px;
+      border-radius:20px;
+      background:rgba(255,255,255,.84);
+      border:1px solid #dee4ec;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .wave-row{
+      display:grid;
+      grid-template-columns:98px 1fr;
+      gap:10px;
+      align-items:center;
+      padding:10px 0;
+      border-bottom:1px solid #dee4ec;
+    }
+    .wave-row:last-child{ border-bottom:none; padding-bottom:0; }
+    .wave-label{ font-size:12px; font-weight:900; letter-spacing:.45px; text-transform:uppercase; color:#647082; }
+    .beat-line{ display:flex; align-items:center; gap:8px; min-height:24px; flex-wrap:nowrap; }
+    .beat-dot{ width:9px; height:9px; border-radius:50%; background:#e8edf3; flex:0 0 auto; box-shadow:0 0 0 5px rgba(142,180,160,.12); }
+    .gap{ height:4px; border-radius:999px; background:linear-gradient(90deg,#f2f5f9,#f2f5f9); flex:0 0 auto; }
+    .gap.s1{ width:14px; } .gap.s2{ width:24px; } .gap.s3{ width:34px; } .gap.s4{ width:46px; } .gap.s5{ width:58px; }
+    .visual-note{
+      padding:15px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#ffede9,#ffffff);
+      border:1px solid #e6c6c4;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .visual-note h3{ margin:0 0 8px; font-size:16px; letter-spacing:-.2px; }
+    .visual-note p{ margin:0; font-size:13.5px; line-height:1.62; color:#647082; }
+
+    .section{
+      padding:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.78));
+      border:1px solid rgba(222,228,236,.88);
+      box-shadow:var(--shadow-sm);
+    }
+    .section-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px; }
+    .title-group{ display:flex; gap:10px; align-items:flex-start; }
+    .section-icon{
+      width:36px;
+      height:36px;
+      flex:0 0 36px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(222,228,236,.94);
+      box-shadow:var(--shadow-xs);
+      color:#647082;
+    }
+    .section-icon svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .section p,.wide-box > p,.closing p,.accordion-content p,.custom-boxes > p{ margin:0 0 12px; font-size:14.8px; line-height:1.66; color:#647082; }
+    .learn-btn{
+      border:none;
+      cursor:pointer;
+      padding:8px 12px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:12.5px;
+      white-space:nowrap;
+      box-shadow:0 5px 12px rgba(35,53,66,.05);
+    }
+    .learn-blue{ background:linear-gradient(180deg,#f2f5f9,#f2f5f9); border:1px solid #dee4ec; color:#161e2e; }
+    .learn-peach{ background:linear-gradient(180deg,#f2f5f9,#f2f5f9); border:1px solid #dee4ec; color:#647082; }
+    .points{ display:grid; gap:8px; }
+    .point{
+      display:flex;
+      gap:9px;
+      align-items:flex-start;
+      padding:11px;
+      border-radius:14px;
+      background:rgba(255,255,255,.84);
+      border:1px solid #dee4ec;
+      position:relative;
+    }
+    .point .nr{
+      width:24px;
+      height:24px;
+      flex:0 0 24px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#f2f5f9;
+      color:#647082;
+      font-size:11px;
+      font-weight:900;
+    }
+    .point span{ font-size:13.6px; line-height:1.54; color:#647082; }
+
+    .wide-box{ padding:18px; border:1px solid rgba(222,228,236,.9); box-shadow:var(--shadow-sm); margin-bottom:12px; }
+    .garmin-box{ background:linear-gradient(135deg,#f2f5f9,#ffffff); border-color:#dee4ec; }
+    .practice-box{ background:linear-gradient(135deg,#ffede9,#ffffff); border-color:#e6c6c4; }
+    .signal-box{ background:linear-gradient(135deg,#f2f5f9,#ffffff); border-color:#dee4ec; }
+    .custom-boxes{
+      padding:18px;
+      background:linear-gradient(135deg,#ffede9,#ffffff);
+      border:1px solid #dee4ec;
+      box-shadow:var(--shadow-sm);
+      margin-bottom:12px;
+    }
+    .practice-num{
+      width:30px;
+      height:30px;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      background:#f2f5f9;
+      color:#647082;
+      font-weight:900;
+      font-size:12px;
+      margin-bottom:8px;
+    }
+    .signal-card ul{ margin:0; padding-left:17px; }
+
+    .closing{
+      padding:20px 18px;
+      background:linear-gradient(135deg,#ffffff,#ffffff);
+      border:1px solid #dee4ec;
+      box-shadow:var(--shadow-sm);
+      margin-bottom:12px;
+      overflow:hidden;
+    }
+    .closing::before{
+      content:"";
+      position:absolute;
+      inset:0 auto 0 0;
+      width:5px;
+      background:linear-gradient(180deg,#f2f5f9,#f2f5f9,#f2f5f9);
+    }
+
+    .accordion{
+      margin-bottom:12px;
+      border:1px solid rgba(222,228,236,.92);
+      box-shadow:var(--shadow-sm);
+      overflow:hidden;
+    }
+    .sources-acc{ background:linear-gradient(180deg,#ffffff,#ffffff); border-color:#dee4ec; }
+    .disclaimer-acc{ background:linear-gradient(135deg,#f2f5f9,#ffffff); border-color:#dee4ec; }
+    .accordion-toggle{
+      width:100%;
+      border:none;
+      background:transparent;
+      padding:18px;
+      text-align:left;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .accordion-left{ display:flex; align-items:center; gap:10px; }
+    .accordion-plus{
+      width:34px;
+      height:34px;
+      flex:0 0 34px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(222,228,236,.94);
+      font-size:22px;
+      color:#647082;
+      box-shadow:var(--shadow-xs);
+    }
+    .accordion-kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:7px 11px;
+      margin-bottom:8px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(222,228,236,.92);
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      color:#647082;
+      box-shadow:var(--shadow-xs);
+    }
+    .accordion-content{ display:none; padding:0 18px 18px; }
+    .accordion.open .accordion-content{ display:block; }
+    .accordion-content ul{ margin:0; padding-left:18px; color:#647082; line-height:1.78; font-size:13.8px; }
+    .accordion-content p:last-child{ margin-bottom:0; }
+
+    .deletable{ position:relative; overflow:visible; }
+    .selected-edit-block{ box-shadow:0 0 0 3px rgba(148,182,160,.28), var(--shadow-sm) !important; }
+    .top-grid-wrap{ margin-bottom:12px; }
+    .top-grid-wrap .section{ margin-bottom:0; }
+    .block-tools{
+      position:absolute;
+      top:-14px;
+      right:8px;
+      display:none;
+      gap:6px;
+      z-index:12;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      padding:4px;
+      border-radius:12px;
+      background:rgba(255,255,255,.96);
+      border:1px solid #dee4ec;
+      box-shadow:var(--shadow-sm);
+    }
+    body.editor-mode .selected-edit-block > .block-tools{ display:flex; }
+    .block-tool{
+      width:24px;
+      height:24px;
+      border:none;
+      border-radius:8px;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      box-shadow:var(--shadow-xs);
+      color:#647082;
+      font-size:12px;
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+      line-height:1;
+      padding:0;
+    }
+    .block-tool.delete{ color:#647082; }
+    .is-hidden-block{ display:none !important; }
+
+    .editor-panel{
+      position:fixed;
+      top:12px;
+      right:12px;
+      bottom:12px;
+      width:min(var(--editor-width), calc(100vw - 24px));
+      border-radius:28px;
+      background:rgba(255,255,255,.98);
+      border:1px solid rgba(222,228,236,.95);
+      box-shadow:0 24px 80px rgba(24,38,51,.22);
+      z-index:170;
+      transform:translateX(calc(100% + 18px));
+      transition:transform .24s ease;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      backdrop-filter:blur(14px);
+    }
+    body.editor-open .editor-panel{ transform:translateX(0); }
+    .editor-head{
+      padding:16px;
+      border-bottom:1px solid #dee4ec;
+      background:linear-gradient(180deg,#ffffff,#ffffff);
+    }
+    .editor-head-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+    .editor-head-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .editor-head h3{ margin:0; font-size:18px; }
+    .editor-head p{ margin:0; font-size:13px; line-height:1.55; color:#647082; }
+    .compact-toggle,.editor-close{
+      border:none;
+      cursor:pointer;
+      padding:9px 12px;
+      border-radius:12px;
+      font-weight:800;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+      box-shadow:var(--shadow-xs);
+    }
+    .compact-toolbar{ display:none; gap:8px; margin-top:10px; }
+    .compact-toolbar button{
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:12px;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+      box-shadow:var(--shadow-xs);
+      font-size:16px;
+      cursor:pointer;
+    }
+    body.editor-compact .editor-panel{ width:86px; }
+    body.editor-compact .editor-head{ padding:10px; }
+    body.editor-compact .editor-head-top{ display:none; }
+    body.editor-compact .editor-head p{ display:none; }
+    body.editor-compact .editor-body{ display:none; }
+    body.editor-compact .compact-toolbar{ display:grid; }
+
+    .editor-body{ padding:14px; overflow:auto; }
+    .editor-group{
+      margin-bottom:14px;
+      padding:14px;
+      border-radius:18px;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+    }
+    .editor-group h4{ margin:0 0 10px; font-size:14px; letter-spacing:-.2px; }
+    .editor-row{ display:grid; gap:8px; }
+    .editor-row + .editor-row{ margin-top:10px; }
+    .editor-label{
+      font-size:12px;
+      font-weight:800;
+      color:#647082;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+    .editor-input,.editor-range,.editor-select{ width:100%; font:inherit; }
+    .editor-input,.editor-select{
+      border:1px solid #dee4ec;
+      background:#ffffff;
+      border-radius:12px;
+      padding:10px 12px;
+      color:#161e2e;
+    }
+    textarea.editor-input{ resize:vertical; min-height:96px; }
+    .palette-row{ display:flex; gap:8px; flex-wrap:wrap; }
+    .palette-btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:800;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+    }
+    .editor-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .editor-btn{
+      border:none;
+      cursor:pointer;
+      padding:11px 12px;
+      border-radius:12px;
+      font-weight:800;
+      background:linear-gradient(180deg,#f2f5f9,#f2f5f9);
+      border:1px solid #dee4ec;
+      color:#161e2e;
+    }
+    .editor-btn.secondary{
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+    }
+    .editor-note{
+      padding:10px 12px;
+      border-radius:12px;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      font-size:12.5px;
+      line-height:1.55;
+      color:#647082;
+    }
+
+    .editable{ outline:none; transition:box-shadow .14s ease, background .14s ease; }
+    body.editor-mode .editable{ box-shadow:0 0 0 2px rgba(148,182,160,.22); background:rgba(255,255,255,.3); cursor:text; }
+    body.editor-mode .editable:hover{ box-shadow:0 0 0 2px rgba(148,182,160,.35); }
+
+    .login-overlay{ position:fixed; inset:0; display:none; z-index:220; }
+    .login-overlay.show{ display:block; }
+    .login-backdrop{ position:absolute; inset:0; background:rgba(23,34,42,.42); backdrop-filter:blur(8px); }
+    .login-card{
+      position:relative;
+      width:min(92vw,420px);
+      margin:10vh auto 0;
+      padding:24px;
+      border-radius:26px;
+      background:rgba(255,255,255,.98);
+      border:1px solid rgba(222,228,236,.94);
+      box-shadow:0 24px 80px rgba(24,38,51,.22);
+      z-index:2;
+    }
+    .login-card h3{ margin:0 0 8px; font-size:25px; letter-spacing:-.4px; }
+    .login-card p{ margin:0 0 14px; color:#647082; line-height:1.65; }
+    .login-actions{ display:flex; gap:10px; margin-top:12px; }
+    .login-msg{ min-height:18px; margin-top:10px; font-size:13px; color:#ff6e4e; }
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    .modal{ position:fixed; inset:0; display:none; z-index:200; }
+    .modal.open{ display:block; }
+    .modal-backdrop{ position:absolute; inset:0; background:rgba(29,40,50,.36); backdrop-filter:blur(8px); }
+    .modal-card{
+      position:relative;
+      z-index:2;
+      width:min(92vw, 720px);
+      max-height:82vh;
+      overflow:auto;
+      margin:5vh auto 0;
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,.98);
+      border:1px solid rgba(222,228,236,.96);
+      box-shadow:0 22px 70px rgba(24,38,51,.2);
+    }
+    .modal-close{
+      position:absolute;
+      top:12px;
+      right:12px;
+      width:38px;
+      height:38px;
+      border:none;
+      cursor:pointer;
+      border-radius:50%;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+      font-size:18px;
+      font-weight:800;
+    }
+    .modal-card h3{ margin:0 42px 10px 0; font-size:25px; letter-spacing:-.4px; line-height:1.08; }
+    .modal-card p{ margin:0 0 12px; font-size:14.8px; line-height:1.68; color:#647082; }
+    .soft{
+      padding:13px;
+      border-radius:15px;
+      background:#ffffff;
+      border:1px solid #dee4ec;
+      color:#647082;
+      font-size:13.7px;
+      line-height:1.58;
+      margin-top:8px;
+    }
+    .soft.good{ background:#f2f5f9; border-color:#dee4ec; }
+    .soft.warn{ background:#f2f5f9; border-color:#dee4ec; }
+
+    @media (max-width: 930px){
+      .summary-grid,.visual-grid,.grid-2,.garmin-grid,.practice-grid,.signal-grid,.custom-grid{ grid-template-columns:1fr; }
+    }
+    @media (max-width: 640px){
+      .article{ padding:10px 8px 68px; }
+      .shell{ padding:8px; border-radius:22px; }
+      .hero,.summary-box,.quote-strip,.visual-box,.section,.wide-box,.closing,.accordion,.image-feature,.custom-boxes{ border-radius:18px; }
+      .hero{ padding:16px; }
+      .hero h1{ font-size:31px; }
+      .hero p,.section p,.wide-box > p,.visual-head p,.closing p,.quote-strip p,.accordion-content p,.custom-boxes > p{ font-size:14px; line-height:1.6; }
+      .visual-head{ display:block; }
+      .visual-badge{ margin-top:10px; display:inline-flex; }
+      .section-top{ display:block; }
+      .learn-btn{ margin-top:10px; display:inline-flex; }
+      .wave-row{ grid-template-columns:1fr; gap:7px; }
+      .point span,.signal-card ul,.practice-item p,.mini-card p,.summary-item span,.visual-note p,.custom-card-text{ font-size:13px; }
+      .lock-btn{ width:38px; height:38px; border-radius:13px; font-size:15px; }
+      .editor-panel{ top:auto; left:8px; right:8px; bottom:8px; width:auto; height:min(78vh,760px); border-radius:22px; }
+      .block-tools{ top:-12px; right:6px; }
+    }
+  </style>
+<!-- tl-zoom-av: ingen zoom i appen (2026-12-16) -->
+<style id="tl-zoom-av">
+*{touch-action:manipulation}
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
+</style>
+<script>
+(function(){if(window.__tlZoomAv)return;window.__tlZoomAv=1;
+var V="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+try{var ms=document.querySelectorAll('meta[name="viewport"]');
+if(!ms.length){var m=document.createElement("meta");m.name="viewport";(document.head||document.documentElement).appendChild(m);ms=[m];}
+for(var i=0;i<ms.length;i++){var c=ms[i].getAttribute("content")||"";ms[i].setAttribute("content",V+(/viewport-fit=cover/.test(c)?", viewport-fit=cover":""));}}catch(e){}
+function no(e){if(e.cancelable)e.preventDefault();}
+document.addEventListener("gesturestart",no,{passive:false});
+document.addEventListener("gesturechange",no,{passive:false});
+document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)no(e);},{passive:false});
+})();
+</script>
+<style>.pt-stil{margin-left:auto;flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(127,127,127,.14);color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.pt-stil svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.pt-stil:active{transform:scale(.92)}</style></head>
+<body class="tl-standalone tl-brand-pt">
+<header class="pt-head"><a class="pt-back" data-nav href="helse.html" aria-label="Tilbake">‹</a><span><b>Vitamin B12</b><small>PT Kjetil</small></span><button type="button" class="pt-stil" onclick="ptByttStil()" aria-label="Bytt til mørk stil"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg></button></header>
+<div class="pt-nolink"><h1 style="font-family:Outfit,sans-serif">PT Kjetil</h1><p>Denne siden åpnes med den personlige lenken du har fått fra Kjetil.<br>Spør ham om å få lenken på nytt.</p></div>
+<script>if (!window.TL_TP_OK) document.body.classList.add("tp-missing");</script>
+
+  <div class="article">
+    <div class="shell" id="articleShell">
+      <section class="hero deletable" data-block-id="hero">
+        <div class="updated editable" data-key="updatedText"><span class="updated-dot"></span> Sist oppdatert: 1. mai 2026</div>
+        <div class="title-row">
+          <h1 class="editable" data-key="heroTitle">Vitamin B12</h1>
+          <button class="lock-btn" type="button" onclick="openEditorLogin()" aria-label="Åpne redaktørmodus">🔒</button>
+        </div>
+        <p class="editable" data-key="heroText">Vitamin B12 er nødvendig for nervesystemet, dannelsen av røde blodceller og produksjon av DNA. Mangel kan gi tretthet, nummenhet, prikking, tungeforandringer, dårligere hukommelse og i noen tilfeller blodmangel. Det viktigste er ikke bare å vite om B12 er “innenfor”, men å forstå hva som er tydelig lavt, hva som er gråsone, og når symptomer bør tas på alvor selv om prøven ikke ser dramatisk ut.</p>
+        <div class="hero-pills" data-sort-group="hero-pills">
+          <span class="hero-pill editable deletable" data-block-id="hero-pill-1" data-key="heroPill1"><i></i> Se nivå, symptomer og årsak sammen</span>
+          <span class="hero-pill editable deletable" data-block-id="hero-pill-2" data-key="heroPill2"><i></i> Gråsoner trenger ofte mer utredning</span>
+          <span class="hero-pill editable deletable" data-block-id="hero-pill-3" data-key="heroPill3"><i></i> Ett tall alene garanterer ikke symptomfrihet</span>
+        </div>
+      </section>
+
+      <section class="image-feature deletable" id="featureImageSection" data-block-id="feature-image">
+        <img id="featureImage" alt="Artikkelbilde">
+        <div class="image-caption editable" id="featureImageCaption" data-key="featureImageCaption">Bildetekst</div>
+      </section>
+
+      <section class="summary-box deletable" data-block-id="summary-box">
+        <h2 class="editable" data-key="summaryTitle">Kort fortalt</h2>
+        <div class="summary-grid" data-sort-group="summary-grid">
+          <div class="summary-item deletable" data-block-id="summary-1"><small class="editable" data-key="sum1Small">Hva er B12?</small><strong class="editable" data-key="sum1Title">Et nøkkelvitamin for nerver og blod</strong><span class="editable" data-key="sum1Text">Vitamin B12 trengs for normal nervefunksjon, DNA-syntese og dannelse av friske røde blodceller.</span></div>
+          <div class="summary-item deletable" data-block-id="summary-2"><small class="editable" data-key="sum2Small">Referanseverdier</small><strong class="editable" data-key="sum2Title">Under 133 pmol/L er tydelig mangel</strong><span class="editable" data-key="sum2Text">NICE bruker under 133 pmol/L som bekreftet B12-mangel, 133 til 258 pmol/L som gråsone, og over 258 pmol/L som nivå der mangel er mindre sannsynlig.</span></div>
+          <div class="summary-item deletable" data-block-id="summary-3"><small class="editable" data-key="sum3Small">Viktig å huske</small><strong class="editable" data-key="sum3Title">Ett tall alene er ikke nok</strong><span class="editable" data-key="sum3Text">For å unngå symptomer er det viktig å ha nok B12 over tid og å finne årsaken til lave eller borderline verdier, ikke bare jage ett bestemt tall.</span></div>
+        </div>
+      </section>
+
+      <section class="quote-strip deletable" data-block-id="quote-strip">
+        <div class="quote-mark">“</div>
+        <p class="editable" data-key="quoteText">Et B12-svar bør alltid tolkes sammen med symptomer, risiko, kosthold og eventuelle tilleggsprøver.</p>
+      </section>
+
+      <section class="visual-box deletable" data-block-id="visual-box">
+        <div class="visual-head">
+          <div>
+            <h2 class="editable" data-key="visualTitle">Slik kan du forstå B12-nivåer visuelt</h2>
+            <p class="editable" data-key="visualText">Tenk på B12 som et spekter: tydelig mangel nederst, en usikker gråsone i midten, og mer betryggende nivåer høyere opp. Jo lavere nivået er, jo større er sannsynligheten for at symptomene henger sammen med B12-mangel.</p>
+          </div>
+          <div class="visual-badge editable" data-key="visualBadge">nivåer</div>
+        </div>
+        <div class="visual-grid">
+          <div class="wave-panel">
+            <div class="wave-row">
+              <div class="wave-label editable" data-key="waveLabel1">Bedre status</div>
+              <div class="beat-line">
+                <span class="beat-dot"></span><span class="gap s4"></span>
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span><span class="gap s5"></span>
+                <span class="beat-dot"></span><span class="gap s3"></span>
+                <span class="beat-dot"></span><span class="gap s4"></span>
+                <span class="beat-dot"></span>
+              </div>
+            </div>
+            <div class="wave-row">
+              <div class="wave-label editable" data-key="waveLabel2">Lavere status</div>
+              <div class="beat-line">
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span><span class="gap s2"></span>
+                <span class="beat-dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="visual-note">
+            <h3 class="editable" data-key="visualNoteTitle">Det viktigste poenget</h3>
+            <p class="editable" data-key="visualNoteText">Det finnes ikke ett universelt “symptomfritt” B12-tall for alle. Men tydelig lave nivåer og borderline nivåer med symptomer bør tas alvorlig og utredes videre.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2 deletable top-grid-wrap" data-block-id="top-grid-wrap" data-sort-group="top-grid">
+        <section class="section deletable" data-block-id="section-1">
+          <div class="section-top">
+            <div class="title-group">
+              <div class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M6 8c1.7 0 1.7 2 3.4 2S11.1 8 12.8 8s1.7 2 3.4 2S17.9 8 19.6 8"></path><path d="M6 16c1.7 0 1.7-2 3.4-2s1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2"></path></svg>
+              </div>
+              <h2 class="editable" data-key="sec1Title">Hva er vitamin B12 egentlig?</h2>
+            </div>
+            <button class="learn-btn learn-blue" onclick="openLearnMore('sectionA')">Les mer</button>
+          </div>
+          <p class="editable" data-key="sec1Text">Vitamin B12, også kalt kobalamin, er et vannløselig vitamin som kroppen trenger for normal celledeling, dannelse av røde blodceller og vedlikehold av nervesystemet. Du får det hovedsakelig fra animalske matvarer eller tilskudd.</p>
+          <div class="points" data-sort-group="sec1-points">
+            <div class="point deletable" data-block-id="sec1-point1"><div class="nr">1</div><span class="editable" data-key="sec1Point1">B12 trengs for myelin og normal nervefunksjon.</span></div>
+            <div class="point deletable" data-block-id="sec1-point2"><div class="nr">2</div><span class="editable" data-key="sec1Point2">Mangel kan gi både blodmangel og nevrologiske symptomer.</span></div>
+            <div class="point deletable" data-block-id="sec1-point3"><div class="nr">3</div><span class="editable" data-key="sec1Point3">Kroppen lagrer B12 i flere år, så symptomer kan komme gradvis.</span></div>
+          </div>
+        </section>
+
+        <section class="section deletable" data-block-id="section-2">
+          <div class="section-top">
+            <div class="title-group">
+              <div class="section-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 13c2.4-5.5 13.6-5.5 16 0"></path><path d="M7 15.5c1.8-3.2 8.2-3.2 10 0"></path><circle cx="12" cy="18" r="1.3"></circle></svg>
+              </div>
+              <h2 class="editable" data-key="sec2Title">Hvordan tolke B12 klokt?</h2>
+            </div>
+            <button class="learn-btn learn-peach" onclick="openLearnMore('sectionB')">Les mer</button>
+          </div>
+          <p class="editable" data-key="sec2Text">Et normalt eller borderline svar betyr ikke automatisk at alt er avklart. Ved symptomer eller høy risiko kan det være behov for videre testing, særlig i gråsonen.</p>
+          <div class="points" data-sort-group="sec2-points">
+            <div class="point deletable" data-block-id="sec2-point1"><div class="nr">•</div><span class="editable" data-key="sec2Point1">Under 133 pmol/L taler klart for mangel.</span></div>
+            <div class="point deletable" data-block-id="sec2-point2"><div class="nr">•</div><span class="editable" data-key="sec2Point2">133 til 258 pmol/L er en gråsone der MMA eller homocystein ofte kan være nyttig.</span></div>
+            <div class="point deletable" data-block-id="sec2-point3"><div class="nr">•</div><span class="editable" data-key="sec2Point3">Over 258 pmol/L gjør mangel mindre sannsynlig, men symptomer må fortsatt vurderes klinisk.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="wide-box garmin-box deletable" data-block-id="garmin-box">
+        <h2 class="editable" data-key="garminTitle">Referanseverdier og nivåer</h2>
+        <p class="editable" data-key="garminText">NICE 2024 anbefaler at total B12 under 133 pmol/L regnes som bekreftet mangel, 133 til 258 pmol/L som mulig mangel, og over 258 pmol/L som nivå der mangel er mindre sannsynlig. NIH opplyser samtidig at mange laboratorier bruker subnormale grenser rundt 148 til 185 pmol/L, og at nivåer mellom omtrent 111 og 294 pmol/L ofte kan trenge vurdering med MMA.</p>
+        <div class="garmin-grid" data-sort-group="garmin-grid">
+          <div class="mini-card deletable" data-block-id="garmin-card-1"><h3 class="editable" data-key="garminCard1Title">Bekreftet mangel</h3><p class="editable" data-key="garminCard1Text">Under 133 pmol/L: dette bør tas alvorlig og følges opp, særlig ved symptomer.</p></div>
+          <div class="mini-card deletable" data-block-id="garmin-card-2"><h3 class="editable" data-key="garminCard2Title">Gråsone</h3><p class="editable" data-key="garminCard2Text">133 til 258 pmol/L: her kan noen ha reell mangel, og tilleggsprøver kan være viktige.</p></div>
+          <div class="mini-card deletable" data-block-id="garmin-card-3"><h3 class="editable" data-key="garminCard3Title">Mindre sannsynlig mangel</h3><p class="editable" data-key="garminCard3Text">Over 258 pmol/L: mangel er mindre sannsynlig, men klinisk bilde teller fortsatt.</p></div>
+        </div>
+      </section>
+
+      <section class="wide-box practice-box deletable" data-block-id="practice-box">
+        <h2 class="editable" data-key="practiceTitle">Hva trengs for å unngå symptomer?</h2>
+        <p class="editable" data-key="practiceText">Det finnes ikke én bestemt B12-verdi som garanterer at ingen får symptomer. For mange handler symptomfrihet mer om å ha nok B12 over tid, god nok absorpsjon og å oppdage mangel tidlig enn om å ligge på ett bestemt tall.</p>
+        <div class="practice-grid" data-sort-group="practice-grid">
+          <div class="practice-item deletable" data-block-id="practice1"><div class="practice-num">01</div><h3 class="editable" data-key="p1Title">Ha nok inntak</h3><p class="editable" data-key="p1Text">Voksne trenger vanligvis 2,4 mikrogram B12 daglig. Dette er anbefalt inntak, ikke en behandlingsdose ved mangel.</p></div>
+          <div class="practice-item deletable" data-block-id="practice2"><div class="practice-num">02</div><h3 class="editable" data-key="p2Title">Sikre opptak</h3><p class="editable" data-key="p2Text">Noen får ikke mangel fordi de spiser for lite, men fordi de absorberer dårlig på grunn av pernisiøs anemi, mage-tarmkirurgi, cøliaki, Crohns sykdom eller medisiner som metformin og syrehemmere.</p></div>
+          <div class="practice-item deletable" data-block-id="practice3"><div class="practice-num">03</div><h3 class="editable" data-key="p3Title">Ta symptomer på alvor</h3><p class="editable" data-key="p3Text">Prikking, nummenhet, ustøhet, tungesvie, uttalt tretthet eller hjernetåke kan fortjene videre utredning selv om total B12 ikke er dramatisk lav.</p></div>
+        </div>
+      </section>
+
+      <section class="wide-box signal-box deletable" data-block-id="signal-box">
+        <h2 class="editable" data-key="signalTitle">Hva øker risikoen, og hva hjelper?</h2>
+        <p class="editable" data-key="signalText">B12-mangel handler ikke bare om kosthold. Mange får mangel fordi kroppen ikke får tatt opp vitaminet godt nok.</p>
+        <div class="signal-grid" data-sort-group="signal-grid">
+          <div class="signal-card deletable" data-block-id="signal1"><h3 class="editable" data-key="s1Title">Vanlige risikofaktorer</h3><ul><li class="editable" data-key="s1Item1">Vegansk kost uten tilskudd eller berikede matvarer</li><li class="editable" data-key="s1Item2">Pernisiøs anemi eller annen malabsorpsjon</li><li class="editable" data-key="s1Item3">Mage- eller tarmkirurgi</li><li class="editable" data-key="s1Item4">Langvarig bruk av metformin eller protonpumpehemmere</li><li class="editable" data-key="s1Item5">Høy alder eller kronisk mage-tarmsykdom</li></ul></div>
+          <div class="signal-card deletable" data-block-id="signal2"><h3 class="editable" data-key="s2Title">Det som ofte hjelper</h3><ul><li class="editable" data-key="s2Item1">Måling av total B12 ved symptomer eller risiko</li><li class="editable" data-key="s2Item2">Tilleggsprøver som MMA i gråsonen</li><li class="editable" data-key="s2Item3">Tidlig behandling når mangel er sannsynlig</li><li class="editable" data-key="s2Item4">Tilskudd eller injeksjoner når opptaket er dårlig</li><li class="editable" data-key="s2Item5">Å finne årsaken, ikke bare rette tallet</li></ul></div>
+        </div>
+      </section>
+
+      <section class="closing deletable" data-block-id="closing-box">
+        <h2 class="editable" data-key="closingTitle">Det viktigste å sitte igjen med</h2>
+        <p class="editable" data-key="closingText">Vitamin B12 bør vurderes i lys av både blodprøver, symptomer og årsak. Under 133 pmol/L taler tydelig for mangel. Mellom 133 og 258 pmol/L er det ofte klokt å se nærmere på tilleggsprøver og klinikk. Målet er ikke å jage et perfekt tall, men å forebygge symptomer, beskytte nervesystemet og finne årsaken hvis B12 er lav eller borderline.</p>
+      </section>
+
+      <section class="custom-boxes deletable is-hidden-block" id="customBoxesSection" data-block-id="custom-boxes">
+        <h2 class="editable" data-key="customBoxesTitle">Ekstra informasjon</h2>
+        <p class="editable" data-key="customBoxesIntro">Her kan du legge inn egne bokser med tips, fakta eller viktige nyanser.</p>
+        <div class="custom-grid" id="customGrid"></div>
+      </section>
+
+      <section class="accordion sources-acc deletable" data-block-id="sources-accordion">
+        <button class="accordion-toggle" type="button" onclick="toggleAccordion('sources')">
+          <div class="accordion-left">
+            <div class="accordion-plus" id="sourcesPlus">+</div>
+            <div>
+              <div class="accordion-kicker editable" data-key="sourcesLabel">Faglig grunnlag</div>
+              <h2 class="accordion-title editable" data-key="sourcesTitle">Kilder</h2>
+            </div>
+          </div>
+        </button>
+        <div class="accordion-content" id="sourcesContent">
+          <ul>
+            <li class="editable" data-key="source1">NICE. <em>Vitamin B12 deficiency in over 16s: diagnosis and management</em> (NG239), 2024.</li>
+            <li class="editable" data-key="source2">NIH Office of Dietary Supplements. <em>Vitamin B12 – Health Professional Fact Sheet</em>.</li>
+            <li class="editable" data-key="source3">NHS. <em>Vitamin B12 or folate deficiency anaemia</em>.</li>
+            <li class="editable" data-key="source4">Mayo Clinic. <em>Vitamin deficiency anemia</em> og <em>Vitamin B-12</em>.</li>
+        </ul>
+      </div>
+      </section>
+
+      <section class="accordion disclaimer-acc deletable" data-block-id="disclaimer-accordion">
+        <button class="accordion-toggle" type="button" onclick="toggleAccordion('disclaimer')">
+          <div class="accordion-left">
+            <div class="accordion-plus" id="disclaimerPlus">+</div>
+            <div>
+              <h2 class="accordion-title editable" data-key="discTitle">Viktig å vite</h2>
+            </div>
+          </div>
+        </button>
+        <div class="accordion-content" id="disclaimerContent">
+          <p class="editable" data-key="disc1">Denne artikkelen er laget for generell informasjon og læring. Den erstatter ikke vurdering, undersøkelser, diagnose eller behandling fra lege eller annet autorisert helsepersonell.</p>
+          <p class="editable" data-key="disc2">Hvis du har vedvarende tretthet, prikking, nummenhet, balansevansker, tungesvie, hukommelsesendringer eller andre symptomer du er bekymret for, bør du kontakte lege eller annet helsepersonell.</p>
+          <p class="editable" data-key="disc3">Blodprøver for vitamin B12 må tolkes i sammenheng med symptomer, sykehistorie, kosthold og eventuelle tilleggsprøver. Følg alltid rådene du får fra behandleren din dersom de er forskjellige fra generell informasjon i denne teksten.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="editor-panel" id="editorPanel" aria-hidden="false">
+    <div class="editor-head">
+      <div class="editor-head-top">
+        <h3>Redaktørmodus</h3>
+        <div class="editor-head-actions">
+          <button class="compact-toggle" type="button" onclick="toggleEditorCompact()">Kompakt</button>
+          <button class="editor-close" type="button" onclick="closeEditorMode()">Til artikkel</button>
+        </div>
+      </div>
+      <p>Rediger tekst direkte i artikkelen. Du kan legge til egne bokser, flytte bokser, skjule bokser, bytte bilde og justere bildestørrelse.</p>
+      <div class="compact-toolbar">
+        <button type="button" title="Åpne fullt panel" onclick="toggleEditorCompact()">⤢</button>
+        <button type="button" title="Lagre" onclick="saveEditorState()">💾</button>
+        <button type="button" title="Kopier HTML" onclick="copyUpdatedHtml()">⧉</button>
+        <button type="button" title="Lukk" onclick="closeEditorMode()">✕</button>
+      </div>
+    </div>
+
+    <div class="editor-body">
+      <div class="editor-group">
+        <h4>Hurtigverktøy</h4>
+        <div class="editor-actions">
+          <button class="editor-btn" type="button" onclick="saveEditorState()">Lagre</button>
+          <button class="editor-btn secondary" type="button" onclick="closeEditorMode()">Lås</button>
+          <button class="editor-btn secondary" type="button" onclick="exportEditorData()">Eksporter data</button>
+          <button class="editor-btn secondary" type="button" onclick="exportUpdatedHtml()">Eksporter HTML</button>
+          <button class="editor-btn secondary" type="button" onclick="copyUpdatedHtml()">Kopier HTML</button>
+          <button class="editor-btn secondary" type="button" onclick="document.getElementById('importFile').click()">Importer</button>
+          <input class="sr-only" type="file" id="importFile" accept="application/json">
+          <button class="editor-btn secondary" type="button" onclick="resetEditorState()">Tilbakestill</button>
+          <button class="editor-btn secondary" type="button" onclick="restoreAllHiddenBlocks()">Vis alt igjen</button>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <h4>Bilde</h4>
+        <div class="editor-row">
+          <label class="editor-label" for="imageUrlInput">Bilde-URL</label>
+          <input class="editor-input" id="imageUrlInput" type="text" placeholder="Lim inn bilde-URL">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="imageFileInput">Eller last opp bilde</label>
+          <input class="editor-input" id="imageFileInput" type="file" accept="image/*">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="imageCaptionInput">Bildetekst</label>
+          <input class="editor-input" id="imageCaptionInput" type="text" placeholder="Skriv bildetekst">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="imageWidthRange">Bildebredde</label>
+          <input class="editor-range" id="imageWidthRange" type="range" min="35" max="100" value="100">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="imageHeightRange">Bildehøyde</label>
+          <input class="editor-range" id="imageHeightRange" type="range" min="180" max="700" value="420">
+        </div>
+        <div class="editor-actions" style="margin-top:10px;">
+          <button class="editor-btn secondary" type="button" onclick="applyImageChanges()">Bruk bilde</button>
+          <button class="editor-btn secondary" type="button" onclick="removeFeatureImage()">Fjern bilde</button>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <h4>Lag ny boks</h4>
+        <div class="editor-row">
+          <label class="editor-label" for="newBoxType">Bokstype</label>
+          <select class="editor-select" id="newBoxType">
+            <option value="standard">Standard</option>
+            <option value="tips">Tips</option>
+            <option value="fakta">Fakta</option>
+            <option value="advarsel">Viktig</option>
+          </select>
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="newBoxTitle">Tittel</label>
+          <input class="editor-input" id="newBoxTitle" type="text" placeholder="Skriv tittel">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="newBoxText">Tekst</label>
+          <textarea class="editor-input" id="newBoxText" rows="4" placeholder="Skriv innhold"></textarea>
+        </div>
+        <div class="editor-actions" style="margin-top:10px;">
+          <button class="editor-btn" type="button" onclick="addCustomInfoBox()">Legg til boks</button>
+          <button class="editor-btn secondary" type="button" onclick="clearCustomBoxInputs()">Tøm felter</button>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <h4>Små grafiske endringer</h4>
+        <div class="editor-row">
+          <label class="editor-label" for="radiusRange">Runde hjørner</label>
+          <input class="editor-range" id="radiusRange" type="range" min="14" max="34" value="24">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label" for="heroRadiusRange">Hero-runding</label>
+          <input class="editor-range" id="heroRadiusRange" type="range" min="18" max="40" value="28">
+        </div>
+        <div class="editor-row">
+          <label class="editor-label">Fargevalg</label>
+          <div class="palette-row">
+            <button class="palette-btn" type="button" onclick="applyPalette('calm')">Rolig</button>
+            <button class="palette-btn" type="button" onclick="applyPalette('warm')">Varm</button>
+            <button class="palette-btn" type="button" onclick="applyPalette('fresh')">Frisk</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <h4>Innloggingskode</h4>
+        <div class="editor-row">
+          <label class="editor-label" for="passInput">Ny kode</label>
+          <input class="editor-input" id="passInput" type="text" value="Kjetil">
+        </div>
+        <div class="editor-actions" style="margin-top:10px;">
+          <button class="editor-btn secondary" type="button" onclick="saveEditorPassword()">Lagre kode</button>
+        </div>
+        <div class="editor-note">Standardpassordet er <strong>Kjetil</strong>.</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="login-overlay" id="loginOverlay" aria-hidden="true">
+    <div class="login-backdrop"></div>
+    <div class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h3 id="loginTitle">Redaktørinnlogging</h3>
+      <p>Skriv inn redaktørkoden for å åpne redaktørmodus.</p>
+      <input class="editor-input" id="loginPassword" type="password" placeholder="Redaktørkode">
+      <div class="login-actions">
+        <button class="editor-btn" type="button" onclick="submitEditorLogin()">Logg inn</button>
+        <button class="editor-btn secondary" type="button" onclick="cancelEditorLogin()">Avbryt</button>
+      </div>
+      <div class="login-msg" id="loginMsg"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="learnModal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeLearnMore()"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" onclick="closeLearnMore()">×</button>
+      <h3 id="modalTitle">Fordypning</h3>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script id="embeddedOriginalState" type="application/json">
+{
+  "stamp": "vitamin-b12-2026-05-01",
+  "content": {
+    "updatedText": "<span class=\"updated-dot\"></span> Sist oppdatert: 1. mai 2026",
+    "heroTitle": "Vitamin B12",
+    "heroText": "Vitamin B12 er nødvendig for nervesystemet, dannelsen av røde blodceller og produksjon av DNA. Mangel kan gi tretthet, nummenhet, prikking, tungeforandringer, dårligere hukommelse og i noen tilfeller blodmangel. Det viktigste er ikke bare å vite om B12 er “innenfor”, men å forstå hva som er tydelig lavt, hva som er gråsone, og når symptomer bør tas på alvor selv om prøven ikke ser dramatisk ut.",
+    "heroPill1": "<i></i> Se nivå, symptomer og årsak sammen",
+    "heroPill2": "<i></i> Gråsoner trenger ofte mer utredning",
+    "heroPill3": "<i></i> Ett tall alene garanterer ikke symptomfrihet",
+    "featureImageCaption": "Bildetekst",
+    "summaryTitle": "Kort fortalt",
+    "sum1Small": "Hva er B12?",
+    "sum1Title": "Et nøkkelvitamin for nerver og blod",
+    "sum1Text": "Vitamin B12 trengs for normal nervefunksjon, DNA-syntese og dannelse av friske røde blodceller.",
+    "sum2Small": "Referanseverdier",
+    "sum2Title": "Under 133 pmol/L er tydelig mangel",
+    "sum2Text": "NICE bruker under 133 pmol/L som bekreftet B12-mangel, 133 til 258 pmol/L som gråsone, og over 258 pmol/L som nivå der mangel er mindre sannsynlig.",
+    "sum3Small": "Viktig å huske",
+    "sum3Title": "Ett tall alene er ikke nok",
+    "sum3Text": "For å unngå symptomer er det viktig å ha nok B12 over tid og å finne årsaken til lave eller borderline verdier, ikke bare jage ett bestemt tall.",
+    "quoteText": "Et B12-svar bør alltid tolkes sammen med symptomer, risiko, kosthold og eventuelle tilleggsprøver.",
+    "visualTitle": "Slik kan du forstå B12-nivåer visuelt",
+    "visualText": "Tenk på B12 som et spekter: tydelig mangel nederst, en usikker gråsone i midten, og mer betryggende nivåer høyere opp. Jo lavere nivået er, jo større er sannsynligheten for at symptomene henger sammen med B12-mangel.",
+    "visualBadge": "nivåer",
+    "waveLabel1": "Bedre status",
+    "waveLabel2": "Lavere status",
+    "visualNoteTitle": "Det viktigste poenget",
+    "visualNoteText": "Det finnes ikke ett universelt “symptomfritt” B12-tall for alle. Men tydelig lave nivåer og borderline nivåer med symptomer bør tas alvorlig og utredes videre.",
+    "sec1Title": "Hva er vitamin B12 egentlig?",
+    "sec1Text": "Vitamin B12, også kalt kobalamin, er et vannløselig vitamin som kroppen trenger for normal celledeling, dannelse av røde blodceller og vedlikehold av nervesystemet. Du får det hovedsakelig fra animalske matvarer eller tilskudd.",
+    "sec1Point1": "B12 trengs for myelin og normal nervefunksjon.",
+    "sec1Point2": "Mangel kan gi både blodmangel og nevrologiske symptomer.",
+    "sec1Point3": "Kroppen lagrer B12 i flere år, så symptomer kan komme gradvis.",
+    "sec2Title": "Hvordan tolke B12 klokt?",
+    "sec2Text": "Et normalt eller borderline svar betyr ikke automatisk at alt er avklart. Ved symptomer eller høy risiko kan det være behov for videre testing, særlig i gråsonen.",
+    "sec2Point1": "Under 133 pmol/L taler klart for mangel.",
+    "sec2Point2": "133 til 258 pmol/L er en gråsone der MMA eller homocystein ofte kan være nyttig.",
+    "sec2Point3": "Over 258 pmol/L gjør mangel mindre sannsynlig, men symptomer må fortsatt vurderes klinisk.",
+    "garminTitle": "Referanseverdier og nivåer",
+    "garminText": "NICE 2024 anbefaler at total B12 under 133 pmol/L regnes som bekreftet mangel, 133 til 258 pmol/L som mulig mangel, og over 258 pmol/L som nivå der mangel er mindre sannsynlig. NIH opplyser samtidig at mange laboratorier bruker subnormale grenser rundt 148 til 185 pmol/L, og at nivåer mellom omtrent 111 og 294 pmol/L ofte kan trenge vurdering med MMA.",
+    "garminCard1Title": "Bekreftet mangel",
+    "garminCard1Text": "Under 133 pmol/L: dette bør tas alvorlig og følges opp, særlig ved symptomer.",
+    "garminCard2Title": "Gråsone",
+    "garminCard2Text": "133 til 258 pmol/L: her kan noen ha reell mangel, og tilleggsprøver kan være viktige.",
+    "garminCard3Title": "Mindre sannsynlig mangel",
+    "garminCard3Text": "Over 258 pmol/L: mangel er mindre sannsynlig, men klinisk bilde teller fortsatt.",
+    "practiceTitle": "Hva trengs for å unngå symptomer?",
+    "practiceText": "Det finnes ikke én bestemt B12-verdi som garanterer at ingen får symptomer. For mange handler symptomfrihet mer om å ha nok B12 over tid, god nok absorpsjon og å oppdage mangel tidlig enn om å ligge på ett bestemt tall.",
+    "p1Title": "Ha nok inntak",
+    "p1Text": "Voksne trenger vanligvis 2,4 mikrogram B12 daglig. Dette er anbefalt inntak, ikke en behandlingsdose ved mangel.",
+    "p2Title": "Sikre opptak",
+    "p2Text": "Noen får ikke mangel fordi de spiser for lite, men fordi de absorberer dårlig på grunn av pernisiøs anemi, mage-tarmkirurgi, cøliaki, Crohns sykdom eller medisiner som metformin og syrehemmere.",
+    "p3Title": "Ta symptomer på alvor",
+    "p3Text": "Prikking, nummenhet, ustøhet, tungesvie, uttalt tretthet eller hjernetåke kan fortjene videre utredning selv om total B12 ikke er dramatisk lav.",
+    "signalTitle": "Hva øker risikoen, og hva hjelper?",
+    "signalText": "B12-mangel handler ikke bare om kosthold. Mange får mangel fordi kroppen ikke får tatt opp vitaminet godt nok.",
+    "s1Title": "Vanlige risikofaktorer",
+    "s1Item1": "Vegansk kost uten tilskudd eller berikede matvarer",
+    "s1Item2": "Pernisiøs anemi eller annen malabsorpsjon",
+    "s1Item3": "Mage- eller tarmkirurgi",
+    "s1Item4": "Langvarig bruk av metformin eller protonpumpehemmere",
+    "s1Item5": "Høy alder eller kronisk mage-tarmsykdom",
+    "s2Title": "Det som ofte hjelper",
+    "s2Item1": "Måling av total B12 ved symptomer eller risiko",
+    "s2Item2": "Tilleggsprøver som MMA i gråsonen",
+    "s2Item3": "Tidlig behandling når mangel er sannsynlig",
+    "s2Item4": "Tilskudd eller injeksjoner når opptaket er dårlig",
+    "s2Item5": "Å finne årsaken, ikke bare rette tallet",
+    "closingTitle": "Det viktigste å sitte igjen med",
+    "closingText": "Vitamin B12 bør vurderes i lys av både blodprøver, symptomer og årsak. Under 133 pmol/L taler tydelig for mangel. Mellom 133 og 258 pmol/L er det ofte klokt å se nærmere på tilleggsprøver og klinikk. Målet er ikke å jage et perfekt tall, men å forebygge symptomer, beskytte nervesystemet og finne årsaken hvis B12 er lav eller borderline.",
+    "customBoxesTitle": "Ekstra informasjon",
+    "customBoxesIntro": "Her kan du legge inn egne bokser med tips, fakta eller viktige nyanser.",
+    "sourcesLabel": "Faglig grunnlag",
+    "sourcesTitle": "Kilder",
+    "source1": "NICE. <em>Vitamin B12 deficiency in over 16s: diagnosis and management</em> (NG239), 2024.",
+    "source2": "NIH Office of Dietary Supplements. <em>Vitamin B12 – Health Professional Fact Sheet</em>.",
+    "source3": "NHS. <em>Vitamin B12 or folate deficiency anaemia</em>.",
+    "source4": "Mayo Clinic. <em>Vitamin deficiency anemia</em> og <em>Vitamin B-12</em>.",
+    "discTitle": "Viktig å vite",
+    "disc1": "Denne artikkelen er laget for generell informasjon og læring. Den erstatter ikke vurdering, undersøkelser, diagnose eller behandling fra lege eller annet autorisert helsepersonell.",
+    "disc2": "Hvis du har vedvarende tretthet, prikking, nummenhet, balansevansker, tungesvie, hukommelsesendringer eller andre symptomer du er bekymret for, bør du kontakte lege eller annet helsepersonell.",
+    "disc3": "Blodprøver for vitamin B12 må tolkes i sammenheng med symptomer, sykehistorie, kosthold og eventuelle tilleggsprøver. Følg alltid rådene du får fra behandleren din dersom de er forskjellige fra generell informasjon i denne teksten."
+  },
+  "styles": {
+    "cardRadius": 24,
+    "heroRadius": 28,
+    "imageWidth": 100,
+    "imageHeight": 420,
+    "palette": "calm",
+    "editorCompact": false
+  },
+  "image": null,
+  "hidden": [],
+  "accordions": {
+    "sources": false,
+    "disclaimer": false
+  },
+  "order": {
+    "hero-pills": ["hero-pill-1","hero-pill-2","hero-pill-3"],
+    "summary-grid": ["summary-1","summary-2","summary-3"],
+    "top-grid": ["section-1","section-2"],
+    "sec1-points": ["sec1-point1","sec1-point2","sec1-point3"],
+    "sec2-points": ["sec2-point1","sec2-point2","sec2-point3"],
+    "garmin-grid": ["garmin-card-1","garmin-card-2","garmin-card-3"],
+    "practice-grid": ["practice1","practice2","practice3"],
+    "signal-grid": ["signal1","signal2"]
+  },
+  "customBoxes": [],
+  "pass": "Kjetil"
+}
+  </script>
+
+  <script id="articleAppScript">
+    const STORAGE_PREFIX = 'tro_livsstil_article_template_v1';
+    const KEYS = {
+      content: STORAGE_PREFIX + '_content',
+      style: STORAGE_PREFIX + '_style',
+      pass: STORAGE_PREFIX + '_pass',
+      image: STORAGE_PREFIX + '_image',
+      hidden: STORAGE_PREFIX + '_hidden',
+      accordion: STORAGE_PREFIX + '_accordion',
+      order: STORAGE_PREFIX + '_order',
+      custom: STORAGE_PREFIX + '_custom',
+      snapshot: STORAGE_PREFIX + '_snapshot'
+    };
+
+    const learnMoreData = {
+      sectionA: {
+        title: 'Hva gjør vitamin B12 i kroppen?',
+        content: '<p>Vitamin B12 er nødvendig for normal dannelse av røde blodceller, produksjon av DNA og vedlikehold av nervesystemet. Når nivåene blir for lave, kan kroppen få problemer både med blodproduksjon og nervefunksjon.</p><p>Det er en del av grunnen til at B12-mangel kan gi både klassiske symptomer som tretthet og mer nevrologiske symptomer som prikking, nummenhet, ustøhet eller kognitive plager.</p><div class=\"soft good\">Poenget er at B12 ikke bare handler om energi, men også om å beskytte nerver og normal celledeling.</div>'
+      },
+      sectionB: {
+        title: 'Hvordan tolke B12 klokt?',
+        content: '<p>Et B12-tall må alltid sees i sammenheng med symptomer, kosthold, medisiner og eventuell sykdom som påvirker opptaket. Ett enkelt tall forteller ikke alltid hele historien.</p><p>Det er derfor gråsoner er viktige. Ved borderline verdier kan tilleggsprøver som MMA og noen ganger homocystein hjelpe til å avklare om kroppen faktisk mangler funksjonell B12.</p><div class=\"soft\">Det tryggeste er å tenke: ikke bare spør om prøven er innenfor, men om nivået er godt nok for akkurat denne personen til å unngå symptomer og skade over tid.</div>'
+      }
+    };
+
+    const DEFAULT_STATE = {
+      stamp: 'article-template-default',
+      content: {},
+      styles: {
+        cardRadius: 24,
+        heroRadius: 28,
+        imageWidth: 100,
+        imageHeight: 420,
+        palette: 'calm',
+        editorCompact: false
+      },
+      image: null,
+      hidden: [],
+      accordions: { sources: false, disclaimer: false },
+      order: {},
+      customBoxes: [],
+      pass: 'Kjetil'
+    };
+
+    function q(sel){ return document.querySelector(sel); }
+    function qa(sel){ return Array.from(document.querySelectorAll(sel)); }
+    function cloneData(data){ return JSON.parse(JSON.stringify(data)); }
+
+    function readEmbeddedState(){
+      try{
+        const raw = document.getElementById('embeddedOriginalState')?.textContent?.trim();
+        return raw ? JSON.parse(raw) : {};
+      }catch(e){
+        console.error(e);
+        return {};
+      }
+    }
+
+    function getEmbeddedState(){
+      const embedded = readEmbeddedState();
+      return {
+        stamp: embedded.stamp || DEFAULT_STATE.stamp,
+        content: embedded.content && typeof embedded.content === 'object' ? embedded.content : {},
+        styles: {
+          ...DEFAULT_STATE.styles,
+          ...(embedded.styles && typeof embedded.styles === 'object' ? embedded.styles : {})
+        },
+        image: embedded.image || null,
+        hidden: Array.isArray(embedded.hidden) ? embedded.hidden : [],
+        accordions: {
+          ...DEFAULT_STATE.accordions,
+          ...(embedded.accordions && typeof embedded.accordions === 'object' ? embedded.accordions : {})
+        },
+        order: embedded.order && typeof embedded.order === 'object' ? embedded.order : {},
+        customBoxes: Array.isArray(embedded.customBoxes) ? embedded.customBoxes : [],
+        pass: embedded.pass ? String(embedded.pass) : DEFAULT_STATE.pass
+      };
+    }
+
+    const ORIGINAL_STATE = getEmbeddedState();
+
+    function getStoredJson(key){
+      try{
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      }catch(e){
+        console.error(e);
+        return null;
+      }
+    }
+
+    function setStoredJson(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function writeStateToLocalStorage(state){
+      if(state.content) setStoredJson(KEYS.content, state.content);
+      if(state.styles) setStoredJson(KEYS.style, state.styles);
+      if(state.image) setStoredJson(KEYS.image, state.image);
+      else localStorage.removeItem(KEYS.image);
+      setStoredJson(KEYS.hidden, Array.isArray(state.hidden) ? state.hidden : []);
+      setStoredJson(KEYS.accordion, state.accordions || DEFAULT_STATE.accordions);
+      setStoredJson(KEYS.order, state.order || {});
+      setStoredJson(KEYS.custom, Array.isArray(state.customBoxes) ? state.customBoxes : []);
+      localStorage.setItem(KEYS.pass, state.pass || 'Kjetil');
+      localStorage.setItem(KEYS.snapshot, state.stamp || DEFAULT_STATE.stamp);
+    }
+
+    function syncEmbeddedStateToLocalStorage(){
+      const currentStamp = localStorage.getItem(KEYS.snapshot);
+      if(currentStamp !== ORIGINAL_STATE.stamp){
+        writeStateToLocalStorage(ORIGINAL_STATE);
+      }
+    }
+
+    function generateSnapshotStamp(){
+      return 'article-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getEditableNodes(){ return qa('[data-key]'); }
+    function getDeletableNodes(){ return qa('.deletable[data-block-id]'); }
+    function getSavedPass(){ return localStorage.getItem(KEYS.pass) || ORIGINAL_STATE.pass || 'Kjetil'; }
+
+    function collectContent(){
+      const out = {};
+      getEditableNodes().forEach(node => out[node.dataset.key] = node.innerHTML.trim());
+      return out;
+    }
+
+    function applyContent(data){
+      getEditableNodes().forEach(node => {
+        const key = node.dataset.key;
+        if(Object.prototype.hasOwnProperty.call(data, key)) node.innerHTML = data[key];
+      });
+    }
+
+    function saveContent(){
+      setStoredJson(KEYS.content, collectContent());
+    }
+
+    function loadContent(){
+      const data = getStoredJson(KEYS.content) || ORIGINAL_STATE.content;
+      if(data) applyContent(data);
+    }
+
+    function applyPalette(name, persist=true){
+      document.documentElement.dataset.palette = name;
+      const root = document.documentElement.style;
+      const palettes = {
+        calm:{ heroA:'#eef8ef', heroB:'#edf4ff', heroC:'#faf3ff', accent:'#9a78d6' },
+        warm:{ heroA:'#fff5ea', heroB:'#fff0eb', heroC:'#fff8f1', accent:'#c69374' },
+        fresh:{ heroA:'#eaf8f2', heroB:'#eef8ff', heroC:'#f1fbff', accent:'#6fa7a2' }
+      };
+      const p = palettes[name] || palettes.calm;
+      root.setProperty('--hero-a', p.heroA);
+      root.setProperty('--hero-b', p.heroB);
+      root.setProperty('--hero-c', p.heroC);
+      root.setProperty('--accent', p.accent);
+      if(persist) saveStyles();
+    }
+
+    function collectStyleState(){
+      return {
+        cardRadius: Number(q('#radiusRange')?.value || 24),
+        heroRadius: Number(q('#heroRadiusRange')?.value || 28),
+        imageWidth: Number(q('#imageWidthRange')?.value || 100),
+        imageHeight: Number(q('#imageHeightRange')?.value || 420),
+        palette: document.documentElement.dataset.palette || 'calm',
+        editorCompact: document.body.classList.contains('editor-compact')
+      };
+    }
+
+    function saveStyles(){
+      setStoredJson(KEYS.style, collectStyleState());
+    }
+
+    function applyStyles(styles){
+      if(!styles) return;
+      if(styles.cardRadius){
+        document.documentElement.style.setProperty('--card-radius', styles.cardRadius + 'px');
+        const el = q('#radiusRange');
+        if(el) el.value = styles.cardRadius;
+      }
+      if(styles.heroRadius){
+        document.documentElement.style.setProperty('--hero-radius', styles.heroRadius + 'px');
+        const el = q('#heroRadiusRange');
+        if(el) el.value = styles.heroRadius;
+      }
+      if(styles.imageWidth){
+        document.documentElement.style.setProperty('--feature-image-width', styles.imageWidth + '%');
+        const el = q('#imageWidthRange');
+        if(el) el.value = styles.imageWidth;
+      }
+      if(styles.imageHeight){
+        document.documentElement.style.setProperty('--feature-image-height', styles.imageHeight + 'px');
+        const el = q('#imageHeightRange');
+        if(el) el.value = styles.imageHeight;
+      }
+      applyPalette(styles.palette || 'calm', false);
+      document.body.classList.toggle('editor-compact', !!styles.editorCompact);
+    }
+
+    function loadStyles(){
+      const styles = getStoredJson(KEYS.style) || ORIGINAL_STATE.styles;
+      applyStyles(styles);
+    }
+
+    function getCurrentImageState(){
+      const wrap = q('#featureImageSection');
+      const img = q('#featureImage');
+      if(!wrap || !img || !wrap.classList.contains('show') || !img.getAttribute('src')) return null;
+      return {
+        src: img.getAttribute('src'),
+        caption: q('#imageCaptionInput')?.value.trim() || q('#featureImageCaption')?.textContent.trim() || ''
+      };
+    }
+
+    function saveImageData(data){
+      if(data && data.src) setStoredJson(KEYS.image, data);
+      else localStorage.removeItem(KEYS.image);
+    }
+
+    function applyImageData(data){
+      const wrap = q('#featureImageSection');
+      const img = q('#featureImage');
+      const cap = q('#featureImageCaption');
+      const urlInput = q('#imageUrlInput');
+      const capInput = q('#imageCaptionInput');
+      if(!wrap || !img || !cap) return;
+
+      if(!data || !data.src){
+        wrap.classList.remove('show');
+        img.removeAttribute('src');
+        cap.textContent = 'Bildetekst';
+        if(urlInput) urlInput.value = '';
+        if(capInput) capInput.value = '';
+        return;
+      }
+
+      img.src = data.src;
+      wrap.classList.add('show');
+      cap.textContent = data.caption || '';
+      if(capInput) capInput.value = data.caption || '';
+      if(urlInput) urlInput.value = data.src.startsWith('data:') ? '' : data.src;
+    }
+
+    function loadImageData(){
+      const data = getStoredJson(KEYS.image);
+      if(data !== null) applyImageData(data);
+      else applyImageData(ORIGINAL_STATE.image || null);
+    }
+
+    function getHiddenBlocks(){
+      const hidden = getStoredJson(KEYS.hidden);
+      return Array.isArray(hidden) ? hidden : cloneData(ORIGINAL_STATE.hidden || []);
+    }
+
+    function saveHiddenBlocks(ids){
+      setStoredJson(KEYS.hidden, ids);
+    }
+
+    function applyHiddenBlocks(){
+      const hidden = new Set(getHiddenBlocks());
+      const hasCustomBoxes = getCustomBoxes().length > 0;
+      getDeletableNodes().forEach(node => {
+        if(node.id === 'customBoxesSection' && !hasCustomBoxes){
+          node.classList.add('is-hidden-block');
+          return;
+        }
+        node.classList.toggle('is-hidden-block', hidden.has(node.dataset.blockId));
+      });
+    }
+
+    function toggleBlockHidden(id){
+      const hidden = new Set(getHiddenBlocks());
+      if(hidden.has(id)) hidden.delete(id);
+      else hidden.add(id);
+      saveHiddenBlocks(Array.from(hidden));
+      applyHiddenBlocks();
+    }
+
+    function restoreAllHiddenBlocks(){
+      localStorage.removeItem(KEYS.hidden);
+      applyHiddenBlocks();
+      alert('Alle skjulte bokser er vist igjen.');
+    }
+
+    function ensureSortGroups(){
+      const parents = new Set();
+      let i = 0;
+      getDeletableNodes().forEach(node => {
+        const parent = node.parentElement;
+        if(parent && Array.from(parent.children).some(child => child.dataset && child.dataset.blockId)) parents.add(parent);
+      });
+      parents.forEach(parent => {
+        if(!parent.dataset.sortGroup){
+          parent.dataset.sortGroup = 'auto-group-' + i;
+          i += 1;
+        }
+      });
+    }
+
+    function saveOrderState(){
+      const state = {};
+      qa('[data-sort-group]').forEach(parent => {
+        const ids = Array.from(parent.children)
+          .filter(child => child.dataset && child.dataset.blockId)
+          .map(child => child.dataset.blockId);
+        if(ids.length > 1) state[parent.dataset.sortGroup] = ids;
+      });
+      setStoredJson(KEYS.order, state);
+    }
+
+    function applyOrderState(){
+      const state = getStoredJson(KEYS.order) || ORIGINAL_STATE.order || {};
+      qa('[data-sort-group]').forEach(parent => {
+        const ids = state[parent.dataset.sortGroup];
+        if(!Array.isArray(ids)) return;
+        ids.forEach(id => {
+          const child = Array.from(parent.children).find(el => el.dataset && el.dataset.blockId === id);
+          if(child) parent.appendChild(child);
+        });
+      });
+    }
+
+    function moveBlock(node, direction){
+      const parent = node.parentElement;
+      if(!parent) return;
+      const siblings = Array.from(parent.children).filter(child => child.dataset && child.dataset.blockId);
+      const index = siblings.indexOf(node);
+      if(index === -1) return;
+      const target = siblings[index + direction];
+      if(!target) return;
+      if(direction < 0) parent.insertBefore(node, target);
+      else parent.insertBefore(target, node);
+      saveOrderState();
+    }
+
+    function clearSelectedBlock(){
+      getDeletableNodes().forEach(node => node.classList.remove('selected-edit-block'));
+    }
+
+    function attachSelectionHandlers(){
+      getDeletableNodes().forEach(node => {
+        if(node.dataset.selectionBound === 'true') return;
+        node.dataset.selectionBound = 'true';
+        node.addEventListener('click', e => {
+          if(!document.body.classList.contains('editor-mode')) return;
+          if(e.target.closest('.block-tools')) return;
+          e.stopPropagation();
+          clearSelectedBlock();
+          node.classList.add('selected-edit-block');
+        });
+      });
+
+      document.addEventListener('click', e => {
+        if(!document.body.classList.contains('editor-mode')) return;
+        if(e.target.closest('.deletable') || e.target.closest('.editor-panel') || e.target.closest('.login-card')) return;
+        clearSelectedBlock();
+      });
+    }
+
+    function attachBlockControls(){
+      getDeletableNodes().forEach(node => {
+        if(node.querySelector(':scope > .block-tools')) return;
+        const tools = document.createElement('div');
+        tools.className = 'block-tools';
+
+        const up = document.createElement('button');
+        up.className = 'block-tool';
+        up.type = 'button';
+        up.textContent = '↑';
+        up.title = 'Flytt opp';
+        up.onclick = e => { e.stopPropagation(); moveBlock(node, -1); };
+
+        const down = document.createElement('button');
+        down.className = 'block-tool';
+        down.type = 'button';
+        down.textContent = '↓';
+        down.title = 'Flytt ned';
+        down.onclick = e => { e.stopPropagation(); moveBlock(node, 1); };
+
+        const del = document.createElement('button');
+        del.className = 'block-tool delete';
+        del.type = 'button';
+        del.textContent = '×';
+        del.title = 'Skjul denne boksen';
+        del.onclick = e => { e.stopPropagation(); toggleBlockHidden(node.dataset.blockId); };
+
+        tools.appendChild(up);
+        tools.appendChild(down);
+        tools.appendChild(del);
+        node.appendChild(tools);
+      });
+    }
+
+    function getAccordionState(){
+      const state = getStoredJson(KEYS.accordion);
+      return {
+        ...DEFAULT_STATE.accordions,
+        ...ORIGINAL_STATE.accordions,
+        ...(state && typeof state === 'object' ? state : {})
+      };
+    }
+
+    function saveAccordionState(state){
+      setStoredJson(KEYS.accordion, state);
+    }
+
+    function setAccordion(name, open){
+      const content = q('#' + name + 'Content');
+      const plus = q('#' + name + 'Plus');
+      if(!content || !plus) return;
+      const wrapper = content.closest('.accordion');
+      if(wrapper) wrapper.classList.toggle('open', open);
+      plus.textContent = open ? '−' : '+';
+      const state = getAccordionState();
+      state[name] = open;
+      saveAccordionState(state);
+    }
+
+    function toggleAccordion(name){
+      const state = getAccordionState();
+      setAccordion(name, !state[name]);
+    }
+
+    function loadAccordions(){
+      const state = getAccordionState();
+      setAccordion('sources', !!state.sources);
+      setAccordion('disclaimer', !!state.disclaimer);
+    }
+
+    function getCustomBoxes(){
+      const boxes = getStoredJson(KEYS.custom);
+      if(Array.isArray(boxes)) return boxes;
+      return cloneData(ORIGINAL_STATE.customBoxes || []);
+    }
+
+    function saveCustomBoxes(boxes){
+      setStoredJson(KEYS.custom, boxes);
+    }
+
+    function getTypeLabel(type){
+      return ({ standard:'Info', tips:'Tips', fakta:'Fakta', advarsel:'Viktig' }[type] || 'Info');
+    }
+
+    function getTypeStyle(type){
+      return ({
+        standard:'',
+        tips:'background:linear-gradient(135deg,#f2f5f9,#ffffff);border-color:#dee4ec;',
+        fakta:'background:linear-gradient(135deg,#ffede9,#ffffff);border-color:#dee4ec;',
+        advarsel:'background:linear-gradient(135deg,#f2f5f9,#ffffff);border-color:#dee4ec;'
+      }[type] || '');
+    }
+
+    function renderCustomBoxes(){
+      const wrap = q('#customGrid');
+      const section = q('#customBoxesSection');
+      if(!wrap || !section) return;
+
+      const boxes = getCustomBoxes();
+      wrap.innerHTML = '';
+
+      if(!boxes.length){
+        section.classList.add('is-hidden-block');
+        return;
+      }
+
+      const hidden = new Set(getHiddenBlocks());
+      section.classList.toggle('is-hidden-block', hidden.has(section.dataset.blockId));
+
+      boxes.forEach((box, index) => {
+        const card = document.createElement('div');
+        card.className = 'custom-card';
+        card.style.cssText = getTypeStyle(box.type);
+        card.innerHTML = `
+          <div class="custom-type-label">${getTypeLabel(box.type)}</div>
+          <div class="custom-card-title" contenteditable="${document.body.classList.contains('editor-mode')}" data-field="title">${box.title || 'Ny boks'}</div>
+          <div class="custom-card-text" contenteditable="${document.body.classList.contains('editor-mode')}" data-field="text">${box.text || ''}</div>
+          <div class="block-tools" style="display:${document.body.classList.contains('editor-mode') ? 'flex' : 'none'};position:static;justify-content:flex-end;margin-top:12px;">
+            <button type="button" class="block-tool" data-act="up">↑</button>
+            <button type="button" class="block-tool" data-act="down">↓</button>
+            <button type="button" class="block-tool delete" data-act="delete">×</button>
+          </div>`;
+
+        const titleEl = card.querySelector('[data-field="title"]');
+        const textEl = card.querySelector('[data-field="text"]');
+
+        titleEl.oninput = () => {
+          const next = getCustomBoxes();
+          if(!next[index]) return;
+          next[index].title = titleEl.innerHTML.trim();
+          saveCustomBoxes(next);
+        };
+
+        textEl.oninput = () => {
+          const next = getCustomBoxes();
+          if(!next[index]) return;
+          next[index].text = textEl.innerHTML.trim();
+          saveCustomBoxes(next);
+        };
+
+        card.querySelector('[data-act="up"]').onclick = () => moveCustomBox(index, -1);
+        card.querySelector('[data-act="down"]').onclick = () => moveCustomBox(index, 1);
+        card.querySelector('[data-act="delete"]').onclick = () => deleteCustomBox(index);
+        wrap.appendChild(card);
+      });
+    }
+
+    function addCustomInfoBox(){
+      const title = q('#newBoxTitle')?.value.trim() || '';
+      const text = q('#newBoxText')?.value.trim() || '';
+      const type = q('#newBoxType')?.value || 'standard';
+      if(!title && !text){
+        alert('Skriv inn litt innhold først.');
+        return;
+      }
+      const boxes = getCustomBoxes();
+      boxes.push({ title: title || 'Ny boks', text, type });
+      saveCustomBoxes(boxes);
+      clearCustomBoxInputs();
+      renderCustomBoxes();
+      applyHiddenBlocks();
+    }
+
+    function clearCustomBoxInputs(){
+      const type = q('#newBoxType');
+      const title = q('#newBoxTitle');
+      const text = q('#newBoxText');
+      if(type) type.value = 'standard';
+      if(title) title.value = '';
+      if(text) text.value = '';
+    }
+
+    function moveCustomBox(index, dir){
+      const boxes = getCustomBoxes();
+      const target = index + dir;
+      if(target < 0 || target >= boxes.length) return;
+      [boxes[index], boxes[target]] = [boxes[target], boxes[index]];
+      saveCustomBoxes(boxes);
+      renderCustomBoxes();
+    }
+
+    function deleteCustomBox(index){
+      const boxes = getCustomBoxes();
+      boxes.splice(index, 1);
+      saveCustomBoxes(boxes);
+      renderCustomBoxes();
+      applyHiddenBlocks();
+    }
+
+    function setEditorMode(on){
+      document.body.classList.toggle('editor-mode', on);
+      document.body.classList.toggle('editor-open', on);
+      const panel = q('#editorPanel');
+      if(panel) panel.setAttribute('aria-hidden', String(!on));
+      getEditableNodes().forEach(node => {
+        node.contentEditable = on ? 'true' : 'false';
+        node.classList.add('editable');
+      });
+      const lock = q('.lock-btn');
+      if(lock) lock.textContent = on ? '🔓' : '🔒';
+      if(!on) clearSelectedBlock();
+      renderCustomBoxes();
+    }
+
+    function openEditorLogin(){
+      if(document.body.classList.contains('editor-mode')){
+        closeEditorMode();
+        return;
+      }
+      const overlay = q('#loginOverlay');
+      const input = q('#loginPassword');
+      const msg = q('#loginMsg');
+      if(!overlay || !input || !msg) return;
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+      msg.textContent = '';
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function cancelEditorLogin(){
+      const overlay = q('#loginOverlay');
+      const input = q('#loginPassword');
+      const msg = q('#loginMsg');
+      if(overlay){
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      if(input) input.value = '';
+      if(msg) msg.textContent = '';
+    }
+
+    function submitEditorLogin(){
+      const input = q('#loginPassword');
+      const msg = q('#loginMsg');
+      if(!input || !msg) return;
+      if(input.value === getSavedPass()){
+        cancelEditorLogin();
+        setEditorMode(true);
+      }else{
+        msg.textContent = 'Feil kode. Prøv igjen.';
+      }
+    }
+
+    function closeEditorMode(){
+      setEditorMode(false);
+    }
+
+    function toggleEditorCompact(){
+      document.body.classList.toggle('editor-compact');
+      saveStyles();
+    }
+
+    function applyImageChanges(){
+      const url = q('#imageUrlInput')?.value.trim() || '';
+      const caption = q('#imageCaptionInput')?.value.trim() || '';
+
+      if(!url){
+        const current = getCurrentImageState();
+        if(current && current.src){
+          current.caption = caption;
+          saveImageData(current);
+          applyImageData(current);
+          return;
+        }
+        alert('Legg inn en bilde-URL eller last opp et bilde først.');
+        return;
+      }
+
+      const data = { src: url, caption };
+      saveImageData(data);
+      applyImageData(data);
+    }
+
+    function removeFeatureImage(){
+      localStorage.removeItem(KEYS.image);
+      applyImageData(null);
+      const file = q('#imageFileInput');
+      if(file) file.value = '';
+    }
+
+    function saveEditorPassword(){
+      const next = q('#passInput')?.value.trim() || '';
+      if(!next){
+        alert('Skriv inn en kode først.');
+        return;
+      }
+      localStorage.setItem(KEYS.pass, next);
+      alert('Ny kode lagret.');
+    }
+
+    function saveEditorStateSilently(){
+      saveContent();
+      saveStyles();
+      saveOrderState();
+      const currentImage = getCurrentImageState();
+      if(currentImage) saveImageData(currentImage);
+      else localStorage.removeItem(KEYS.image);
+    }
+
+    function saveEditorState(){
+      saveEditorStateSilently();
+      alert('Lagret.');
+    }
+
+    function buildEmbeddedStatePayload(){
+      saveEditorStateSilently();
+      return {
+        stamp: generateSnapshotStamp(),
+        content: collectContent(),
+        styles: collectStyleState(),
+        image: getCurrentImageState(),
+        hidden: getHiddenBlocks(),
+        accordions: getAccordionState(),
+        order: getStoredJson(KEYS.order) || {},
+        customBoxes: getCustomBoxes(),
+        pass: getSavedPass()
+      };
+    }
+
+    function exportEditorData(){
+      const payload = buildEmbeddedStatePayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vitamin-b12-redaktor-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function cleanCloneForExport(root){
+      if(!root) return;
+
+      if(root.classList){
+        root.classList.remove('editor-mode', 'editor-open', 'editor-compact');
+      }
+
+      const body = root.matches && root.matches('body') ? root : (root.querySelector ? root.querySelector('body') : null);
+      if(body) body.classList.remove('editor-mode', 'editor-open', 'editor-compact');
+
+      if(root.querySelectorAll){
+        root.querySelectorAll('.selected-edit-block').forEach(el => el.classList.remove('selected-edit-block'));
+        root.querySelectorAll('.block-tools').forEach(el => el.remove());
+        root.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        root.querySelectorAll('[data-selection-bound]').forEach(el => el.removeAttribute('data-selection-bound'));
+
+        root.querySelectorAll('.login-overlay').forEach(el => {
+          el.classList.remove('show');
+          el.setAttribute('aria-hidden', 'true');
+        });
+
+        root.querySelectorAll('.modal').forEach(el => {
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+        });
+
+        const loginPassword = root.querySelector('#loginPassword');
+        if(loginPassword) loginPassword.value = '';
+        const loginMsg = root.querySelector('#loginMsg');
+        if(loginMsg) loginMsg.textContent = '';
+        const passInput = root.querySelector('#passInput');
+        if(passInput) passInput.value = getSavedPass();
+        const newType = root.querySelector('#newBoxType');
+        if(newType) newType.value = 'standard';
+        const newTitle = root.querySelector('#newBoxTitle');
+        if(newTitle) newTitle.value = '';
+        const newText = root.querySelector('#newBoxText');
+        if(newText) newText.value = '';
+        root.querySelectorAll('input[type="file"]').forEach(el => el.value = '');
+
+        const lock = root.querySelector('.lock-btn');
+        if(lock) lock.textContent = '🔒';
+        const panel = root.querySelector('#editorPanel');
+        if(panel) panel.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function cloneOwnedNode(selector){
+      const node = q(selector);
+      if(!node) return '';
+      const clone = node.cloneNode(true);
+      cleanCloneForExport(clone);
+      return clone.outerHTML;
+    }
+
+    function buildArticleHtml(){
+      const shell = q('#articleShell');
+      if(!shell) return '<div class="article"></div>';
+      const shellClone = shell.cloneNode(true);
+      cleanCloneForExport(shellClone);
+      return `<div class="article">\n    ${shellClone.outerHTML}\n  </div>`;
+    }
+
+    function buildUpdatedHtmlString(){
+      const payload = buildEmbeddedStatePayload();
+
+      const styleNode = q('#articleCoreStyles');
+      const stateNode = q('#embeddedOriginalState');
+      const scriptNode = q('#articleAppScript');
+
+      const styleHtml = styleNode ? styleNode.outerHTML : '';
+      const articleHtml = buildArticleHtml();
+      const editorHtml = cloneOwnedNode('#editorPanel');
+      const loginHtml = cloneOwnedNode('#loginOverlay');
+      const modalHtml = cloneOwnedNode('#learnModal');
+
+      let stateHtml = '';
+      if(stateNode){
+        const stateClone = stateNode.cloneNode(true);
+        stateClone.textContent = '\n' + JSON.stringify(payload, null, 2) + '\n';
+        stateHtml = stateClone.outerHTML;
+      }
+
+      const scriptHtml = scriptNode ? scriptNode.outerHTML : '';
+
+      return `<!DOCTYPE html>\n<html lang="no">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />\n  \n  ${styleHtml}\n</head>\n<body>\n  ${articleHtml}\n\n  ${editorHtml}\n\n  ${loginHtml}\n\n  ${modalHtml}\n\n  ${stateHtml}\n\n  ${scriptHtml}\n</body>\n</html>`;
+    }
+
+    function exportUpdatedHtml(){
+      const html = buildUpdatedHtmlString();
+      const blob = new Blob([html], { type:'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vitamin-b12-oppdatert.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyUpdatedHtml(){
+      const html = buildUpdatedHtmlString();
+      try{
+        await navigator.clipboard.writeText(html);
+        alert('Hele Vitamin B12-artikkelen med endringene dine er kopiert.');
+      }catch(err){
+        const textarea = document.createElement('textarea');
+        textarea.value = html;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        textarea.remove();
+        alert('Hele Vitamin B12-artikkelen med endringene dine er kopiert.');
+      }
+    }
+
+    function resetEditorState(){
+      if(!confirm('Vil du tilbakestille til originalmalen som ligger i denne filen?')) return;
+      Object.values(KEYS).forEach(key => localStorage.removeItem(key));
+      location.reload();
+    }
+
+    function openLearnMore(key){
+      const modal = q('#learnModal');
+      const title = q('#modalTitle');
+      const content = q('#modalContent');
+      if(!modal || !title || !content || !learnMoreData[key]) return;
+      title.textContent = learnMoreData[key].title;
+      content.innerHTML = learnMoreData[key].content;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLearnMore(){
+      const modal = q('#learnModal');
+      if(!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){
+        closeLearnMore();
+        cancelEditorLogin();
+      }
+      if(e.key === 'Enter' && document.activeElement === q('#loginPassword')) submitEditorLogin();
+    });
+
+    function init(){
+      syncEmbeddedStateToLocalStorage();
+
+      const passInput = q('#passInput');
+      if(passInput) passInput.value = getSavedPass();
+
+      getEditableNodes().forEach(node => node.classList.add('editable'));
+
+      loadContent();
+      applyPalette('calm', false);
+      loadStyles();
+      loadImageData();
+      ensureSortGroups();
+      applyOrderState();
+      attachBlockControls();
+      attachSelectionHandlers();
+      renderCustomBoxes();
+      applyHiddenBlocks();
+      loadAccordions();
+      setEditorMode(false);
+
+      const imageFile = q('#imageFileInput');
+      if(imageFile){
+        imageFile.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if(!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const caption = q('#imageCaptionInput')?.value.trim() || '';
+            const data = { src: reader.result, caption };
+            saveImageData(data);
+            applyImageData(data);
+            imageFile.value = '';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      const importFile = q('#importFile');
+      if(importFile){
+        importFile.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if(!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try{
+              const parsed = JSON.parse(reader.result);
+              const incoming = {
+                stamp: parsed.stamp || generateSnapshotStamp(),
+                content: parsed.content || collectContent(),
+                styles: parsed.styles || collectStyleState(),
+                image: parsed.image || null,
+                hidden: parsed.hidden || [],
+                accordions: parsed.accordions || DEFAULT_STATE.accordions,
+                order: parsed.order || {},
+                customBoxes: parsed.customBoxes || [],
+                pass: parsed.pass || getSavedPass()
+              };
+
+              writeStateToLocalStorage(incoming);
+              location.reload();
+            }catch(err){
+              alert('Kunne ikke importere filen.');
+            }
+          };
+          reader.readAsText(file);
+          importFile.value = '';
+        });
+      }
+
+      const radiusRange = q('#radiusRange');
+      if(radiusRange) radiusRange.addEventListener('input', e => {
+        document.documentElement.style.setProperty('--card-radius', e.target.value + 'px');
+        saveStyles();
+      });
+
+      const heroRadiusRange = q('#heroRadiusRange');
+      if(heroRadiusRange) heroRadiusRange.addEventListener('input', e => {
+        document.documentElement.style.setProperty('--hero-radius', e.target.value + 'px');
+        saveStyles();
+      });
+
+      const imageWidthRange = q('#imageWidthRange');
+      if(imageWidthRange) imageWidthRange.addEventListener('input', e => {
+        document.documentElement.style.setProperty('--feature-image-width', e.target.value + '%');
+        saveStyles();
+      });
+
+      const imageHeightRange = q('#imageHeightRange');
+      if(imageHeightRange) imageHeightRange.addEventListener('input', e => {
+        document.documentElement.style.setProperty('--feature-image-height', e.target.value + 'px');
+        saveStyles();
+      });
+    }
+
+    init();
+  </script>
+<nav class="pt-nav" aria-label="Meny"><a href="index.html" data-nav class=""><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v10.5h13V9"/><path d="M10 19.5v-5h4v5"/></svg></span>Hjem</a><a href="trening.html" data-nav class=""><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg></span>Trening</a><a href="mat.html" data-nav class=""><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.6-3.5 7v3H17"/></svg></span>Mat</a><a href="helse.html" data-nav class="on"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M4.8 12.5h3.4l1.6-2.6 2.4 4.6 1.6-2h5.4"/></svg></span>Helse</a><a href="#chat" id="ptChat" aria-label="Skriv til Kjetil"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 11.5c0 4.1-3.6 7.4-8 7.4-1.2 0-2.4-.2-3.4-.7L4 19.5l1.3-3.7c-.8-1.2-1.3-2.7-1.3-4.3C4 7.4 7.6 4 12 4s8 3.4 8 7.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></span>Chat</a></nav>
+<script>
+(function () {
+  // Menyen tar med den personlige koden mellom sidene, med en kort overgang
+  document.querySelectorAll("[data-nav]").forEach(function (a) {
+    a.href = a.getAttribute("href") + (window.TL_PT_HASH || "");
+    a.addEventListener("click", function (e) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); document.body.classList.add("pt-leaving"); var h = a.href; setTimeout(function () { location.href = h; }, 120); });
+  });
+  window.addEventListener("pageshow", function () { document.body.classList.remove("pt-leaving"); });
+  // Rask lasting: sidene huskes på telefonen etter første besøk (oppdateres i bakgrunnen)
+  if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js"); } catch (e) {} }
+  var r = document.getElementById("ptRefresh");
+  function refresh() { if (r) r.classList.add("spin"); location.replace(location.pathname + "?r=" + Date.now() + (location.search.indexOf("vis=") >= 0 ? "&vis=trening" : "") + location.hash); }
+  if (r) r.addEventListener("click", refresh);
+  var hiddenAt = 0;
+  document.addEventListener("visibilitychange", function () { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 15 * 60 * 1000) refresh(); });
+  // Navnet til kunden (lagres når planen lagres)
+  var m = window.MVT_memberData; if (!m || !m.id) return;
+  fetch("https://cpqbdorxilssxylkqdkt.supabase.co/rest/v1/rpc/tl_plan_get", { method: "POST", headers: { apikey: "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", Authorization: "Bearer sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", "Content-Type": "application/json" }, body: JSON.stringify({ p_member_id: m.id }) })
+    .then(function (x) { return x.ok ? x.json() : null; }).then(function (row) {
+      var n = row && row.member_name ? String(row.member_name) : ""; if (!n || /^Kunde [0-9a-f]{8}$/i.test(n)) return;
+      m.name = n; try { localStorage.setItem("tl_pt_name:" + m.id, n); } catch (e) {}
+      var h = document.getElementById("ptHello"); if (h) h.textContent = "Hei, " + n.trim().split(/\s+/)[0] + "!";
+    }).catch(function () {});
+})();
+</script><script>
+(function () {
+  var btn = document.getElementById("ptChat");
+  var m = window.MVT_memberData;
+  if (!btn || !m || !m.id) { if (btn) btn.hidden = true; return; }
+  try { var cl = JSON.parse(localStorage.getItem("tl_coach_link_v1") || "null"); if (cl && (cl.is_coach || !cl.can_write)) { btn.hidden = true; return; } } catch (e) {}
+  btn.insertAdjacentHTML("beforeend", '<span class="dot"></span>');
+  var URL = "https://cpqbdorxilssxylkqdkt.supabase.co", KEY = "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", PHOTO = "bilder/kjetil-lindefjell-saetre.jpg", ID = m.id;
+  var K_CACHE = "tl_pt_chat_cache:" + ID, K_PEND = "tl_pt_chat_pending:" + ID, K_LOCAL = "tl_pt_chat_local:" + ID, K_SEEN = "tl_pt_chat_seen:" + ID;
+  function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function rpc(name, body) {
+    return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { ok: r.ok, status: r.status, data: j }; }); });
+  }
+  var server = get(K_CACHE, []), hasThread = true, wrap = null, list = null, poll = null;
+  var PM = {}, MEDIA = {}, REC = null, K_MEDIA = "tl_chat_media_ok";
+  function tlMediaHtml(k, d) {
+    d = String(d || "").replace(/["<>\s]/g, "");
+    return k === "image" ? '<img class="ptc-img" src="' + d + '" alt="Bilde">' : '<audio class="ptc-aud" controls preload="metadata" src="' + d + '"></audio>';
+  }
+  function tlMsg(x) {
+    var t = String(x.text || ""), mm = t.match(/\s*\[m:([0-9a-f-]{36})\]/);
+    if (x.media && x.media.data) return tlMediaHtml(x.media.kind, x.media.data);
+    if (!mm) {   // «Svar på: «…»» øverst (tl-chat-svar-pa.sql) vises som et lite sitat
+      var q = t.match(/^Svar på: «([\s\S]*?)»\n/);
+      return q ? '<span class="ptc-q"><b>Du skrev</b>' + esc(q[1]) + '</span>' + esc(t.slice(q[0].length)) : esc(t);
+    }
+    var id = mm[1], c = MEDIA[id];
+    return '<span class="ptc-media" data-mid="' + id + '">' + (c ? tlMediaHtml(c.kind, c.data) : '<span class="ptc-ph">' + esc(t.replace(mm[0], "")) + '</span>') + '</span>';
+  }
+  function tlLoadMedia() {
+    if (!list) return;
+    Array.prototype.forEach.call(list.querySelectorAll(".ptc-media[data-mid]"), function (el) {
+      var id = el.getAttribute("data-mid");
+      if (MEDIA[id] || el.getAttribute("data-l")) return;
+      el.setAttribute("data-l", "1");
+      rpc("tl_chat_media_get", { p_member_id: ID, p_id: id }).then(function (r) {
+        if (!r.ok || !r.data || !r.data.data) return;
+        MEDIA[id] = r.data;
+        if (!list) return;
+        var e2 = list.querySelector('.ptc-media[data-mid="' + id + '"]'); if (!e2) return;
+        var near = list.scrollHeight - list.scrollTop - list.clientHeight < 160;
+        e2.innerHTML = tlMediaHtml(r.data.kind, r.data.data);
+        var im = e2.querySelector("img");
+        if (near) { list.scrollTop = list.scrollHeight; if (im) im.onload = function () { if (list) list.scrollTop = list.scrollHeight; }; }
+      }).catch(function () {});
+    });
+  }
+  function tlAdd(text, media) {
+    var cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    PM[cid] = media;
+    var pend = get(K_PEND, []); pend.push({ cid: cid, text: text, at: new Date().toISOString(), mk: media.kind }); put(K_PEND, pend);
+    if (list) list.dataset.first = ""; render(); flush();
+  }
+  function tlShrink(f, cb) {
+    var U = window.URL || window.webkitURL, src = U.createObjectURL(f), img = new Image();
+    img.onload = function () {
+      var tries = [[1440, .82], [1200, .75], [1000, .7], [800, .65]], out = "";
+      for (var i = 0; i < tries.length; i++) {
+        var s = Math.min(1, tries[i][0] / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", tries[i][1]); if (out.length < 650000) break;
+      }
+      U.revokeObjectURL(src); cb(out.length < 690000 ? out : "");
+    };
+    img.onerror = function () { U.revokeObjectURL(src); cb(""); };
+    img.src = src;
+  }
+  function tlFmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function tlRecShow(on) { if (!wrap) return; wrap.querySelector(".ptc-pill").hidden = !!on; wrap.querySelector(".ptc-rec").hidden = !on; }
+  function tlRecStart() {
+    if (REC || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+    REC = { starting: true };
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      if (!REC || !REC.starting || !wrap) { stream.getTracks().forEach(function (t) { t.stop(); }); REC = null; return; }
+      var type = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/aac"].filter(function (t) { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } })[0];
+      var mr; try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) { mr = new MediaRecorder(stream); }
+      var chunks = [], r = { mr: mr, stream: stream, t0: Date.now(), cancel: false };
+      REC = r;
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); }); clearInterval(r.iv); if (REC === r) REC = null; tlRecShow(false);
+        if (r.cancel || !chunks.length) return;
+        var secs = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
+        var mime = String(mr.mimeType || type || chunks[0].type || "audio/mp4").split(";")[0];
+        var fr = new FileReader();
+        fr.onload = function () { var d = String(fr.result || "").replace(/^data:[^,]*;base64,/, "data:" + mime + ";base64,"); if (d.length < 2900000) tlAdd("🎤 Talemelding " + tlFmt(secs), { kind: "audio", data: d, seconds: secs }); };
+        fr.readAsDataURL(new Blob(chunks, { type: mime }));
+      };
+      mr.start(1000); tlRecShow(true);
+      var tEl = wrap.querySelector(".ptc-rec-t"); tEl.textContent = "0:00";
+      r.iv = setInterval(function () { var s = Math.round((Date.now() - r.t0) / 1000); tEl.textContent = tlFmt(s); if (s >= 180) tlRecStop(false); }, 500);
+    }).catch(function () { REC = null; tlRecShow(false); });
+  }
+  function tlRecStop(cancel) {
+    var r = REC; if (!r) return;
+    if (r.starting) { REC = null; return; }
+    r.cancel = !!cancel; try { if (r.mr.state !== "inactive") r.mr.stop(); } catch (e) {}
+  }
+  function tlMediaSetup() {
+    if (!wrap) return;
+    if (get(K_MEDIA, false)) wrap.classList.add("media");
+    rpc("tl_chat_media_ok", { p_member_id: ID }).then(function (r) {
+      var ok = r.ok && r.data === true; put(K_MEDIA, ok);
+      if (wrap) wrap.classList.toggle("media", ok);
+    }).catch(function () {});
+    var file = wrap.querySelector(".ptc-file");
+    wrap.querySelector(".ptc-pic").addEventListener("click", function () { file.value = ""; file.click(); });
+    file.addEventListener("change", function () { var f = file.files && file.files[0]; if (f) tlShrink(f, function (d) { if (d) tlAdd("📷 Bilde", { kind: "image", data: d }); }); });
+    wrap.querySelector(".ptc-mic").addEventListener("click", tlRecStart);
+    wrap.querySelector(".ptc-rec-x").addEventListener("click", function () { tlRecStop(true); });
+    wrap.querySelector(".ptc-rec-send").addEventListener("click", function () { tlRecStop(false); });
+    list.addEventListener("click", function (e) {
+      var im = e.target.closest && e.target.closest(".ptc-img"); if (!im) return;
+      var lb = document.createElement("div"); lb.className = "ptc-light"; lb.innerHTML = '<img alt="Bilde">'; lb.firstChild.src = im.src;
+      lb.addEventListener("click", function () { lb.remove(); }); document.body.appendChild(lb);
+    });
+  }
+
+  function all() {
+    var mine = hasThread ? [] : get(K_LOCAL, []);
+    var pend = get(K_PEND, []).map(function (p) { return { id: p.cid, me: true, text: p.text, at: p.at, pending: true, media: PM[p.cid] || (p.mid && MEDIA[p.mid]) || null }; });
+    return server.concat(mine, pend).sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
+  }
+  function lastCoachAt() { var t = 0; server.forEach(function (x) { if (!x.me) t = Math.max(t, new Date(x.at).getTime()); }); return t; }
+  // Bytter ordet under chat-boblen (siste tekstnode i knappen) – tom tekst gir det opprinnelige ordet tilbake
+  function navLabel(t) {
+    var node = null; for (var i = btn.childNodes.length - 1; i >= 0; i--) { var c = btn.childNodes[i]; if (c.nodeType === 3 && c.nodeValue.trim()) { node = c; break; } }
+    if (!node) return;
+    if (!btn.dataset.ptcLabel) btn.dataset.ptcLabel = node.nodeValue;
+    node.nodeValue = t || btn.dataset.ptcLabel;
+  }
+  function markSeen() { put(K_SEEN, Date.now()); btn.classList.remove("unread"); navLabel(""); appBadge(0); }
+  function checkUnread() {
+    var seen = get(K_SEEN, 0), n = server.filter(function (x) { return !x.me && new Date(x.at).getTime() > seen; }).length;
+    var dot = btn.querySelector(".dot"); if (dot) dot.textContent = n > 9 ? "9+" : String(n || "");
+    btn.classList.toggle("unread", n > 0 && !wrap);
+    navLabel(n > 0 && !wrap ? (n > 1 ? n + " nye" : "Ny melding") : "");
+    if (n > 0) btn.setAttribute("aria-label", "Chat – " + n + " nytt svar fra Kjetil"); else btn.setAttribute("aria-label", "Skriv til Kjetil");
+    appBadge(wrap ? 0 : n);
+  }
+  // Tallet på app-ikonet (hjemskjermen) følger prikken i menyen – sw.js teller opp når et varsel kommer
+  function appBadge(n) {
+    try {
+      if (n > 0) { if (navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {}); }
+      else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+      if (window.caches) caches.open("tl-badge").then(function (c) { return c.put("antall", new Response(String(n || 0))); }).catch(function () {});
+    } catch (e) {}
+  }
+  function load() {
+    return rpc("tl_chat_list", { p_member_id: ID }).then(function (r) {
+      if (r.status === 404) { hasThread = false; return; }
+      if (r.ok && Array.isArray(r.data)) {
+        hasThread = true; server = r.data; put(K_CACHE, server);
+        // Første gang: gamle popuper er allerede sett i kalenderen – tell bare nye svar herfra
+        if (get(K_SEEN, null) === null) put(K_SEEN, Date.now());
+      }
+    }).catch(function () {}).then(function () { if (wrap) { render(); markSeen(); } else checkUnread(); });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dayLabel(d) {
+    var t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(d); x.setHours(0, 0, 0, 0);
+    var diff = Math.round((t - x) / 864e5);
+    if (diff === 0) return "I dag"; if (diff === 1) return "I går";
+    return d.toLocaleDateString("no-NO", diff < 7 ? { weekday: "long" } : { day: "numeric", month: "long" }).replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  function hm(d) { return d.toLocaleTimeString("no-NO", { hour: "2-digit", minute: "2-digit" }); }
+  function render() {
+    if (!list) return;
+    var msgs = all(), h = "", prevDay = "", first = (m.name || "").trim().split(/\s+/)[0];
+    if (!msgs.length) {
+      list.innerHTML = '<div class="ptc-empty"><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span></div>';   // tom chat: bare bildet (navnet står i toppen)
+      return;
+    }
+    msgs.forEach(function (x, i) {
+      var d = new Date(x.at), day = d.toDateString();
+      var prev = msgs[i - 1], next = msgs[i + 1];
+      var newDay = day !== prevDay;
+      if (newDay) { h += '<div class="ptc-day">' + dayLabel(d) + " " + hm(d) + "</div>"; prevDay = day; }
+      var gap = function (a, b) { return !a || !b || a.me !== b.me || new Date(b.at) - new Date(a.at) > 10 * 60 * 1000 || new Date(a.at).toDateString() !== new Date(b.at).toDateString(); };
+      var isFirst = newDay || gap(prev, x), isLast = gap(x, next);
+      if (isFirst && !x.me) h += '<div class="ptc-name">Kjetil Sætre</div>';
+      h += '<div class="ptc-row' + (x.me ? " me" : "") + (isFirst ? " first" : "") + (isLast ? " last" : "") + (x.pending ? " pending" : "") + '">' +
+        (x.me ? "" : '<span class="ptc-mini" style="background-image:url(' + PHOTO + ')"></span>') + '<div class="ptc-b">' + tlMsg(x) + "</div></div>";
+    });
+    var last = msgs[msgs.length - 1];
+    if (last.me) h += '<div class="ptc-st">' + (last.pending ? "Sender …" : "Sendt " + hm(new Date(last.at))) + "</div>";
+    if (list._h === h) return; list._h = h;
+    var atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+    list.innerHTML = h; setTimeout(tlLoadMedia, 0);
+    (function () {
+      var lastMsg = msgs[msgs.length - 1]; if (!lastMsg || lastMsg.me || lastMsg.pending) return;
+      var rows = list.querySelectorAll('.ptc-row:not(.me)'), lastRow = rows[rows.length - 1]; if (!lastRow) return;
+      var key = 'tl_chat_thx:' + ID, done = get(key, {}), mid = String(lastMsg.id || lastMsg.at || '');
+      var box = document.createElement('div'); box.className = 'ptc-thx';
+      var shown = function (t) { box.innerHTML = '<span class="ptc-thx-done">Du reagerte med ' + esc(t) + '</span>'; };
+      if (done[mid]) shown(done[mid]);
+      else box.innerHTML = '<button type="button" data-t="❤️">❤️ Takk!</button><button type="button" data-t="👍">👍</button><button type="button" data-t="💪">💪</button><button type="button" data-t="🙏">🙏</button>';
+      lastRow.insertAdjacentElement('afterend', box);
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t;
+        done[mid] = t; put(key, done); shown(t);
+        rpc('send_to_coach', { p_member_id: ID, p_member_name: m.name || '', p_kind: 'message', p_title: 'reagerte på svaret ditt', p_text: t === '❤️' ? '❤️ Takk!' : t, p_ref: 'chat-thx-' + mid.replace(/[^A-Za-z0-9_-]/g, '').slice(-60) }).catch(function () {});
+      });
+    })();
+    if (atBottom || list.dataset.first !== "1") { list.scrollTop = list.scrollHeight; list.dataset.first = "1"; }
+  }
+  var sending = false;
+  function flush() {
+    if (sending) return; var pend = get(K_PEND, []); if (!pend.length) return;
+    sending = true; var p = pend[0];
+    var done = function (ok) {
+      sending = false;
+      if (!ok) { setTimeout(flush, 8000); return; }
+      put(K_PEND, get(K_PEND, []).filter(function (x) { return x.cid !== p.cid; }));
+      if (!hasThread) { var loc = get(K_LOCAL, []); loc.push({ id: p.cid, me: true, text: p.text, at: p.at }); put(K_LOCAL, loc.slice(-200)); render(); flush(); }
+      else load().then(flush);
+    };
+    if (p.mk && !p.mid && !PM[p.cid]) { sending = false; put(K_PEND, get(K_PEND, []).filter(function (x) { return x.cid !== p.cid; })); render(); flush(); return; }
+    (p.mk && !p.mid ? rpc("tl_chat_media_save", { p_member_id: ID, p_kind: PM[p.cid].kind, p_data: PM[p.cid].data, p_seconds: PM[p.cid].seconds || 0 }).then(function (r0) {
+      if (r0.status === 400) throw "drop";
+      if (!r0.ok || !r0.data || !r0.data.id) throw "retry";
+      p.mid = r0.data.id; MEDIA[p.mid] = PM[p.cid]; delete PM[p.cid];
+      put(K_PEND, get(K_PEND, []).map(function (x) { if (x.cid === p.cid) x.mid = p.mid; return x; }));
+    }) : Promise.resolve()).then(function () {
+      return rpc("tl_chat_send", { p_member_id: ID, p_member_name: m.name || "", p_text: p.mid ? p.text + " [m:" + p.mid + "]" : p.text, p_client_id: p.cid });
+    }).then(function (r) {
+      if (r.status !== 404) return done(r.ok);
+      hasThread = false;   // pt-chat.sql er ikke kjørt ennå – send rett til vanekalenderen
+      return rpc("send_to_coach", { p_member_id: ID, p_member_name: m.name || "", p_kind: "message", p_title: "", p_text: p.text, p_ref: "chat-" + p.cid }).then(function (r2) { done(r2.ok); });
+    }).catch(function (e) {
+      if (e === "drop") { sending = false; delete PM[p.cid]; put(K_PEND, get(K_PEND, []).filter(function (x) { return x.cid !== p.cid; })); render(); flush(); return; }
+      done(false);
+    });
+  }
+  function fit() {
+    if (!wrap) return; var vv = window.visualViewport;
+    if (vv) { wrap.style.height = vv.height + "px"; wrap.style.top = vv.offsetTop + "px"; }
+    if (list) list.scrollTop = list.scrollHeight;
+  }
+  function open() {
+    if (wrap) return;
+    wrap = document.createElement("div"); wrap.className = "ptc"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "Chat med Kjetil");
+    wrap.innerHTML = '<div class="ptc-head"><button type="button" class="ptc-back" aria-label="Lukk">‹</button><span class="ptc-av" style="background-image:url(' + PHOTO + ')"></span>' +
+      '<span class="ptc-who"><b>Kjetil Lindefjell Sætre</b><small>PT</small></span>' +
+      '<button type="button" class="ptc-ic ptc-bell" aria-label="Varsler"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></button><button type="button" class="ptc-ic ptc-dots" aria-label="Mer"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button></div>' +
+      '<div class="ptc-push" hidden></div><div class="ptc-list" aria-live="polite"></div>' +
+      '<div class="ptc-bar"><div class="ptc-pill"><button type="button" class="ptc-ic ptc-pic" aria-label="Send bilde"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14zm-5.04-6.71-2.75 3.54-1.96-2.36L6.5 17h11z\"/></svg></button><input type="file" accept="image/*" class="ptc-file" hidden>' +
+      '<textarea class="ptc-in" rows="1" maxlength="2000" placeholder="Skriv noe …" aria-label="Melding"></textarea>' +
+      '<button type="button" class="ptc-ic ptc-mic" aria-label="Talemelding"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z\"/></svg></button>' +
+      '<button type="button" class="ptc-send" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg></button></div>' +
+      '<div class="ptc-rec" hidden><button type="button" class="ptc-ic ptc-rec-x" aria-label="Avbryt"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z\"/></svg></button><span class="ptc-rec-dot"></span><span class="ptc-rec-t">0:00</span><span class="ptc-rec-h">Tar opp …</span>' +
+      '<button type="button" class="ptc-send ptc-rec-send" aria-label="Send talemelding"><svg viewBox=\"0 0 24 24\"><path d=\"M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z\"/></svg></button></div></div>';
+    document.body.appendChild(wrap);
+    try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}   // pt_push.py: «Slå på varsler»
+    list = wrap.querySelector(".ptc-list");
+    tlMediaSetup();
+    var input = wrap.querySelector(".ptc-in"), send = wrap.querySelector(".ptc-send");
+    var grow = function () { input.style.height = "auto"; input.style.height = Math.min(128, input.scrollHeight + 2) + "px"; send.disabled = !input.value.trim(); input.parentNode.classList.toggle("has", !!input.value.trim()); };
+    input.addEventListener("input", grow);
+    var go = function () {
+      var t = input.value.trim(); if (!t) return;
+      var pend = get(K_PEND, []); pend.push({ cid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), text: t, at: new Date().toISOString() }); put(K_PEND, pend);
+      input.value = ""; grow(); list.dataset.first = ""; render(); flush(); input.focus();
+    };
+    send.addEventListener("click", go);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !("ontouchstart" in window)) { e.preventDefault(); go(); } });
+    wrap.querySelector(".ptc-back").addEventListener("click", close);
+    wrap.querySelector(".ptc-bell").addEventListener("click", function () {
+      try { Object.keys(localStorage).forEach(function (k) { if (/push.*(hide|skjul)|hide.*push/i.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent("ptc-open", { detail: wrap })); } catch (e) {}
+      var b = wrap.querySelector(".ptc-push"); if (b && b.hidden) { b.hidden = false; b.innerHTML = '<span class="ptc-push-t">🔔 Varsler slås på i appen på hjemskjermen. Legg appen dit via Del → «Legg til på Hjem-skjerm».</span><button type="button" class="ptc-push-x" aria-label="Lukk">✕</button>'; }
+    });
+    wrap.querySelector(".ptc-dots").addEventListener("click", function (ev) {
+      ev.stopPropagation(); var old = wrap.querySelector(".ptc-menu"); if (old) { old.remove(); return; }
+      var mn = document.createElement("div"); mn.className = "ptc-menu";
+      mn.innerHTML = '<button type="button" data-a="top">Til første melding</button><button type="button" data-a="close">Lukk chatten</button>';
+      wrap.appendChild(mn);
+      mn.addEventListener("click", function (e2) { var a = e2.target.closest("[data-a]"); if (!a) return; mn.remove(); if (a.dataset.a === "top") list.scrollTop = 0; else close(); });
+    });
+    wrap.addEventListener("click", function (e3) { var mn = wrap.querySelector(".ptc-menu"); if (mn && !e3.target.closest(".ptc-menu")) mn.remove(); });
+    document.documentElement.style.overflow = "hidden";
+    if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
+    render(); markSeen();
+    requestAnimationFrame(function () { wrap.classList.add("show"); fit(); });
+    load(); flush();
+    poll = setInterval(function () { if (!document.hidden) load(); }, 8000);
+    try { history.pushState({ ptChat: 1 }, ""); } catch (e) {}
+  }
+  function close(fromPop) {
+    if (!wrap) return; tlRecStop(true); var w = wrap; wrap = null; list = null; clearInterval(poll);
+    try { window.dispatchEvent(new CustomEvent("ptc-close")); } catch (e) {}
+    if (window.visualViewport) { visualViewport.removeEventListener("resize", fit); visualViewport.removeEventListener("scroll", fit); }
+    document.documentElement.style.overflow = "";
+    w.classList.remove("show"); setTimeout(function () { w.remove(); }, 300);
+    if (fromPop !== true) { try { if (history.state && history.state.ptChat) history.back(); } catch (e) {} }
+  }
+  window.addEventListener("popstate", function () { if (wrap) close(true); });
+  btn.addEventListener("click", function (e) { e.preventDefault(); open(); });
+  window.ptOpenChat = open;
+  window.ptChatReload = load;
+  load(); flush();
+  // Trykk på varselet fra Kjetil åpner appen med ?chat=1
+  if (/[?&]chat=1/.test(location.search)) {
+    try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])chat=1&?/, "$1").replace(/[?&]$/, "") + location.hash); } catch (e) {}
+    setTimeout(open, 300);
+  }
+  setInterval(function () { if (!document.hidden && !wrap) load(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !wrap) load(); });
+})();
+</script><script>
+(function () {
+  var m = window.MVT_memberData;
+  if (!m || !m.id) return;
+  var URL = "https://cpqbdorxilssxylkqdkt.supabase.co", KEY = "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", VAPID = "BBXVFYKvVn0ZauX3HNKA2WeMj-CA-sbecW5EPKAiO_uKHvmBQ398otku1EgeJ6sClczRm1SQJdOgyrAVkBp5eoA", APP = "pt", ID = m.id;
+  var K_HIDE = "tl_push_hide:" + ID, K_SYNC = "tl_push_sync:" + ID;
+  var nav = navigator, ua = nav.userAgent || "";
+  var ios = /iPad|iPhone|iPod/.test(ua) || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  var standalone = nav.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var can = window.isSecureContext && "serviceWorker" in nav && "PushManager" in window && "Notification" in window;
+  function log(e) { try { console.warn("Varsel:", e); } catch (x) {} }
+  function rpc(name, body) {
+    return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error(name + " " + r.status); return r; });
+  }
+  function key(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+    var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a;
+  }
+  function reg() { return nav.serviceWorker.register("sw.js").then(function () { return nav.serviceWorker.ready; }); }
+  function openUrl() { return location.origin + location.pathname + (window.TL_PT_HASH || location.hash || ""); }
+  function save(sub) {
+    var j = sub.toJSON();
+    return rpc("tl_push_subscribe", { p_member_id: ID, p_sub: { endpoint: j.endpoint, keys: j.keys }, p_app: APP, p_open_url: openUrl() })
+      .then(function () { try { localStorage.setItem(K_SYNC, String(Date.now())); } catch (e) {} });
+  }
+  function subscribe(r) {
+    return r.pushManager.getSubscription().then(function (s) {
+      return s || r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(VAPID) });
+    }).then(save);
+  }
+  function hidden() { try { return Date.now() - Number(localStorage.getItem(K_HIDE) || 0) < 30 * 864e5; } catch (e) { return false; } }
+  // Hva linja i chatten skal si (null = ingenting)
+  function state() {
+    if (can && Notification.permission === "default") return "ask";
+    if (!can && ios && !standalone) return "home";
+    return null;
+  }
+  var bar = null;
+  function paint() {
+    if (!bar) return;
+    var s = hidden() ? null : state();
+    if (s === "ask") bar.innerHTML = '<span class="ptc-push-t">🔔 Få varsel når Kjetil skriver</span><button type="button" class="ptc-push-on">Slå på</button><button type="button" class="ptc-push-x" aria-label="Ikke nå">✕</button>';
+    else if (s === "home") bar.innerHTML = '<span class="ptc-push-t">🔔 Vil du få varsel når Kjetil skriver? Legg appen på hjemskjermen (Del → «Legg til på Hjem-skjerm») og åpne den derfra.</span><button type="button" class="ptc-push-x" aria-label="Lukk">✕</button>';
+    else if (s === "ok") bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+    bar.hidden = !s;
+  }
+  function turnOn() {
+    var p;
+    try { p = Notification.requestPermission(); } catch (e) { p = null; }
+    Promise.resolve(p).then(function (res) {
+      if (res !== "granted") { paint(); return; }
+      bar.innerHTML = '<span class="ptc-push-t">🔔 Slår på …</span>';
+      return reg().then(subscribe).then(function () {
+        bar.hidden = false; bar.innerHTML = '<span class="ptc-push-t">✓ Varsler er på. Du får beskjed når Kjetil skriver.</span>';
+        setTimeout(function () { if (bar) bar.hidden = true; }, 4000);
+      });
+    }).catch(function (e) { log(e); if (bar) bar.hidden = true; });
+  }
+  // Slå på varsler fra en egen knapp (coachen i T&L-appen, 2026-12-08). Gir true når det er på.
+  window.tlPushEnable = function () {
+    if (!can) return Promise.resolve(false);
+    var p; try { p = Notification.requestPermission(); } catch (e) { p = null; }
+    return Promise.resolve(p).then(function (res) {
+      if (res !== "granted") return false;
+      return reg().then(subscribe).then(function () { return true; });
+    }).catch(function (e) { log(e); return false; });
+  };
+  window.addEventListener("ptc-open", function (e) {
+    bar = e.detail && e.detail.querySelector(".ptc-push");
+    if (!bar) return;
+    paint();
+    bar.addEventListener("click", function (ev) {
+      if (ev.target.closest(".ptc-push-on")) turnOn();
+      else if (ev.target.closest(".ptc-push-x")) { try { localStorage.setItem(K_HIDE, String(Date.now())); } catch (x) {} bar.hidden = true; }
+    });
+  });
+  window.addEventListener("ptc-close", function () { bar = null; });
+  if (!can) return;
+  // Beskjed fra sw.js: ny melding (oppdater prikken i menyen) eller trykk på varselet (åpne Chat)
+  nav.serviceWorker.addEventListener("message", function (e) {
+    var t = e.data && e.data.type;
+    if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
+    if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat(e.data.url || "");
+  });
+  // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
+  if (Notification.permission === "granted") {
+    var last = 0; try { last = Number(localStorage.getItem(K_SYNC) || 0); } catch (e) {}
+    if (Date.now() - last > 864e5) reg().then(subscribe).catch(log);
+  }
+})();
+</script>
+</body>
+</html>
