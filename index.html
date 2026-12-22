@@ -25064,7 +25064,7 @@ function getExercisePR(exerciseName) {
   //  Fremgang på alle mål: prog:{type:"tall"|"skala"|"", maal, enhet, start, inn:[{id,n,at,y,av}], slettet}. Siste tall gjelder. Mål kan gå opp (5 km) eller ned (90 til 80 kg). Skala er 1–10.
   //  Delt mål (partner-deling-3-maal.sql): delt:{med, par, ny, fra, ja, av, ferdig, avMeg}, deltAt (sist fellesfeltene ble endret), spar.slettet, spar.inn[].av (fornavn). by:"partner" = kom fra partneren.
   // Forskning: egen grunn (Koestner 2008), hinder + når/så-plan (Wang 2021), følge med på fremgang (Harkin 2016), reservedager (Sharif & Shu 2021).
-  // GM_FOR_ALLE: false = bare Kjetil selv og kunder som har fått et mål fra dashbordet ser dette (prøveperiode). true = alle.
+  // GM_FOR_ALLE: true = alle kunder (Kjetil åpnet 2026-12-22). false = bare Kjetil selv og kunder som har fått et mål fra dashbordet.
   function GM_FOR_ALLE() { return true; }
   function gmK() {
     return gmK.c || (gmK.c = {
@@ -25254,7 +25254,8 @@ function getExercisePR(exerciseName) {
       if (it.ans && it.ans.at >= g.ans.at) return;
       Object.assign(it, { tool: g.tool, v: g.v, text: "", removedAt: it.removedAt || g.removedAt, ans: g.ans });
     }));
-    (Array.isArray(l) ? l : []).filter(g => g && g.id && !g.tool).forEach(g => gmMutate(g.id, it => {
+    (Array.isArray(l) ? l : []).filter(g => g && g.id && !g.tool).forEach(g => { let nytt = false; gmMutate(g.id, it => {
+      nytt = !it.text; // målet fantes ikke i skyen: kunden satte det uten nett, så coachen har ikke fått beskjed
       const c = it.coachReply, borte = it.removedAt, av = it.removedBy;
       if (it.updatedAt && it.updatedAt > g.updatedAt) { // noe nyere ligger der: ta bare med avkryssingene
         it.log = it.log || {};
@@ -25271,7 +25272,7 @@ function getExercisePR(exerciseName) {
         return;
       }
       Object.assign(it, g); if (c) it.coachReply = c; if (borte) { it.removedAt = borte; it.removedBy = av; }
-    }));
+    }, () => { if (nytt && g.by === "me" && !g.removedAt) gmTellNytt(g.id, g.text, g.why); }); });
   }
   async function gmFresh(m) {
     try {
@@ -25327,6 +25328,7 @@ function getExercisePR(exerciseName) {
     S.run = false;
     if (!ok) S.timer = setTimeout(gmFlush, 20000);
   }
+  function gmTellNytt(id, text, why) { gmTell("Nytt mål", `Jeg har satt meg et mål: «${text}».${why ? `\nDerfor: ${why}` : ""}`, "mal-nytt-" + id); }
   function gmTell(title, text, ref) { try { sendToCoach("message", title, text, ref + "-" + gmId()); } catch (e) {} }
 
   // ----- Øverst i dagen: målene, og det du gjør for dem i dag -----
@@ -25566,7 +25568,7 @@ function getExercisePR(exerciseName) {
       if (prog) it.prog = Object.assign({ start: null, inn: [], slettet: [] }, it.prog, prog, pstart != null ? { start: pstart } : {});
       if (ny) Object.assign(it, { by: "me", status: "aktiv", accepted: now, createdAt: now, log: it.log || {} });
     }, () => {
-    if (ny) gmTell("Nytt mål", `Jeg har satt meg et mål: «${felt.text}».${felt.why ? `\nDerfor: ${felt.why}` : ""}`, "mal-nytt-" + id);
+    if (ny) gmTellNytt(id, felt.text, felt.why);
     });
     S.w = null;
     S.id = id; S.fjern = false; S.del = ""; S.view = "mal"; gmPaint(); gmDelKlar();
