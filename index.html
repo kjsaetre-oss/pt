@@ -25050,7 +25050,7 @@ function getExercisePR(exerciseName) {
   // ===== Mål i T&L-appen (2026-12-21) – legges inn i vanekalender-KOPIEN av lag-tl-app.py, aldri i vanekalender.html =====
   // Coachen gir mål fra dashbordet, eller kunden setter sitt eget på én side. Alt annet (grunn, uke, dato) er valgfritt og legges til fra målsiden.
   // Lagres i state_json.mainGoals (ingen ny tabell). Nye mål har v:2 og disse feltene:
-  //  { id, v:2, text, by:"coach"|"me", area:"kropp"|"sjel"|"aand", status, accepted, greeting, steps:[{id,name,days,small}], cal (true = kunden har valgt å vise stegene i kalenderen),
+  //  { id, v:2, text, by:"coach"|"me", area:"kropp"|"sjel"|"aand"|"okonomi", status, accepted, greeting, steps:[{id,name,days,small}], cal (true = kunden har valgt å vise stegene i kalenderen),
   //    why, hin, plan, targetDate (dagen målet tas fram igjen, kan være tom), log:{ <stegId>:{ "ÅÅÅÅ-MM-DD":"ja"|"lit"|"res" } },
   //    feel:{v,at}, adjust:{text,at}, talk:{at}, coachReply:{text,at}, reachedAt, removedAt, createdAt, updatedAt }
   // Forskning: egen grunn (Koestner 2008), hinder + når/så-plan (Wang 2021), følge med på fremgang (Harkin 2016), reservedager (Sharif & Shu 2021).
