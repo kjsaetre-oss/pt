@@ -2046,6 +2046,8 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
   nav.serviceWorker.addEventListener("message", function (e) {
     var t = e.data && e.data.type;
     if (t === "tl-push" && window.ptChatReload) window.ptChatReload();
+    var mal = t === "tl-open-chat" && /[?&]mal=([\w-]+)/.exec(e.data.url || "");
+    if (mal) { if (!(window.tlMalApne && window.tlMalApne(mal[1]))) location.assign(e.data.url); return; }
     if (t === "tl-open-chat" && window.ptOpenChat) window.ptOpenChat(e.data.url || "");
   });
   // Har kunden slått på før: hold adressen oppdatert (maks én gang i døgnet)
