@@ -1170,7 +1170,8 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
     if (x.media && x.media.data) return tlMediaHtml(x.media.kind, x.media.data);
     if (!mm) {   // «Svar på: «…»» øverst (tl-chat-svar-pa.sql) vises som et lite sitat
       var q = t.match(/^Svar på: «([\s\S]*?)»\n/);
-      return q ? '<span class="ptc-q"><b>Du skrev</b>' + esc(q[1]) + '</span>' + esc(t.slice(q[0].length)) : esc(t);
+      var qk = q && (/^Fullført: /.test(q[1]) ? 'Du fullførte' : /^Matbildet ditt/.test(q[1]) ? 'Bildet ditt' : 'Du skrev');
+      return q ? '<span class="ptc-q"><b>' + qk + '</b>' + esc(q[1].replace(/^Fullført: |^Matbildet ditt\s*·?\s*/, '') || 'Matbilde') + '</span>' + esc(t.slice(q[0].length)) : esc(t);
     }
     var id = mm[1], c = MEDIA[id];
     return '<span class="ptc-media" data-mid="' + id + '">' + (c ? tlMediaHtml(c.kind, c.data) : '<span class="ptc-ph">' + esc(t.replace(mm[0], "")) + '</span>') + '</span>';
