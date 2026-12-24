@@ -910,6 +910,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
       }
 
       function updateUi(){
+        keepAwake();
         const segment = currentSegment();
         if (!segment) {
           refs.phaseTitle.textContent = "Ferdig";
@@ -984,13 +985,30 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
         }
 
         state.segmentRemainingMs = next.durationMs;
-        state.segmentEndTs = Date.now() + next.durationMs;
+        state.segmentEndTs = (state.segmentEndTs || Date.now()) + next.durationMs; // følger klokka også når skjermen har vært av
         playSignal(next.type);
         if (prev && prev.type === "rest" && next.type === "ready") {
           refs.statusText.textContent = "Klar for neste drag.";
         }
         updateUi();
       }
+
+      // Skjermen holdes på mens timeren går (2026-12-24)
+      let wake = null, wakeBusy = false;
+      async function keepAwake(){
+        const want = state.running && document.visibilityState === "visible";
+        if (wakeBusy || !navigator.wakeLock || want === !!wake) return;
+        wakeBusy = true;
+        let ok = true;
+        try {
+          if (want) { const w = await navigator.wakeLock.request("screen"); wake = w; w.addEventListener("release", () => { if (wake === w) wake = null; }); }
+          else { const w = wake; wake = null; await w.release(); }
+        } catch (e) { ok = false; }
+        wakeBusy = false;
+        if (ok && (state.running && document.visibilityState === "visible") !== want) keepAwake();
+      }
+      document.addEventListener("visibilitychange", () => { keepAwake(); if (document.visibilityState === "visible") tick(); });
+      window.vkTimerActive = () => state.running;
 
       function tick(){
         if (!state.running || state.completed) return;
@@ -1134,7 +1152,7 @@ document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length
   function refresh() { if (r) r.classList.add("spin"); location.replace(location.pathname + "?r=" + Date.now() + (location.search.indexOf("vis=") >= 0 ? "&vis=trening" : "") + location.hash); }
   if (r) r.addEventListener("click", refresh);
   var hiddenAt = 0;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 15 * 60 * 1000) refresh(); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 15 * 60 * 1000 && !(window.vkTimerActive && window.vkTimerActive())) refresh(); });
   // Navnet til kunden (lagres når planen lagres)
   var m = window.MVT_memberData; if (!m || !m.id) return;
   fetch("https://cpqbdorxilssxylkqdkt.supabase.co/rest/v1/rpc/tl_plan_get", { method: "POST", headers: { apikey: "sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", Authorization: "Bearer sb_publishable_37LxJJHdYNa8HpqDOVKpVw_0fJlfDmd", "Content-Type": "application/json" }, body: JSON.stringify({ p_member_id: m.id }) })
